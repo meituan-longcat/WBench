@@ -1,0 +1,12 @@
+diff --git a/src/model/kv_cache.py b/src/model/kv_cache.py
+index e6f7049..60407cb 100644
+--- a/src/model/kv_cache.py
++++ b/src/model/kv_cache.py
+@@ -51,7 +51,6 @@ def make_block_mask(T: int, L: int, written: torch.Tensor) -> BlockMask:
+         BLOCK_SIZE=BS,
+         mask_mod=None,
+         seq_lengths=(T, L),
+-        compute_q_blocks=False,
+     )
+ 
+ 
