@@ -108,10 +108,18 @@ def evaluate_navigation(poses_path: str, case_data: dict) -> Dict[str, Any]:
     all_actions = [t["action"] for t in case_data["interactions"]]
     n_turns = len(all_actions)
     n_poses = len(poses)
-    per_turn = n_poses // n_turns
 
-    # Split all turns equally, then filter to nav-only turns
-    all_bounds = [(i * per_turn, min((i + 1) * per_turn, n_poses)) for i in range(n_turns)]
+    # Split by turns.json when provided (pose j is video frame j*stride),
+    # otherwise equally; then filter to nav-only turns
+    from src.utils.turn_splitter import provided_turn_frames
+    frames = provided_turn_frames(poses_path, n_turns)
+    if frames:
+        stride = int(npz["stride"]) if "stride" in npz.files else 1
+        cuts = [min(n_poses, -(-f // stride)) for f in frames]
+        all_bounds = list(zip(cuts[:-1], cuts[1:]))
+    else:
+        per_turn = n_poses // n_turns
+        all_bounds = [(i * per_turn, min((i + 1) * per_turn, n_poses)) for i in range(n_turns)]
     nav_mask = [a in NAVI_ACTIONS for a in all_actions]
     nav_actions = [a for a, m in zip(all_actions, nav_mask) if m]
     nav_bounds = [b for b, m in zip(all_bounds, nav_mask) if m]
@@ -192,7 +200,9 @@ def _get_turn1_video_url(video_path: str, case_data: dict, max_short_side: int =
         fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
         duration = cap.get(cv2.CAP_PROP_FRAME_COUNT) / fps
         cap.release()
-        turn1_end = duration / n_turns
+        from src.utils.turn_splitter import provided_turn_frames
+        frames = provided_turn_frames(video_path, n_turns)
+        turn1_end = frames[1] / fps if frames else duration / n_turns
         return clip_video_to_b64url(video_path, 0, turn1_end, max_short_side=max_short_side)
     else:
         return encode_video_to_b64url(video_path, max_short_side=max_short_side)

@@ -15,10 +15,55 @@ Usage:
     bounds = split_turns("unknown", total_frames=484, chunk_lengths=[4,4,4,4])
     # [(0, 121), (121, 242), (242, 363), (363, 484)]
 """
+import functools
+import json
+import logging
 import math
 import os
+import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Tuple, Optional
+
+logger = logging.getLogger(__name__)
+
+
+@functools.lru_cache(maxsize=None)
+def _load_turns_json(path: str) -> Optional[dict]:
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path) as f:
+            data = json.load(f)
+        return data.get("cases") or None
+    except Exception as e:
+        logger.warning(f"ignoring unreadable {path}: {e}")
+        return None
+
+
+def provided_turn_frames(path: str, n_turns: int) -> Optional[List[int]]:
+    """Turn boundaries from the submission's turns.json, or None.
+
+    `path` is a per-case file one level below the model directory, named
+    ``case_<id>_combined.*`` (``videos/...mp4`` or ``megasam/...npz``).
+    turns.json is read from ``<model_dir>/turns.json`` (docs/SUBMISSION.md §3).
+    Returns the N+1 video-frame boundaries of the case. Returns None when the
+    file or the case is missing, or the entry does not fit n_turns; callers then
+    keep their uniform split.
+    """
+    m = re.match(r"case_(.+)_combined\.", os.path.basename(path))
+    if not m:
+        return None
+    model_dir = os.path.dirname(os.path.dirname(os.path.abspath(path)))
+    cases = _load_turns_json(os.path.join(model_dir, "turns.json"))
+    entry = cases.get(m.group(1)) if cases else None
+    frames = entry.get("turn_frames") if isinstance(entry, dict) else None
+    if not frames or len(frames) != n_turns + 1:
+        return None
+    frames = [int(f) for f in frames]
+    if frames[0] != 0 or any(b <= a for a, b in zip(frames, frames[1:])):
+        logger.warning(f"ignoring invalid turn_frames for case {m.group(1)}: {frames}")
+        return None
+    return frames
 
 
 def _split_equal(total_frames: int, n_turns: int) -> List[Tuple[int, int]]:
