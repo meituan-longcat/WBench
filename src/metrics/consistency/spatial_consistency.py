@@ -28,13 +28,15 @@ METRIC_NAME = "spatial_consistency"
 
 NAVI_ACTIONS = {
     "W", "A", "S", "D", "left", "right", "up", "down",
-    "W+up", "W+down", "W+A", "W+D", "W+left", "W+right",
+    "W+up", "W+down", "W+A", "W+D", "S+A", "S+D", "W+left", "W+right",
 }
 SYMMETRIC_PAIRS = {
     ("left", "right"), ("right", "left"),
     ("A", "D"), ("D", "A"),
     ("W", "S"), ("S", "W"),
     ("up", "down"), ("down", "up"),
+    ("W+A", "S+D"), ("S+D", "W+A"),
+    ("W+D", "S+A"), ("S+A", "W+D"),
 }
 
 
