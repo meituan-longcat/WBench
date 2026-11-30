@@ -105,7 +105,7 @@
 ```bash
 # Install
 git clone --recursive https://github.com/meituan-longcat/WBench.git
-cd WBench
+cd WBench/wbench
 
 # If you already cloned without submodules
 git submodule update --init --recursive

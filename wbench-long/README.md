@@ -57,8 +57,8 @@
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/meituan-longcat/WBench-Long.git
-cd WBench-Long
+git clone https://github.com/meituan-longcat/WBench.git
+cd WBench/wbench-long   # every command below runs from this folder
 
 # Dataset: session scripts, first frames and the dev list
 pip install huggingface_hub
@@ -200,7 +200,7 @@ timing.txt             the five sessions of the efficiency runs
 - [DINOv2](https://github.com/facebookresearch/dinov2) — frame validity and covisibility
 - [d3-mini](https://huggingface.co/vllm-sr/d3-mini) — segment quality, collapse and drift judge
 - [MEt3R](https://github.com/mohammadasim98/met3r) — multi-view geometric consistency
-- [WBench](https://github.com/meituan-longcat/WBench) — multi-turn benchmark for interactive video world models
+- [WBench](../wbench) — multi-turn benchmark for interactive video world models
 - the authors of every evaluated world model for releasing their code and weights
 
 ## 📄 License
