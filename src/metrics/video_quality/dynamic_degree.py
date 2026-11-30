@@ -16,10 +16,17 @@ _RAFT_ROOT = os.path.join(_PROJECT_ROOT, "third_party", "RAFT", "core")
 def _load_raft(device):
     """Attempt to load RAFT model; returns None on failure."""
     try:
-        if _RAFT_ROOT not in sys.path:
+        # RAFT/core ships a top-level `datasets.py` and `utils/` that shadow the
+        # real `datasets`/`utils` packages, so it must not stay on sys.path.
+        added = _RAFT_ROOT not in sys.path
+        if added:
             sys.path.insert(0, _RAFT_ROOT)
-        from raft import RAFT
-        from utils.utils import InputPadder
+        try:
+            from raft import RAFT
+            from utils.utils import InputPadder
+        finally:
+            if added:
+                sys.path.remove(_RAFT_ROOT)
         from easydict import EasyDict as edict
 
         weight_path = os.path.join(get_weights_dir("raft"), "raft-things.pth")
