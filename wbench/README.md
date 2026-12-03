@@ -348,7 +348,7 @@ Feel free to open an [Issue](https://github.com/meituan-longcat/WBench/issues) o
 
 - **Kaining Ying**: `kaining.ying.cv@gmail.com`
 - **Siyu Ren**: `rensiyu07@meituan.com`
-- **Henghui Ding**: `hhding@fudan.edu.cn`
+- **Henghui Ding**: `henghui.ding@gmail.com`
 
 ## 📄 License
 
