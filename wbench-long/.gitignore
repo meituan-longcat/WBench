@@ -1,0 +1,5 @@
+__pycache__/
+data/
+weights/
+third_party/
+work_dirs/

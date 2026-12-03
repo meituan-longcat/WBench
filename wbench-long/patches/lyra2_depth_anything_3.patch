@@ -1,0 +1,58 @@
+diff --git a/src/depth_anything_3/api.py b/src/depth_anything_3/api.py
+index 85e7947..44c368d 100644
+--- a/src/depth_anything_3/api.py
++++ b/src/depth_anything_3/api.py
+@@ -25,6 +25,7 @@ from typing import Optional, Sequence
+ import numpy as np
+ import torch
+ import torch.nn as nn
++from evo.core.geometry import GeometryException
+ from huggingface_hub import PyTorchModelHubMixin
+ from PIL import Image
+ 
+@@ -421,13 +422,24 @@ class DepthAnything3(nn.Module, PyTorchModelHubMixin):
+         if extrinsics is None:
+             return prediction
+         prediction.intrinsics = intrinsics.numpy()
+-        _, _, scale, aligned_extrinsics = align_poses_umeyama(
+-            prediction.extrinsics,
+-            extrinsics.numpy(),
+-            ransac=len(extrinsics) >= ransac_view_thresh,
+-            return_aligned=True,
+-            random_state=42,
+-        )
++        try:
++            _, _, scale, aligned_extrinsics = align_poses_umeyama(
++                prediction.extrinsics,
++                extrinsics.numpy(),
++                ransac=len(extrinsics) >= ransac_view_thresh,
++                return_aligned=True,
++                random_state=42,
++            )
++        except GeometryException:
++            # WBench-Long: far from the first pose, float32 rounds away the tiny offsets pose_align adds to a
++            # degenerate window (a camera that only turns), so the alignment is redone on float64 poses
++            _, _, scale, aligned_extrinsics = align_poses_umeyama(
++                prediction.extrinsics.astype(np.float64),
++                extrinsics.numpy().astype(np.float64),
++                ransac=len(extrinsics) >= ransac_view_thresh,
++                return_aligned=True,
++                random_state=42,
++            )
+         if align_to_input_ext_scale:
+             prediction.extrinsics = extrinsics[..., :3, :].numpy()
+             prediction.depth /= scale
+diff --git a/src/depth_anything_3/model/da3.py b/src/depth_anything_3/model/da3.py
+index b87d645..ffb1ad0 100644
+--- a/src/depth_anything_3/model/da3.py
++++ b/src/depth_anything_3/model/da3.py
+@@ -491,6 +491,9 @@ class NestedDepthAnything3Net(nn.Module):
+ 
+         # Apply metric scaling and alignment
+         output = self._apply_metric_scaling(output, metric_output)
++        # a frame that is all sky has nothing to align to, as in _process_mono_sky_estimation
++        if compute_sky_mask(metric_output.sky, threshold=0.3).sum() <= 10:
++            return output
+         output = self._apply_depth_alignment(output, metric_output)
+         output = self._handle_sky_regions(output, metric_output)
+ 

@@ -1,0 +1,19 @@
+# evaluation environment: tools/measure.py, main.py, tools/excess.py, tools/score.py
+numpy
+pillow
+opencv-python-headless
+dreamsim
+av
+# Depth Anything 3, installed with --no-deps so that it keeps the installed torch
+huggingface_hub
+safetensors
+omegaconf
+einops
+imageio
+trimesh
+evo
+e3nn
+moviepy==1.0.3
+plyfile
+pillow_heif
+pycolmap
