@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WBench-Long: Benchmarking Interactive World Models from Minute to Hour</title>
+<meta name="description" content="WBench-Long evaluates interactive world models on 840 first-person navigation sessions from 1 minute to 1 hour.">
+<link rel="icon" href="../imgs/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#1a1a1a;font-family:'Inter',-apple-system,sans-serif;line-height:1.6;font-size:16px}
+a{color:#2563eb}
+.container{max-width:960px;margin:0 auto;padding:0 32px}
+nav{border-bottom:1px solid #eee;padding:14px 0;position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px)}
+nav .container{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav .logo{height:26px;display:block}
+nav .links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav .links a{color:#666;text-decoration:none;font-size:14px;font-weight:500}
+nav .links a:hover{color:#000}
+.hero{padding:48px 0 16px;text-align:center}
+.hero h1{font-size:52px;font-weight:700;font-family:'Source Serif 4',Georgia,serif;letter-spacing:-.02em;background:linear-gradient(135deg,#003da5,#0cbf66);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.15}
+.hero .sub{font-size:22px;font-family:'Source Serif 4',Georgia,serif;font-weight:600;color:#333;margin:8px 0 20px}
+.hero .authors{font-size:16px;color:#333}
+.hero .authors sup{font-size:11px;color:#666}
+.hero .aff{font-size:14px;color:#888;margin:4px 0}
+.hero .aff img{height:16px;vertical-align:-3px;margin-right:4px}
+.hero .note{font-size:12px;color:#999;margin-bottom:22px}
+.hero .note a{color:#666}
+.buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.buttons a{display:inline-flex;align-items:center;gap:8px;background:#1a1a1a;color:#fff;text-decoration:none;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600}
+.buttons a:hover{background:#333}
+.buttons a img{height:16px;filter:invert(1)}
+.buttons a img.keep{filter:none}
+.teaser{margin:32px 0 8px}
+.teaser img,.teaser video{width:100%;border-radius:10px;border:1px solid #eee;display:block}
+.caption{font-size:13px;color:#777;margin-top:8px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.stat{background:#fafbfc;border:1px solid #eee;border-radius:10px;padding:18px;text-align:center}
+.stat b{display:block;font-size:34px;white-space:nowrap;font-family:'Source Serif 4',Georgia,serif}
+.stat span{font-size:13px;color:#555;font-weight:600}
+section{margin:56px 0}
+section h2{font-size:26px;font-weight:700;margin-bottom:10px;font-family:'Source Serif 4',Georgia,serif}
+section p{color:#444;font-size:15.5px}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.finding{border:1px solid #eee;border-left:4px solid #0cbf66;border-radius:8px;padding:14px 16px;font-size:14.5px;color:#333;background:#fcfffd}
+.finding b{font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#003da5;display:block}
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.dim{border:1px solid #eee;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#555}
+.dim h3{font-size:14px;color:#1a1a1a;margin-bottom:4px}
+#leaderboard{width:min(1240px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%)}
+.table-wrap{overflow-x:auto;border:1px solid #eee;border-radius:10px;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+th,td{padding:7px 6px;text-align:center;border-bottom:1px solid #f1f1f1}
+thead th{background:#fafbfc;font-weight:600;color:#333}
+thead tr:first-child th{font-size:12px;color:#003da5;text-transform:uppercase;letter-spacing:.04em}
+td.model{text-align:left;font-weight:600}
+td.model img{height:16px;width:16px;object-fit:contain;vertical-align:-3px;margin-right:7px}
+td.best{font-weight:700;color:#0a8f4d}
+td.second{text-decoration:underline;text-underline-offset:3px}
+tr.group td{background:#f6f8fb;text-align:left;font-weight:700;color:#555;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+tr.baseline td{color:#999}
+th.sep,td:nth-child(3),td:nth-child(7),td:nth-child(11),td:nth-child(14){border-right:1px solid #eee}
+tbody tr:not(.group):hover td{background:#fbfcfe}
+.lb-note{font-size:13px;color:#777;margin-top:10px}
+pre{background:#f6f8fa;border:1px solid #eee;border-radius:8px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;overflow-x:auto;line-height:1.5}
+.contact{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.contact img{width:120px;border-radius:8px;border:1px solid #eee}
+footer{border-top:1px solid #eee;padding:28px 0;margin-top:56px;text-align:center;color:#999;font-size:12px}
+footer a{color:#666;margin:0 8px;text-decoration:none}
+@media(max-width:760px){.hero h1{font-size:38px}.stats,.dims{grid-template-columns:repeat(2,1fr)}.findings{grid-template-columns:1fr}nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="container"><a href="../"><img src="static/longcat-combine.svg" class="logo" alt="LongCat"></a><div class="links"><a href="#leaderboard">Leaderboard</a><a href="static/WBench-Long.pdf">Paper</a><a href="https://huggingface.co/datasets/meituan-longcat/WBench-Long">Dataset</a><a href="https://modelscope.cn/datasets/meituan-longcat/WBench-Long">ModelScope</a><a href="../">WBench</a><a href="https://github.com/meituan-longcat/WBench">GitHub</a></div></div></nav>
+<div class="container">
+<div class="hero">
+<h1>WBench-Long</h1>
+<p class="sub">Benchmarking Interactive World Models from Minute to Hour</p>
+<p class="authors">Kaining Ying<sup>1</sup>, Hengrui Hu<sup>1</sup>, Siyu Ren<sup>2</sup>, Fengjiao Chen<sup>2</sup>, Xuezhi Cao<sup>2</sup>, Henghui Ding<sup>1,✉</sup></p>
+<p class="aff"><sup>1</sup><img src="../imgs/fudan.svg" alt=""><span style="color:#003da5;font-weight:600">Fudan University</span> &nbsp;&nbsp; <sup>2</sup><img src="../imgs/longcat-color.png" alt=""><span style="color:#06c167;font-weight:600">Meituan LongCat Team</span></p>
+<p class="note">✉ Corresponding author: <a href="mailto:henghui.ding@gmail.com">henghui.ding@gmail.com</a></p>
+<div class="buttons">
+<a href="static/WBench-Long.pdf"><img src="../imgs/resource-arxiv.svg" alt="">Paper</a>
+<a href="https://github.com/meituan-longcat/WBench"><img src="../imgs/resource-github.svg" alt="">Code</a>
+<a href="https://huggingface.co/datasets/meituan-longcat/WBench-Long"><img src="../imgs/resource-huggingface.svg" class="keep" alt="">Dataset</a>
+<a href="https://modelscope.cn/datasets/meituan-longcat/WBench-Long"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" fill-rule="evenodd"><path d="M2.667 5.3H8v2.667H5.333v2.666H2.667V8.467H0v5.333h2.667v-2.667h2.666v2.667H8v2.667H2.667v-2.667H0V5.3h2.667zm8 5.333H8v2.667h2.667v-2.667zM24 5.3h-5.333v2.667H24V5.3zm-8 2.667V5.3h2.667v2.667H16zm0 8.666v2.667h-2.667v-2.667H16zm2.667 0V18.3H24v-5.333h-2.667V8.467H18.667v2.666H16v2.667h2.667v2.667H21.333v-2.667H24v5.333z"/></svg>ModelScope</a>
+<a href="#leaderboard"><img src="../imgs/resource-homepage.svg" alt="">Leaderboard</a>
+</div>
+</div>
+<div class="teaser"><img src="static/teaser.png" alt="WBench-Long overview"></div>
+<div class="stats">
+<div class="stat"><b>840</b><span>Sessions</span></div>
+<div class="stat"><b>120</b><span>Scenes</span></div>
+<div class="stat"><b>1–60 min</b><span>Session Length</span></div>
+<div class="stat"><b>17</b><span>Open-weight Models</span></div>
+</div>
+<section id="abstract"><h2>Abstract</h2>
+<p>Interactive world models must follow navigation commands and preserve spatial memory over long interactions. Existing benchmarks rarely evaluate interactions beyond several minutes. We introduce WBench-Long, a benchmark of 840 first-person navigation sessions across 120 environments, with durations from one minute to one hour. Our evaluation uses shared equal-duration inverse-action scripts, local motion estimation to limit accumulated pose estimation drift, and gated revisit verification to exclude stationary or collapsed rollouts. We validate the metrics through controlled failure tests and human studies. Evaluation of 17 open-weight models reveals three failure modes missed by short-session benchmarks. Nearly half reach their native generation limits within minutes and rarely recover earlier places after restarts. Of the 9 models that generate continuously for an hour, 6 show a statistically significant rise in rotation error on identical commands. Optical flow confirms a loss of turn direction in 3 of these models. Revisit success also declines with the interval between visits across all architectures. Even the strongest model passes 82.52% of revisits within 2 minutes but only 19.39% beyond 10 minutes. Sustained control and spatial memory remain open challenges for hour-long interactive world modeling.</p>
+</section>
+<section id="showcase"><h2>One Hour in One Scene</h2>
+<p>Six models start from the same frame and receive the same actions for one hour. The clip cuts to minutes 0, 15, 30, 45 and 59 at 2x speed.</p>
+<div class="teaser"><video autoplay loop muted playsinline controls><source src="static/showcase.mp4" type="video/mp4"></video></div>
+</section>
+<section id="findings"><h2>Key Findings</h2>
+<div class="findings">
+<div class="finding"><b>Nearly half</b>of the models reach their native generation limits within minutes and rarely recover earlier places after restarts.</div>
+<div class="finding"><b>6 of 9</b>models that generate continuously for an hour show a statistically significant rise in rotation error on identical commands.</div>
+<div class="finding"><b>82.52% → 19.39%</b>The strongest model passes 82.52% of revisits within 2 minutes but only 19.39% beyond 10 minutes.</div>
+</div>
+</section>
+<section id="metrics"><h2>Evaluation</h2>
+<p>Every session pairs each action with its inverse over equal durations, so a model that follows the commands returns to places it has seen. Excess, the headline score, is the gated revisit pass rate minus that of off-view pairs under the same gates. The other 15 metrics cover four dimensions.</p>
+<div class="dims">
+<div class="dim"><h3>Control Fidelity</h3>RRE, RTE, Speed, Idle</div>
+<div class="dim"><h3>World Consistency</h3>Revisit, Closed, Geometry, Drift</div>
+<div class="dim"><h3>Visual Quality</h3>Quality, Degradation, Collapse</div>
+<div class="dim"><h3>Efficiency</h3>Runtime, Latency, Memory</div>
+</div>
+</section>
+</div>
+<section id="leaderboard"><h2>Leaderboard</h2>
+<p>Results on all 840 sessions.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th></th><th></th><th></th><th colspan="4">Control Fidelity</th><th colspan="4">World Consistency</th><th colspan="3">Visual Quality</th><th colspan="3">Efficiency</th></tr>
+<tr><th style="text-align:left">Model</th><th>Params</th><th>Excess</th><th>RRE</th><th>RTE</th><th>Speed</th><th>Idle</th><th>Revisit</th><th>Closed</th><th>Geometry</th><th>Drift</th><th>Quality</th><th>Degradation</th><th>Collapse</th><th>Runtime</th><th>Latency</th><th>Memory</th></tr>
+</thead>
+<tbody>
+<tr class="baseline"><td class="model"><img src="static/icons/static.png" alt="">Static Baseline</td><td class="">–</td><td class="">–</td><td class="">18.25</td><td class="">90.05</td><td class="">2.34</td><td class="">0.02</td><td class="">0.00</td><td class="">0.00</td><td class="">–</td><td class="">4.89</td><td class="">76.38</td><td class="">0.01</td><td class="">0.00</td><td class="">–</td><td class="">–</td><td class="">–</td></tr>
+<tr class="group"><td colspan="17">Action-conditioned</td></tr>
+<tr class=""><td class="model"><img src="static/icons/hunyuan.png" alt="">WorldPlay2</td><td class="">27B</td><td class="best">8.11</td><td class="">18.37</td><td class="">53.97</td><td class="">1.05</td><td class="">2.52</td><td class="best">7.73</td><td class="best">4.75</td><td class="">12.37</td><td class="best">54.01</td><td class="best">69.83</td><td class="best">8.41</td><td class="best">4.34</td><td class="">3.43</td><td class="">4.18</td><td class="">49.23</td></tr>
+<tr class=""><td class="model"><img src="static/icons/zing.png" alt="">Zing-0.5</td><td class="">5B</td><td class="second">1.30</td><td class="">14.87</td><td class="">39.75</td><td class="">0.95</td><td class="best">0.22</td><td class="second">1.34</td><td class="second">1.01</td><td class="">13.65</td><td class="">68.65</td><td class="">57.54</td><td class="">15.08</td><td class="">26.04</td><td class="">5.87</td><td class="">4.53</td><td class="">49.14</td></tr>
+<tr class=""><td class="model"><img src="static/icons/helix.png" alt="">HelixWorld</td><td class="">22B</td><td class="">1.09</td><td class="second">10.43</td><td class="second">33.71</td><td class="second">0.78</td><td class="">0.64</td><td class="">1.30</td><td class="">0.64</td><td class="best">8.86</td><td class="second">57.34</td><td class="second">61.45</td><td class="">13.79</td><td class="">19.19</td><td class="">4.61</td><td class="">6.51</td><td class="">68.75</td></tr>
+<tr class=""><td class="model"><img src="static/icons/alibaba.png" alt="">ABot-World-0</td><td class="">5B</td><td class="">0.02</td><td class="">12.60</td><td class="">35.67</td><td class="">0.88</td><td class="">1.34</td><td class="">0.04</td><td class="">0.03</td><td class="">20.54</td><td class="">71.06</td><td class="">61.14</td><td class="second">9.42</td><td class="second">14.40</td><td class="second">1.17</td><td class="">1.54</td><td class="">36.64</td></tr>
+<tr class=""><td class="model"><img src="static/icons/skywork.png" alt="">Matrix-Game 2.0</td><td class="">1.8B</td><td class="">0.01</td><td class="best">6.03</td><td class="best">28.23</td><td class="">0.83</td><td class="second">0.50</td><td class="">0.00</td><td class="">0.00</td><td class="second">10.84</td><td class="">81.54</td><td class="">51.95</td><td class="">10.57</td><td class="">24.42</td><td class="best">0.61</td><td class="second">0.73</td><td class="second">11.21</td></tr>
+<tr class=""><td class="model"><img src="static/icons/overworld.png" alt="">Waypoint-1.5</td><td class="">1B</td><td class="">0.00</td><td class="">27.30</td><td class="">44.43</td><td class="best">0.47</td><td class="">1.24</td><td class="">0.00</td><td class="">0.00</td><td class="">29.78</td><td class="">84.28</td><td class="">53.07</td><td class="">9.43</td><td class="">21.36</td><td class="">2.51</td><td class="best">0.14</td><td class="best">4.65</td></tr>
+<tr class="group"><td colspan="17">Pose-conditioned</td></tr>
+<tr class=""><td class="model"><img src="static/icons/tencent.png" alt="">WorldCrafter</td><td class="">14B</td><td class="best">61.41</td><td class="best">4.20</td><td class="best">15.88</td><td class="best">0.44</td><td class="second">0.42</td><td class="best">60.56</td><td class="best">36.13</td><td class="best">11.38</td><td class="">42.63</td><td class="">66.49</td><td class="">9.59</td><td class="">14.83</td><td class="">4.15</td><td class="">8.62</td><td class="">68.04</td></tr>
+<tr class=""><td class="model"><img src="static/icons/alaya.png" alt="">AlayaWorld</td><td class="">22B</td><td class="second">22.31</td><td class="">18.95</td><td class="">78.51</td><td class="">0.81</td><td class="">2.25</td><td class="second">22.26</td><td class="">3.20</td><td class="second">12.31</td><td class="">71.65</td><td class="">46.40</td><td class="">19.23</td><td class="">53.78</td><td class="">4.69</td><td class="">4.45</td><td class="">67.66</td></tr>
+<tr class=""><td class="model"><img src="static/icons/alaya.png" alt="">Alaya-EVOKE</td><td class="">14B</td><td class="">20.00</td><td class="">11.73</td><td class="">36.93</td><td class="">0.66</td><td class="">1.37</td><td class="">18.92</td><td class="">8.71</td><td class="">16.10</td><td class="second">35.80</td><td class="best">77.05</td><td class="best">1.89</td><td class="best">0.17</td><td class="">3.74</td><td class="">6.15</td><td class="">45.40</td></tr>
+<tr class=""><td class="model"><img src="static/icons/nvidia.png" alt="">Lyra 2.0</td><td class="">14B</td><td class="">13.80</td><td class="">6.59</td><td class="">17.76</td><td class="">0.50</td><td class="best">0.39</td><td class="">12.93</td><td class="second">9.15</td><td class="">14.00</td><td class="">57.66</td><td class="">62.18</td><td class="">13.92</td><td class="">22.14</td><td class="">9.40</td><td class="">52.83</td><td class="">63.74</td></tr>
+<tr class=""><td class="model"><img src="static/icons/riemann.png" alt="">Matrix-Game 3.5</td><td class="">5B</td><td class="">1.42</td><td class="">9.25</td><td class="">59.74</td><td class="">0.87</td><td class="">2.32</td><td class="">1.17</td><td class="">1.04</td><td class="">26.39</td><td class="">76.84</td><td class="">49.30</td><td class="">16.34</td><td class="">40.11</td><td class="">18.35</td><td class="">16.30</td><td class="">33.02</td></tr>
+<tr class=""><td class="model"><img src="static/icons/jd.png" alt="">Echo-WM</td><td class="">22B</td><td class="">0.62</td><td class="second">6.01</td><td class="">41.27</td><td class="">0.71</td><td class="">1.05</td><td class="">1.20</td><td class="">0.28</td><td class="">15.48</td><td class="best">29.96</td><td class="second">72.39</td><td class="second">4.77</td><td class="second">3.16</td><td class="">5.38</td><td class="">5.51</td><td class="">65.29</td></tr>
+<tr class=""><td class="model"><img src="static/icons/robbyant.png" alt="">LingBot-World 2.0</td><td class="">14B</td><td class="">0.28</td><td class="">9.60</td><td class="second">16.89</td><td class="second">0.49</td><td class="">0.60</td><td class="">0.75</td><td class="">0.67</td><td class="">14.95</td><td class="">62.67</td><td class="">67.64</td><td class="">10.39</td><td class="">4.55</td><td class="">5.76</td><td class="">5.92</td><td class="">64.88</td></tr>
+<tr class=""><td class="model"><img src="static/icons/nvidia.png" alt="">SANA-WM</td><td class="">2.6B</td><td class="">0.04</td><td class="">7.92</td><td class="">31.09</td><td class="">0.70</td><td class="">0.62</td><td class="">0.03</td><td class="">0.03</td><td class="">21.50</td><td class="">68.66</td><td class="">62.57</td><td class="">8.79</td><td class="">4.81</td><td class="">2.31</td><td class="">3.40</td><td class="">49.97</td></tr>
+<tr class=""><td class="model"><img src="static/icons/alibaba.png" alt="">DreamX-World</td><td class="">5B</td><td class="">0.00</td><td class="">14.74</td><td class="">34.00</td><td class="">0.70</td><td class="">0.75</td><td class="">0.05</td><td class="">0.05</td><td class="">13.83</td><td class="">46.83</td><td class="">52.54</td><td class="">32.70</td><td class="">29.66</td><td class="">3.06</td><td class="">2.32</td><td class="">42.41</td></tr>
+<tr class=""><td class="model"><img src="static/icons/cuhk.png" alt="">SolarWM</td><td class="">5B</td><td class="">0.00</td><td class="">16.12</td><td class="">72.44</td><td class="">0.86</td><td class="">2.50</td><td class="">0.00</td><td class="">0.00</td><td class="">20.13</td><td class="">81.27</td><td class="">29.49</td><td class="">28.82</td><td class="">70.47</td><td class="best">1.38</td><td class="best">1.11</td><td class="second">31.68</td></tr>
+<tr class=""><td class="model"><img src="static/icons/robbyant.png" alt="">LingBot-World 2.0</td><td class="">1.3B</td><td class="">-0.57</td><td class="">17.40</td><td class="">22.85</td><td class="">0.50</td><td class="">0.68</td><td class="">0.86</td><td class="">0.11</td><td class="">12.75</td><td class="">63.99</td><td class="">62.76</td><td class="">11.84</td><td class="">8.48</td><td class="second">1.86</td><td class="second">2.10</td><td class="best">16.55</td></tr>
+</tbody>
+</table></div>
+<p class="lb-note">Excess, Revisit, Closed and Quality are higher-better and the others lower-better. Angles are in degrees, Idle in degrees per second, Speed is the log<sub>2</sub> error of the speed ratio between adjacent walks, Runtime is seconds of compute per generated second, Latency is in seconds and Memory in GB. Green bold and underline mark the best and second best within each group. Closed also requires the measured rotation and displacement between the two visits to close.</p>
+</section>
+<div class="container">
+<section id="citation"><h2>Citation</h2>
+<pre>@article{ying2026wbenchlong,
+  title={WBench-Long: Benchmarking Interactive World Models from Minute to Hour},
+  author={Ying, Kaining and Hu, Hengrui and Ren, Siyu and Chen, Fengjiao and Cao, Xuezhi and Ding, Henghui},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
+</section>
+<section id="contact"><h2>Contact</h2>
+<div class="contact"><img src="../imgs/wx_qr.png" alt="WeChat group"><p>Open an <a href="https://github.com/meituan-longcat/WBench/issues">issue</a> on GitHub, scan the QR code to join the WeChat group, or write to Kaining Ying (kaining.ying.cv@gmail.com), Siyu Ren (rensiyu07@meituan.com) and Henghui Ding (henghui.ding@gmail.com).</p></div>
+</section>
+</div>
+<footer><a href="../">WBench</a><a href="https://github.com/meituan-longcat/WBench">GitHub</a><a href="https://huggingface.co/datasets/meituan-longcat/WBench-Long">Dataset</a><a href="https://modelscope.cn/datasets/meituan-longcat/WBench-Long">ModelScope</a><p style="margin-top:8px">© 2026 Fudan University and Meituan LongCat Team</p></footer>
+</body>
+</html>
