@@ -9,22 +9,18 @@
   <h1>WBench: Benchmarks for Interactive Video World Models</h1>
 </div>
 
-<div align="center">
-
-[![Homepage](https://img.shields.io/badge/Homepage-blue?style=for-the-badge&logo=google-chrome&logoColor=white)](https://meituan-longcat.github.io/WBench/)
-[![Paper](https://img.shields.io/badge/Paper-red?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.25874)
-[![WBench](https://img.shields.io/badge/WBench-FFD21E?style=for-the-badge&logo=huggingface&logoColor=333)](https://huggingface.co/datasets/meituan-longcat/WBench)
-[![WBench-Long](https://img.shields.io/badge/WBench--Long-FFD21E?style=for-the-badge&logo=huggingface&logoColor=333)](https://huggingface.co/datasets/meituan-longcat/WBench-Long)
-
-</div>
-
 This repository holds the WBench family of benchmarks from the Meituan LongCat Team. Each benchmark lives in its own
 folder with its own code, environments, dataset and model adapters, and shares no code with the others.
 
-| Benchmark | Folder | What it evaluates | Dataset |
-|:---|:---|:---|:---|
-| **WBench** | [`wbench/`](wbench/) | 39 video world models over 289 multi-turn cases with navigation, subject action, event editing and perspective switching, scored with 22 metrics in 5 dimensions | [meituan-longcat/WBench](https://huggingface.co/datasets/meituan-longcat/WBench) |
-| **WBench-Long** | [`wbench-long/`](wbench-long/) | Interactive world models on 840 first-person navigation sessions from 1 minute to 1 hour over 120 scenes, scored with 15 metrics on control fidelity, world consistency, visual quality and efficiency | [meituan-longcat/WBench-Long](https://huggingface.co/datasets/meituan-longcat/WBench-Long) |
+| Benchmark | Paper | Homepage | Leaderboard | Code | 🤗 Hugging Face | ModelScope |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **WBench** | [arXiv](https://arxiv.org/abs/2605.25874) | [Homepage](https://meituan-longcat.github.io/WBench/) | [Leaderboard](https://meituan-longcat.github.io/WBench/#leaderboard) | [`wbench/`](wbench/) | [Data](https://huggingface.co/datasets/meituan-longcat/WBench) · [Examples](https://huggingface.co/datasets/meituan-longcat/WBench-examples) · [Weights](https://huggingface.co/meituan-longcat/WBench-weights) | [Data](https://modelscope.cn/datasets/meituan-longcat/WBench) · [Examples](https://modelscope.cn/datasets/meituan-longcat/WBench-examples) · [Weights](https://modelscope.cn/models/meituan-longcat/WBench-weights) |
+| **WBench-Long** | Coming soon | [Homepage](https://meituan-longcat.github.io/WBench-Long/) | [Leaderboard](https://meituan-longcat.github.io/WBench-Long/#leaderboard) | [`wbench-long/`](wbench-long/) | [Data](https://huggingface.co/datasets/meituan-longcat/WBench-Long) | [Data](https://modelscope.cn/datasets/meituan-longcat/WBench-Long) |
+
+- **WBench** evaluates 39 video world models over 289 multi-turn cases with navigation, subject action, event editing
+  and perspective switching, scored with 22 metrics in 5 dimensions.
+- **WBench-Long** evaluates interactive world models on 840 first-person navigation sessions from 1 minute to 1 hour
+  over 120 scenes, scored with 15 metrics on control fidelity, world consistency, visual quality and efficiency.
 
 ## 🚀 Quick Start
 
