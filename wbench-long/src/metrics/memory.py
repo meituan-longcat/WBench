@@ -6,6 +6,7 @@ and the first frame stayed out of view (covisibility at most AWAY_COVIS) for two
 picture in place never leaves. Covisibility is the share of DINOv2 patches of one frame with a mutual nearest
 patch in the other at a place consistent with one homography; too few matches leave it unknown, never "left".
 """
+import os
 from typing import Sequence, Tuple
 
 import numpy as np
@@ -100,6 +101,7 @@ class RevisitMeter:
     def __init__(self, cache_dir: str, device: str = "cuda"):
         from dreamsim import dreamsim
 
+        os.makedirs(os.path.dirname(cache_dir), exist_ok=True)  # dreamsim creates only the last directory
         self.dreamsim, self.preprocess = dreamsim(pretrained=True, cache_dir=cache_dir, device=device)
         self.device = device
 
