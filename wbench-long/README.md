@@ -193,6 +193,19 @@ patches/               fixes to third-party code (docs/models.md)
 timing.txt             the five sessions of the efficiency runs
 ```
 
+## 📝 Citation
+
+If you find our work useful, please consider citing:
+
+```bibtex
+@article{ying2026wbenchlong,
+  title={WBench-Long: Benchmarking Interactive World Models from Minute to Hour},
+  author={Ying, Kaining and Hu, Hengrui and Ren, Siyu and Chen, Fengjiao and Cao, Xuezhi and Ding, Henghui},
+  journal={arXiv preprint},
+  year={2026}
+}
+```
+
 ## 🙏 Acknowledgement
 
 - [Depth Anything 3](https://github.com/ByteDance-Seed/Depth-Anything-3) — camera motion estimation

@@ -13,8 +13,8 @@
 
 [![Homepage](https://img.shields.io/badge/Homepage-blue?style=for-the-badge&logo=google-chrome&logoColor=white)](https://meituan-longcat.github.io/WBench/)
 [![Paper](https://img.shields.io/badge/Paper-red?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.25874)
-[![WBench](https://img.shields.io/badge/WBench-4285F4?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/datasets/meituan-longcat/WBench)
-[![WBench-Long](https://img.shields.io/badge/WBench--Long-4285F4?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/datasets/meituan-longcat/WBench-Long)
+[![WBench](https://img.shields.io/badge/WBench-FFD21E?style=for-the-badge&logo=huggingface&logoColor=333)](https://huggingface.co/datasets/meituan-longcat/WBench)
+[![WBench-Long](https://img.shields.io/badge/WBench--Long-FFD21E?style=for-the-badge&logo=huggingface&logoColor=333)](https://huggingface.co/datasets/meituan-longcat/WBench-Long)
 
 </div>
 
@@ -60,6 +60,13 @@ row in the table above.
   title={WBench: A Comprehensive Multi-turn Benchmark for Interactive Video World Model Evaluation},
   author={Ying, Kaining and Hu, Hengrui and Ren, Siyu and Li, Jiamu and Chen, Fengjiao and Wang, Ziwen and Cao, Xuezhi and Cai, Xunliang and Ding, Henghui},
   journal={arXiv preprint arXiv:2605.25874},
+  year={2026}
+}
+
+@article{ying2026wbenchlong,
+  title={WBench-Long: Benchmarking Interactive World Models from Minute to Hour},
+  author={Ying, Kaining and Hu, Hengrui and Ren, Siyu and Chen, Fengjiao and Cao, Xuezhi and Ding, Henghui},
+  journal={arXiv preprint},
   year={2026}
 }
 ```
