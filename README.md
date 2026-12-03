@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="wbench/assets/longcat-combine-dark.svg">
-    <img src="wbench/assets/longcat-combine.svg" width="250">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/longcat-combine-dark.svg">
+    <img src="assets/longcat-combine.svg" width="250">
   </picture>
 </div>
 
