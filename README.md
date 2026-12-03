@@ -9,6 +9,10 @@
   <h1>WBench: Benchmarks for Interactive Video World Models</h1>
 </div>
 
+<div align="center">
+  <img src="assets/vision.jpg" width="85%">
+</div>
+
 This repository holds the WBench family of benchmarks from the Meituan LongCat Team. Each benchmark lives in its own
 folder with its own code, environments, dataset and model adapters, and shares no code with the others.
 
