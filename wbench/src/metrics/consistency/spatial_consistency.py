@@ -28,13 +28,15 @@ METRIC_NAME = "spatial_consistency"
 
 NAVI_ACTIONS = {
     "W", "A", "S", "D", "left", "right", "up", "down",
-    "W+up", "W+down", "W+A", "W+D", "W+left", "W+right",
+    "W+up", "W+down", "W+A", "W+D", "S+A", "S+D", "W+left", "W+right",
 }
 SYMMETRIC_PAIRS = {
     ("left", "right"), ("right", "left"),
     ("A", "D"), ("D", "A"),
     ("W", "S"), ("S", "W"),
     ("up", "down"), ("down", "up"),
+    ("W+A", "S+D"), ("S+D", "W+A"),
+    ("W+D", "S+A"), ("S+A", "W+D"),
 }
 
 
@@ -111,8 +113,13 @@ def evaluate_case(
         cap.release()
         return None
 
-    per_turn = n_poses / n_turns
-    last_turn_start = int(round((n_turns - 1) * per_turn))
+    from ...utils.turn_splitter import provided_turn_frames
+    frames = provided_turn_frames(npz_path, n_turns)
+    if frames:
+        last_turn_start = min(n_poses - 1, -(-frames[-2] // stride))
+    else:
+        per_turn = n_poses / n_turns
+        last_turn_start = int(round((n_turns - 1) * per_turn))
     best_index, best_rot = last_turn_start, 999.0
     for pose_idx in range(last_turn_start, n_poses):
         rotation = rot_angle_deg(poses[0, :3, :3].T @ poses[pose_idx, :3, :3])

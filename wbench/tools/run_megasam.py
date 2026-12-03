@@ -130,6 +130,13 @@ def run_single(video_path, output_path, device="0", target_fps=15.0,
         n = extract_frames(video_path, frames_dir, stride)
         print(f"[TIME] extract: {time.time() - t0:.1f}s ({n} frames)")
 
+        # DepthVideo 预分配固定长度的显存缓冲区，帧数超过 buffer 会直接报
+        # "expanded size of the tensor (1024) must match ..."。上游默认 1024，
+        # long-horizon 视频（>1000 帧）必须按实际帧数放大。每槽约 7MB @480x640。
+        buffer = max(1024, ((int(n * 1.05) + 255) // 256) * 256)
+        if buffer > 1024:
+            print(f"[INFO] {scene_name}: {n} frames > 1024 → --buffer {buffer}")
+
         def run_cmd(cmd):
             if has_taskset and cpu_list:
                 cmd = ["taskset", "-c", cpu_list] + cmd
@@ -150,7 +157,8 @@ def run_single(video_path, output_path, device="0", target_fps=15.0,
         run_cmd([sys.executable, "camera_tracking_scripts/test_demo.py",
                  "--datapath", str(frames_dir), "--weights", str(MEGASAM_CKPT),
                  "--scene_name", scene_name, "--mono_depth_path", str(mono_root),
-                 "--metric_depth_path", str(metric_root), "--disable_vis"])
+                 "--metric_depth_path", str(metric_root), "--disable_vis",
+                 "--buffer", str(buffer)])
 
         npz_path = MEGASAM_ROOT / "outputs" / f"{scene_name}_droid.npz"
         if npz_path.exists():

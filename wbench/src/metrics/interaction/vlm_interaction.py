@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image
 
 from ..vlm.vlm_evaluator import VLMClient
+from ...utils.turn_splitter import provided_turn_frames
 
 logger = logging.getLogger(__name__)
 
@@ -341,12 +342,16 @@ def _sample_turn_frames(video_path: str, n_turns: int, target_fps: float = 3.0):
     fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     frames_per_turn = total_frames // n_turns
+    provided = provided_turn_frames(video_path, n_turns)
     step = max(1, round(fps / target_fps))
 
     turn_frames = {}
     for t in range(1, n_turns + 1):
-        start = (t - 1) * frames_per_turn
-        end = t * frames_per_turn if t < n_turns else total_frames
+        if provided:
+            start, end = provided[t - 1], min(provided[t], total_frames)
+        else:
+            start = (t - 1) * frames_per_turn
+            end = t * frames_per_turn if t < n_turns else total_frames
         turn_frames[t] = []
         cap.set(cv2.CAP_PROP_POS_FRAMES, start)
         fid = start
@@ -372,12 +377,16 @@ def _sample_early_late(video_path: str, n_turns: int, n_each: int = 3,
     fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     frames_per_turn = total_frames // n_turns
+    provided = provided_turn_frames(video_path, n_turns)
 
     turn_early = {}
     turn_late = {}
     for t in range(1, n_turns + 1):
-        start = (t - 1) * frames_per_turn
-        end = t * frames_per_turn if t < n_turns else total_frames
+        if provided:
+            start, end = provided[t - 1], min(provided[t], total_frames)
+        else:
+            start = (t - 1) * frames_per_turn
+            end = t * frames_per_turn if t < n_turns else total_frames
         seg_len = end - start
         seg_dur = seg_len / fps
 
