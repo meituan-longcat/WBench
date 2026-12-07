@@ -101,6 +101,31 @@ def normalize_action(action: str) -> str:
 ACTION_TO_MOTION = {normalize_action(k): v for k, v in ACTION_TO_MOTION.items()}
 
 
+# Typical displacement of one turn, by motion group, relative to a forward turn.
+# Strafing covers far less ground than walking forward over the same turn, so a
+# single absolute threshold called ~50% of A/D turns static but only ~18% of W/S
+# turns, and inflated their GT length by the same amount. Measured over 198 turns
+# from 48 videos (7 models): median displacement 0.78 for W/S vs 0.092 for A/D.
+# That sample over-represents low-displacement cases, so re-measure on the full
+# case set before relying on these for a published number. "pitch" had too few
+# samples to measure and is left at 1.0.
+DISP_SCALE_BY_GROUP = {
+    "forward_back": 1.00,
+    "lateral": 0.12,
+    "yaw": 1.00,
+    "pitch": 1.00,
+}
+
+
+def _disp_scale(action: str) -> float:
+    """Expected displacement of `action`, relative to a forward turn."""
+    parts = normalize_action(action).split("+")
+    scales = [DISP_SCALE_BY_GROUP.get(_SYMMETRIC_GROUPS.get(p), 1.0) for p in parts]
+    # Composite keys take the smaller scale: erring low keeps a genuinely moving
+    # turn from being called static, which is by far the costlier mistake.
+    return min(scales) if scales else 1.0
+
+
 # ── Geometry helpers ──────────────────────────────────────────────────────────
 
 def _rot_angle_deg(R: np.ndarray) -> float:
@@ -346,7 +371,15 @@ def _build_gt_translation(pred_turn: np.ndarray, action: str, R_world: np.ndarra
     direction = direction / (np.linalg.norm(direction) + 1e-12)
     world_dir = R_world @ direction
     pred_disp = np.linalg.norm(pred_turn[-1, :3, 3] - pred_turn[0, :3, 3])
-    gt_disp = pred_disp if pred_disp > MIN_DISP_THRESHOLD else FALLBACK_DISP
+    # Scale the static-turn threshold and the fallback length to what this
+    # action is expected to cover, then blend rather than switch between them:
+    # at pred_disp == tau both branches give tau, so the ~10x jump the old
+    # `pred if pred > 0.1 else 1.0` produced between 0.099 and 0.101 is gone.
+    scale = _disp_scale(action)
+    tau = MIN_DISP_THRESHOLD * scale
+    fallback = FALLBACK_DISP * scale
+    w = min(pred_disp / tau, 1.0) if tau > 0 else 1.0
+    gt_disp = w * pred_disp + (1.0 - w) * fallback
 
     seg = np.zeros((nf, 4, 4))
     start_pos = pred_turn[0, :3, 3]
