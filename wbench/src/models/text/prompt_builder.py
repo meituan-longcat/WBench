@@ -50,7 +50,6 @@ def build_turn_prompt(
     case: Dict[str, Any],
     interaction: Dict[str, Any],
     perspective: str = "first_person",
-    is_first_turn: bool = False,
 ) -> str:
     """
     Build a text prompt for a single generation turn.
@@ -59,25 +58,30 @@ def build_turn_prompt(
         case: Full case dict (contains environment_prompt, character_prompt, etc.)
         interaction: Single interaction dict {"type": ..., "action": ...}
         perspective: "first_person" or "third_person"
-        is_first_turn: Whether this is the first turn (include scene description)
 
     Returns:
         Complete prompt string for the video generation model.
     """
     parts = []
 
-    # Scene context (always include for consistency)
+    # Scene context, in every turn. This used to sit behind an `is_first_turn`
+    # flag, but `BaseVideoModel._build_turn_prompt` passes no turn index, so no
+    # caller could ever set it: the models routed through here never received
+    # the scene description at all, while every model on the base path received
+    # it each turn. Setting adherence asks whether the generated video matches
+    # environment_prompt / character_prompt, and that prompt names content the
+    # camera only uncovers in later turns, so the model has to be told in the
+    # turn it is being scored on.
     env = case.get("environment_prompt", "")
     char = case.get("character_prompt", "")
     persp_prompt = case.get("perspective_prompt", "")
 
-    if is_first_turn:
-        if env:
-            parts.append(env)
-        if char:
-            parts.append(char)
-        if persp_prompt:
-            parts.append(persp_prompt)
+    if env:
+        parts.append(env)
+    if char:
+        parts.append(char)
+    if persp_prompt:
+        parts.append(persp_prompt)
 
     itype = interaction.get("type", "")
     action = interaction.get("action", "")
