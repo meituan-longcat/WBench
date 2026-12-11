@@ -41,6 +41,7 @@ warnings.filterwarnings("ignore")
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PROJECT_ROOT)
+from src.metrics.interaction.navigation_protocol import METRIC_NAV_PROTOCOL, NAV_ACTIONS
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -850,7 +851,7 @@ def run_phase_vlm(model, video_dir, vlm_workers=8, metrics=None):
 # Report Generation
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def generate_report(model, eval_dir, video_dir, cases_dir):
+def generate_report(model, eval_dir, video_dir, cases_dir, navigation_protocol=None):
     """Merge per-metric results into per-case JSONs and generate report."""
     import numpy as np
 
@@ -858,11 +859,21 @@ def generate_report(model, eval_dir, video_dir, cases_dir):
 
     # Determine navi cases
     navi_ids = set()
+    metric_nav_ids = set()
     for vp in videos:
         cid = video_to_case_id(vp)
         cd = load_case(cid, cases_dir)
         if is_navi_case(cd):
             navi_ids.add(cid)
+        if navigation_protocol and cd and any(t.get("action") in NAV_ACTIONS for t in cd.get("interactions", [])):
+            metric_nav_ids.add(cid)
+    if navigation_protocol:
+        if navigation_protocol != METRIC_NAV_PROTOCOL:
+            raise ValueError(f"unknown navigation protocol: {navigation_protocol}")
+        missing = sorted(cid for cid in metric_nav_ids if not os.path.isfile(
+            os.path.join(eval_dir, navigation_protocol, f"case_{cid}.json")))
+        if not metric_nav_ids or missing:
+            raise ValueError(f"no complete {navigation_protocol} results; missing Navi cases: {missing}")
 
     # Collect scores from per-metric directories
     all_scores = {}  # case_id → {metric: score}
@@ -870,17 +881,27 @@ def generate_report(model, eval_dir, video_dir, cases_dir):
                       "dynamic_degree", "motion_smoothness", "hpsv3_quality"}
 
     for metric in GPU_COMPUTE_UNITS:
-        metric_dir = os.path.join(eval_dir, metric)
+        alternate = navigation_protocol and metric == "navigation_trajectory"
+        metric_dir = os.path.join(eval_dir, navigation_protocol if alternate else metric)
         if not os.path.isdir(metric_dir):
             continue
         for f in os.listdir(metric_dir):
             if not f.endswith(".json"):
                 continue
             cid = f.replace("case_", "").replace(".json", "")
-            try:
-                data = json.load(open(os.path.join(metric_dir, f)))
-            except Exception:
+            if alternate and cid not in metric_nav_ids:
                 continue
+            try:
+                with open(os.path.join(metric_dir, f)) as record:
+                    data = json.load(record)
+            except Exception:
+                if alternate:
+                    raise
+                continue
+            if alternate and (data.get("protocol") != navigation_protocol or
+                              str(data.get("case_id")) != cid or
+                              not {"accuracy", "consistency"} <= data.keys()):
+                raise ValueError(f"invalid {navigation_protocol} case record: {f}")
 
             if cid not in all_scores:
                 all_scores[cid] = {}
@@ -982,7 +1003,9 @@ def generate_report(model, eval_dir, video_dir, cases_dir):
         "navi": agg(navi_metrics),
     }
 
-    report_path = os.path.join(eval_dir, "report.json")
+    if navigation_protocol:
+        report["navigation_protocol"] = navigation_protocol
+    report_path = os.path.join(eval_dir, f"report_{navigation_protocol}.json" if navigation_protocol else "report.json")
     with open(report_path, "w") as f:
         json.dump(report, f, indent=2)
     print(f"\n  Report saved: {report_path}")
@@ -1045,7 +1068,12 @@ def main():
     parser.add_argument("--skip_da3", action="store_true")
     parser.add_argument("--work_dir", type=str, default="work_dirs")
     parser.add_argument("--vlm_workers", type=int, default=8, help="VLM concurrent threads")
+    parser.add_argument("--navigation_protocol", choices=[METRIC_NAV_PROTOCOL],
+                        help="Report with separately scored metric navigation instead of MegaSAM")
     args = parser.parse_args()
+    if args.navigation_protocol and (args.phase != "report" or args.video):
+        parser.error("--navigation_protocol selects batch results for --phase report; "
+                     "compute them first with tools/run_metric_navigation.py")
 
     # Single video mode
     if args.video:
@@ -1097,7 +1125,7 @@ def main():
         model_dir = os.path.dirname(video_dir)
         eval_dir = os.path.join(model_dir, "evaluation")
         cases_dir = os.path.join(PROJECT_ROOT, "data", "cases")
-        report = generate_report(args.model, eval_dir, video_dir, cases_dir)
+        report = generate_report(args.model, eval_dir, video_dir, cases_dir, args.navigation_protocol)
 
         # Print summary
         print(f"\n{'='*70}")
