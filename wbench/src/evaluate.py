@@ -96,11 +96,7 @@ def evaluate_navigation(poses_path: str, case_data: dict) -> Dict[str, Any]:
     import numpy as np
     from src.metrics.interaction.navigation_trajectory import evaluate_navigation as _eval_nav
 
-    NAVI_ACTIONS = {
-        "W", "A", "S", "D", "left", "right", "up", "down",
-        "W+A", "W+D", "S+D",
-        "W+left", "W+right", "W+up", "W+down",
-    }
+    from src.metrics.interaction.navigation_protocol import NAV_ACTIONS
 
     npz = np.load(poses_path)
     poses = npz["cam_c2w"]
@@ -120,7 +116,7 @@ def evaluate_navigation(poses_path: str, case_data: dict) -> Dict[str, Any]:
     else:
         per_turn = n_poses // n_turns
         all_bounds = [(i * per_turn, min((i + 1) * per_turn, n_poses)) for i in range(n_turns)]
-    nav_mask = [a in NAVI_ACTIONS for a in all_actions]
+    nav_mask = [a in NAV_ACTIONS for a in all_actions]
     nav_actions = [a for a, m in zip(all_actions, nav_mask) if m]
     nav_bounds = [b for b, m in zip(all_bounds, nav_mask) if m]
 
