@@ -162,6 +162,8 @@ python main.py --model my_model --phase vlm           # VLM metrics (API)
 python main.py --model my_model --phase report        # Aggregate report
 ```
 
+For an opt-in NavScore using VGGT-Omega, a 5 cm metric stationarity check, and evidence of incorrect direction, see [Metric navigation](docs/METRIC_NAVIGATION.md). It writes a separate report and leaves the default results intact.
+
 **Note:** the pipeline above covers 21 of the 22 metrics. `visual_plausibility` is the exception — it runs in the **separate `wbench-vp` environment** (set up in [Quick Start](#-quick-start)):
 ```bash
 conda activate wbench-vp
