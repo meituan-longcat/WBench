@@ -311,8 +311,6 @@ footer a{color:#666;text-decoration:none;margin:0 12px}
 .availability-filter{margin-left:0}
 .leaderboard-title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .leaderboard-title-row h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:0}
-.navi-update-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.navi-update-note{font-size:12px;color:#64748b;line-height:1.5;white-space:normal;flex:1 1 320px}
 .leaderboard-updated{color:#94a3b8;font:400 12px/1.5 'Inter',sans-serif;letter-spacing:0;white-space:nowrap}
 .leaderboard-title-row .leaderboard-actions{margin-top:0}
 .filter-group button{white-space:nowrap}
@@ -1093,7 +1091,6 @@ function renderGallery(){
   function updateAvailabilityCounts(){
     var splitButton=document.querySelector('[data-split].active');
     var full=splitButton&&splitButton.dataset.split==='full';
-    if(naviNote)naviNote.hidden=full||currentVlm()!=='qwen';
     var table=document.getElementById(full?'table-full':'table-navi');
     var detail=document.getElementById(full?'table-detail-full':'table-detail');
     var metricCount=document.querySelector('#leaderboard button[data-view="metrics"] small');
@@ -1220,10 +1217,6 @@ function renderGallery(){
     var vlmRow=document.createElement('div');
     vlmRow.className='filter-row vlm-row';
     vlmRow.appendChild(vlmGroup);
-    var naviNote=document.createElement('span');
-    naviNote.className='navi-update-note';
-    naviNote.innerHTML='15 entries use the Dec 16 <a href="https://github.com/meituan-longcat/WBench/blob/main/wbench/docs/METRIC_NAVIGATION.md">navigation protocol</a> and <a href="https://github.com/meituan-longcat/WBench/pull/27">all-turn scene scoring</a>. AAWorld, Coreeny-wm-dev, JoyAI-Echo flash and XGEN-Jing 4-step AR retain earlier scores.';
-    vlmRow.appendChild(naviNote);
     availabilityRow.insertAdjacentElement('afterend',vlmRow);
   }
 
