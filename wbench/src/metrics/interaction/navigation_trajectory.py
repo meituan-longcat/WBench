@@ -338,8 +338,7 @@ def _estimate_orbit_radius(pred_turn: np.ndarray) -> Optional[float]:
 
 # ── Adaptive GT builders ──────────────────────────────────────────────────────
 
-def _build_gt_translation(pred_turn: np.ndarray, action: str, R_world: np.ndarray,
-                          stationary: Optional[bool] = None) -> np.ndarray:
+def _build_gt_translation(pred_turn: np.ndarray, action: str, R_world: np.ndarray) -> np.ndarray:
     """Pure translation GT: straight line in expected direction, length matches pred."""
     nf = len(pred_turn)
     act_n = normalize_action(action)
@@ -347,8 +346,7 @@ def _build_gt_translation(pred_turn: np.ndarray, action: str, R_world: np.ndarra
     direction = direction / (np.linalg.norm(direction) + 1e-12)
     world_dir = R_world @ direction
     pred_disp = np.linalg.norm(pred_turn[-1, :3, 3] - pred_turn[0, :3, 3])
-    moving = pred_disp > MIN_DISP_THRESHOLD if stationary is None else not stationary
-    gt_disp = pred_disp if moving else FALLBACK_DISP
+    gt_disp = pred_disp if pred_disp > MIN_DISP_THRESHOLD else FALLBACK_DISP
 
     seg = np.zeros((nf, 4, 4))
     start_pos = pred_turn[0, :3, 3]
@@ -360,8 +358,7 @@ def _build_gt_translation(pred_turn: np.ndarray, action: str, R_world: np.ndarra
     return seg
 
 
-def _build_gt_rotation(pred_turn: np.ndarray, action: str, perspective: str,
-                       stationary: Optional[bool] = None) -> np.ndarray:
+def _build_gt_rotation(pred_turn: np.ndarray, action: str, perspective: str) -> np.ndarray:
     """Rotation GT: adaptive orbit with R and theta inferred from pred."""
     nf = len(pred_turn)
     pred_rot = _total_rotation_deg(pred_turn)
@@ -390,9 +387,7 @@ def _build_gt_rotation(pred_turn: np.ndarray, action: str, perspective: str,
     gt_range = np.linalg.norm(gt_pos, axis=1).mean() + 1e-12
     pred_range = np.linalg.norm(pred_pos, axis=1).mean() + 1e-12
 
-    if stationary is None:
-        stationary = pred_range < MIN_DISP_THRESHOLD
-    if pred_rot < MIN_ROT_THRESHOLD or stationary:
+    if pred_rot < MIN_ROT_THRESHOLD or pred_range < MIN_DISP_THRESHOLD:
         scale = 1.0
     else:
         scale = pred_range / gt_range
@@ -547,7 +542,6 @@ def evaluate_navigation(
     turn_bounds: List[Tuple[int, int]],
     actions: List[str],
     perspective: str = "first_person",
-    static_override: Optional[Sequence[Optional[bool]]] = None,
 ) -> Dict[str, float]:
     """
     Evaluate navigation trajectory quality using nATE-based NavScore.
@@ -557,28 +551,23 @@ def evaluate_navigation(
         turn_bounds: Per-turn pose index ranges [(start, end), ...]
         actions: Per-turn actions ["W", "right", ...]
         perspective: "first_person" or "third_person"
-        static_override: Optional per-turn translation decisions. None keeps the baseline.
 
     Returns:
         Dict with: NavScore, nATE_t, nATE_r, cnATE_t, cnATE_r, etc.
     """
     assert len(turn_bounds) == len(actions)
-    if static_override is None:
-        static_override = [None] * len(actions)
-    if len(static_override) != len(actions):
-        raise ValueError("one static decision required per navigation turn")
 
     R_world = poses[turn_bounds[0][0], :3, :3].copy()
     gt_segments = []
     current_pos = poses[turn_bounds[0][0], :3, 3].copy()
 
-    for (s, e), act, still in zip(turn_bounds, actions, static_override):
+    for (s, e), act in zip(turn_bounds, actions):
         pred_turn = poses[s:e]
 
         if _is_pure_translation(act):
-            gt_seg = _build_gt_translation(pred_turn, act, R_world, still)
+            gt_seg = _build_gt_translation(pred_turn, act, R_world)
         else:
-            gt_seg = _build_gt_rotation(pred_turn, act, perspective, still)
+            gt_seg = _build_gt_rotation(pred_turn, act, perspective)
 
         offset = current_pos - gt_seg[0, :3, 3]
         gt_seg_global = gt_seg.copy()
