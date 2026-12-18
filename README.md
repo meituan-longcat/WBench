@@ -10,9 +10,7 @@
 </div>
 
 <div align="center">
-
-$\Large\color{#0a7d6b}{\textbf{\textsf{ICLR 2027}}}$
-
+  <img src="assets/iclr2027.svg" alt="ICLR 2027" height="30">
 </div>
 
 <div align="center">
