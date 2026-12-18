@@ -18,14 +18,14 @@ folder with its own code, environments, dataset and model adapters, and shares n
 
 | Benchmark | Paper | Homepage | Leaderboard | Code | Hugging Face | ModelScope |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **WBench** | [arXiv](https://arxiv.org/abs/2605.25874) | [Homepage](https://meituan-longcat.github.io/WBench/) | [Leaderboard](https://meituan-longcat.github.io/WBench/#leaderboard) | [`wbench/`](wbench/) | [Data](https://huggingface.co/datasets/meituan-longcat/WBench) · [Examples](https://huggingface.co/datasets/meituan-longcat/WBench-examples) · [Weights](https://huggingface.co/meituan-longcat/WBench-weights) | [Data](https://modelscope.cn/datasets/meituan-longcat/WBench) · [Examples](https://modelscope.cn/datasets/meituan-longcat/WBench-examples) · [Weights](https://modelscope.cn/models/meituan-longcat/WBench-weights) |
+| **WBench** (ICLR 2027) | [arXiv](https://arxiv.org/abs/2605.25874) | [Homepage](https://meituan-longcat.github.io/WBench/) | [Leaderboard](https://meituan-longcat.github.io/WBench/#leaderboard) | [`wbench/`](wbench/) | [Data](https://huggingface.co/datasets/meituan-longcat/WBench) · [Examples](https://huggingface.co/datasets/meituan-longcat/WBench-examples) · [Weights](https://huggingface.co/meituan-longcat/WBench-weights) | [Data](https://modelscope.cn/datasets/meituan-longcat/WBench) · [Examples](https://modelscope.cn/datasets/meituan-longcat/WBench-examples) · [Weights](https://modelscope.cn/models/meituan-longcat/WBench-weights) |
 | **WBench-Long** | [arXiv](https://arxiv.org/abs/2612.05396) | [Homepage](https://meituan-longcat.github.io/WBench/long/) | [Leaderboard](https://meituan-longcat.github.io/WBench/long/#leaderboard) | [`wbench-long/`](wbench-long/) | [Data](https://huggingface.co/datasets/meituan-longcat/WBench-Long) | [Data](https://modelscope.cn/datasets/meituan-longcat/WBench-Long) |
 
 <div align="center">
   <img src="wbench/assets/qr_code.png" width="300">
 </div>
 
-## WBench
+## WBench (ICLR 2027)
 
 WBench evaluates 39 video world models over 289 multi-turn cases with navigation, subject action, event editing and
 perspective switching, scored with 22 metrics in 5 dimensions. See [`wbench/README.md`](wbench/README.md).
@@ -69,11 +69,11 @@ cd WBench/wbench-long     # WBench-Long: see wbench-long/README.md
 ## 📝 Citation
 
 ```bibtex
-@article{ying2026wbenchcomprehensivemultiturnbenchmark,
+@inproceedings{ying2027wbench,
   title={WBench: A Comprehensive Multi-turn Benchmark for Interactive Video World Model Evaluation},
-  author={Ying, Kaining and Hu, Hengrui and Ren, Siyu and Li, Jiamu and Chen, Fengjiao and Wang, Ziwen and Cao, Xuezhi and Cai, Xunliang and Ding, Henghui},
-  journal={arXiv preprint arXiv:2605.25874},
-  year={2026}
+  author={Ying, Kaining and Hu, Hengrui and Ren, Siyu and Li, Jiamu and Chen, Fengjiao and Wang, Ziwen and Cao, Xuezhi and Ding, Henghui},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
 }
 
 @article{ying2026wbenchlong,
