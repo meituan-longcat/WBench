@@ -10,6 +10,10 @@
 </div>
 
 <div align="center">
+  <img src="assets/iclr2027.svg" alt="ICLR 2027" height="30">
+</div>
+
+<div align="center">
   <img src="assets/vision.jpg" width="85%">
 </div>
 
