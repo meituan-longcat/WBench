@@ -11,7 +11,7 @@
 
 <div align="center">
 
-$\textcolor{#0a7d6b}{\textbf{\Large ICLR 2027}}$
+$\Large\color{#0a7d6b}{\textbf{\textsf{ICLR 2027}}}$
 
 </div>
 
