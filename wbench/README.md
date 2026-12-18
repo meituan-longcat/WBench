@@ -11,7 +11,7 @@
 
 <div align="center">
 
-**Kaining Ying**<sup><img src="assets/icon/fudan.svg" height="10">&ast;</sup>, **Hengrui Hu**<sup><img src="assets/icon/fudan.svg" height="10">&ast;</sup>, **Siyu Ren**<sup><img src="assets/icon/longcat-color.png" height="10"></sup>, Jiamu Li<sup><img src="assets/icon/longcat-color.png" height="10"></sup>, Fengjiao Chen<sup><img src="assets/icon/longcat-color.png" height="10"></sup>,<br>Ziwen Wang<sup><img src="assets/icon/longcat-color.png" height="10"></sup>, Xuezhi Cao<sup><img src="assets/icon/longcat-color.png" height="10"></sup>, Xunliang Cai<sup><img src="assets/icon/longcat-color.png" height="10"></sup>, Henghui Ding<sup><img src="assets/icon/fudan.svg" height="10"></sup> <sup>[✉️](mailto:hhding@fudan.edu.cn)</sup>
+**Kaining Ying**<sup><img src="assets/icon/fudan.svg" height="10">&ast;</sup>, **Hengrui Hu**<sup><img src="assets/icon/fudan.svg" height="10">&ast;</sup>, **Siyu Ren**<sup><img src="assets/icon/longcat-color.png" height="10"></sup>, Jiamu Li<sup><img src="assets/icon/longcat-color.png" height="10"></sup>, Fengjiao Chen<sup><img src="assets/icon/longcat-color.png" height="10"></sup>,<br>Ziwen Wang<sup><img src="assets/icon/longcat-color.png" height="10"></sup>, Xuezhi Cao<sup><img src="assets/icon/longcat-color.png" height="10"></sup>, Henghui Ding<sup><img src="assets/icon/fudan.svg" height="10"></sup> <sup>[✉️](mailto:hhding@fudan.edu.cn)</sup>
 <br>
 <sup><img src="assets/icon/fudan.svg" height="12"></sup> Fudan University &nbsp;&nbsp; <sup><img src="assets/icon/longcat-color.png" height="12"></sup> Meituan LongCat Team
 
@@ -20,6 +20,7 @@
 <div align="center">
 
 [![Homepage](https://img.shields.io/badge/Homepage-blue?style=for-the-badge&logo=google-chrome&logoColor=white)](https://meituan-longcat.github.io/WBench/)
+[![ICLR 2027](https://img.shields.io/badge/ICLR_2027-8A2BE2?style=for-the-badge)](https://arxiv.org/abs/2605.25874)
 [![Paper](https://img.shields.io/badge/Paper-red?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.25874)
 [![HF Daily Paper](https://img.shields.io/badge/Daily_Paper_%232-FFD21E?style=for-the-badge&logo=huggingface&logoColor=white&color=FF9D00)](https://huggingface.co/papers/2605.25874)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-32CD32?style=for-the-badge&logo=google-chrome&logoColor=white)](https://meituan-longcat.github.io/WBench/#leaderboard)
@@ -55,6 +56,7 @@
 
 ## 📢 News
 
+- **[2026/12/18]** 🎉 WBench is accepted to **ICLR 2027**!
 - **[2026/10/12]** 🆕 Navi results across 158 cases: **VWA-World** (X-Era AI, `action`) **81.7**, combining 16 self-evaluated metrics with 3 organizer-evaluated VLM metrics ([report](assets/submissions/vwa_world/report.json), [provenance](assets/submissions/vwa_world/provenance.json)); **gd_world** (gd_cv, `camera`) **81.2**, organizer evaluation ([report](assets/submissions/gd_world/report.json), [provenance](assets/submissions/gd_world/provenance.json)).
 - **[2026/10/04]** 🆕 [HelixWorld](https://huggingface.co/datasets/NoizAI/HelixWorld-WBench-Navi) (`camera`, `4-step`, `AR`, self-evaluation): Navi **79.9** (#10) across 158 cases · Noiz Ai · thanks Frank and the Noiz Ai team.
 - **[2026/09/24]** 🆕 [Enuma](https://huggingface.co/datasets/Kr1sJ/Enuma_WBench) (`camera`, Unreleased, self-evaluation): Navi **81.7** (#3, `bidirection`) and **79.7** (#10, `AR`, `4-step`, `flash`) across 158 cases · ByteDance · thanks [@Kr1sJ](https://huggingface.co/Kr1sJ).
@@ -318,11 +320,11 @@ are auto-discovered when you open the repo in Claude Code.
 If you find our work useful, please consider citing:
 
 ```bibtex
-@article{ying2026wbenchcomprehensivemultiturnbenchmark,
+@inproceedings{ying2027wbench,
   title={WBench: A Comprehensive Multi-turn Benchmark for Interactive Video World Model Evaluation},
-  author={Ying, Kaining and Hu, Hengrui and Ren, Siyu and Li, Jiamu and Chen, Fengjiao and Wang, Ziwen and Cao, Xuezhi and Cai, Xunliang and Ding, Henghui},
-  journal={arXiv preprint arXiv:2605.25874},
-  year={2026}
+  author={Ying, Kaining and Hu, Hengrui and Ren, Siyu and Li, Jiamu and Chen, Fengjiao and Wang, Ziwen and Cao, Xuezhi and Ding, Henghui},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
 }
 ```
 
