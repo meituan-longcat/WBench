@@ -208,32 +208,71 @@ def _get_turn1_video_url(video_path: str, case_data: dict, max_short_side: int =
         return encode_video_to_b64url(video_path, max_short_side=max_short_side)
 
 
+def _turn_bounds(video_path: str, case_data: dict) -> Optional[List[float]]:
+    """Turn boundaries of the video in seconds, or None for a single-turn case.
+
+    Prefers the submission's own turn_frames; falls back to an equal split.
+    """
+    import cv2
+
+    n_turns = len(case_data.get("interactions", []))
+    if n_turns <= 1:
+        return None
+
+    cap = cv2.VideoCapture(video_path)
+    fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
+    total_frames = cap.get(cv2.CAP_PROP_FRAME_COUNT)
+    cap.release()
+
+    from src.utils.turn_splitter import provided_turn_frames
+    frames = provided_turn_frames(video_path, n_turns)
+    if frames:
+        return [f / fps for f in frames]
+    duration = total_frames / fps
+    return [i * duration / n_turns for i in range(n_turns + 1)]
+
+
+def _get_turn_video_url(video_path: str, bounds: Optional[List[float]], turn_index: int,
+                        max_short_side: int = 0) -> str:
+    """Encode one turn of the video as a base64 URL (the whole file if single-turn)."""
+    from src.metrics.vlm.vlm_evaluator import clip_video_to_b64url, encode_video_to_b64url
+
+    if bounds is None:
+        return encode_video_to_b64url(video_path, max_short_side=max_short_side)
+    return clip_video_to_b64url(video_path, bounds[turn_index], bounds[turn_index + 1],
+                                max_short_side=max_short_side)
+
+
 def evaluate_scene_adherence(video_path: str, case_data: dict,
                              device: str = "cuda") -> Dict[str, Any]:
-    from src.metrics.setting_adherence.scene_adherence import evaluate_case
+    from src.metrics.setting_adherence.scene_adherence import aggregate_turns, evaluate_case
 
     sa = case_data.get("scene_adherence", {})
     if not sa:
         return {"score": None, "skipped": True, "reason": "no scene_adherence data in case"}
 
     style = case_data.get("settings", {}).get("scene", {}).get("attribute", "realistic")
-
-    video_url = _get_turn1_video_url(video_path, case_data)
-    result = evaluate_case(
-        video_url=video_url,
+    kwargs = dict(
         visible_part=sa.get("visible_part", ""),
         offscreen_part=sa.get("offscreen_part", ""),
         style=style,
     )
-    if result.get("error") and "413" in str(result["error"]):
-        video_url = _get_turn1_video_url(video_path, case_data, max_short_side=480)
-        result = evaluate_case(
-            video_url=video_url,
-            visible_part=sa.get("visible_part", ""),
-            offscreen_part=sa.get("offscreen_part", ""),
-            style=style,
-        )
-    return result
+
+    # Every turn is scored, not just Turn 1: offscreen_part describes the case as
+    # a whole and the scripted camera often only reaches that content later on.
+    bounds = _turn_bounds(video_path, case_data)
+    n_turns = 1 if bounds is None else len(bounds) - 1
+    turn_results = []
+    for i in range(n_turns):
+        turn = i + 1 if n_turns > 1 else None
+        video_url = _get_turn_video_url(video_path, bounds, i)
+        result = evaluate_case(video_url=video_url, turn=turn, n_turns=n_turns, **kwargs)
+        if result.get("error") and "413" in str(result["error"]):
+            video_url = _get_turn_video_url(video_path, bounds, i, max_short_side=480)
+            result = evaluate_case(video_url=video_url, turn=turn, n_turns=n_turns, **kwargs)
+        turn_results.append(result)
+
+    return turn_results[0] if n_turns == 1 else aggregate_turns(turn_results)
 
 
 def evaluate_subject_adherence(video_path: str, case_data: dict,
