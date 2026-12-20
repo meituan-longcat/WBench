@@ -6,7 +6,7 @@
 </div>
 
 <div align="center">
-  <h1>WBench: Benchmarks for Interactive Video World Models</h1>
+  <h1>WBench: World Model Benchmarks</h1>
 </div>
 
 <div align="center">
@@ -17,7 +17,7 @@
   <img src="assets/vision.jpg" width="85%">
 </div>
 
-This repository holds the WBench family of benchmarks from the Meituan LongCat Team. Each benchmark lives in its own
+This repository holds the WBench family of benchmarks from the Meituan LongCat Team and Fudan University. Each benchmark lives in its own
 folder with its own code, environments, dataset and model adapters, and shares no code with the others.
 
 | Benchmark | Paper | Homepage | Leaderboard | Code | Hugging Face | ModelScope |
