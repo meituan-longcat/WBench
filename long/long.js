@@ -1,8 +1,8 @@
 const scenes = [
-  ['glowing_tree_forest', 'Forest arch'],
-  ['canal_walkway', 'Canal walk'],
-  ['alpine_trail', 'Alpine trail'],
-  ['pine_trail', 'Pine forest']
+  ['glowing_tree_forest', 'Forest Arch'],
+  ['canal_walkway', 'Canal Walk'],
+  ['alpine_trail', 'Alpine Trail'],
+  ['pine_trail', 'Pine Forest']
 ]
 let scene = 0
 function switchScene(step) {
@@ -135,7 +135,7 @@ const stops = document.getElementById('stops')
 let playing = false
 function playAll(enabled) {
   playing = enabled
-  play.textContent = enabled ? 'Pause all' : 'Play all'
+  play.textContent = enabled ? 'Pause All' : 'Play All'
   clips.forEach(video => enabled ? video.play() : video.pause())
 }
 play.onclick = () => playAll(!playing)

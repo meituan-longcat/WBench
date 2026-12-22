@@ -35,13 +35,16 @@ nav img {width:110px}
 .brand::after {content:"";height:19px;border-right:1px solid #d9dfdc;margin-left:28px}
 .anchors {margin-left:auto}
 header {text-align:center;padding:53px 0 39px}
-.subtitle {font-size:clamp(18px,1.6vw,23px);line-height:1.45;letter-spacing:-.036em;color:#314643;max-width:940px;margin:10px auto 22px;text-wrap:balance}
+.subtitle {font-size:clamp(18px,1.6vw,23px);line-height:1.45;letter-spacing:-.036em;color:#314643;margin:10px auto 22px;text-wrap:balance}
 .people,.aff,.actions {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:3px 16px}
 .people {font-size:14px}
 .people span,.aff span {white-space:nowrap}
 .people sup {margin-left:1px}
 .aff {margin-top:6px;font-size:13px;color:var(--mute);gap:12px}
-.aff .venue {border-left:1px solid var(--line);padding-left:12px;color:var(--accent);font-weight:600}
+.author-notes {display:flex;justify-content:center;flex-wrap:wrap;gap:0 14px;margin-top:5px;color:var(--mute);font-size:12px;text-wrap:balance}
+.author-notes a:hover {text-decoration:underline;text-underline-offset:3px}
+.venue {margin-top:10px;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.04em}
+.venue + .actions {margin-top:18px}
 .actions {gap:10px;margin-top:26px}
 .actions a,.outline,.round,.text-link {display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.3;font-weight:500}
 .actions a,.outline,.round,select {padding:0 17px;height:41px;border:1px solid #d7e0dd;border-radius:9px;background:white}
@@ -140,7 +143,8 @@ footer div {gap:20px}
   .people {display:block;font-size:12px;line-height:1.85}
   .people span {display:inline-block;margin-inline:4px}
   .aff {font-size:11px;gap:5px 9px;margin-top:7px}
-  .aff .venue {padding-left:8px}
+  .author-notes {font-size:11px}
+  .venue {font-size:13px;margin-top:8px}
   .actions {gap:6px;margin-top:20px}
   .actions a {font-size:12px;padding:0 10px;gap:4px;height:38px}
   .actions svg {display:none}

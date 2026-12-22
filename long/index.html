@@ -26,7 +26,7 @@
 <main class="wrap">
 <header id="tldr">
   <h1>WBench<i>-Long</i></h1>
-  <p class="subtitle">How well do interactive world models follow commands and remember places over an hour?</p>
+  <p class="subtitle">How Well Do Interactive World Models Follow Commands and Remember Places Over an Hour?</p>
   <div class="people"><span>Kaining Ying<sup>1</sup></span> <span>Hengrui Hu<sup>1</sup></span> <span>Siyu Ren<sup>2</sup></span> <span>Fengjiao Chen<sup>2</sup></span> <span>Xuezhi Cao<sup>2</sup></span> <span>Henghui Ding<sup>1†</sup></span></div>
   <p class="aff"><span><sup>1</sup> Fudan University</span><span><sup>2</sup> Meituan LongCat Team</span></p>
   <div class="actions">
@@ -43,21 +43,21 @@
 <figure><img src="static/returns/glowing_tree_forest-19.jpg" alt="Forest arch at 19 min"><figcaption>19 min</figcaption></figure>
 <figure><img src="static/returns/glowing_tree_forest-60.jpg" alt="Forest arch at 60 min"><figcaption>60 min</figcaption></figure>
   </div>
-  <div class="story-foot"><span><strong id="scene-name" aria-live="polite">Forest arch</strong> · WorldCrafter</span>
+  <div class="story-foot"><span><strong id="scene-name" aria-live="polite">Forest Arch</strong> · WorldCrafter</span>
         <div class="pair"><button class="round" id="prev-scene" aria-label="Previous scene"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="round" id="next-scene" aria-label="Next scene"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
 </div>
-<div class="facts"><span><b>840</b> sessions</span><span><b>120</b> scenes</span><span><b>1–60</b> minutes</span><span><b>17</b> models</span></div>
+<div class="facts"><span><b>840</b> Sessions</span><span><b>120</b> Scenes</span><span><b>1–60</b> Minutes</span><span><b>17</b> Models</span></div>
 <section id="leaderboard">
   <div class="section-head"><h2>Leaderboard</h2><span class="muted" id="cohort" aria-live="polite"></span></div>
   <p class="intro">Choose a session length to compare models. Higher Excess means the model recognizes more places on return after accounting for false matches.</p>
   <div id="tiers" aria-label="Session length" role="group"></div>
   <div class="toolbar">
     <div class="segmented" role="group" aria-label="Control interface" id="groups">
-      <button data-group="all" aria-pressed="true">All models</button>
+      <button data-group="all" aria-pressed="true">All Models</button>
       <button data-group="keys" aria-pressed="false">Action</button>
       <button data-group="pose" aria-pressed="false">Pose</button>
     </div>
-    <label class="select-label">View <select id="metrics" aria-label="Metrics"><option value="summary">Key metrics</option><option value="visual">Visual metrics</option><option value="all">All metrics</option></select></label>
+    <label class="select-label">View <select id="metrics" aria-label="Metrics"><option value="summary">Key Metrics</option><option value="visual">Visual Metrics</option><option value="all">All Metrics</option></select></label>
     <button class="outline" id="export" title="Download all models and metrics for the overall leaderboard and all seven durations">Export Excel</button>
   </div>
   <p class="notice" id="missing" hidden>Five models lack complete visual measurements for L1. Their missing values appear as dashes and do not count toward ranks.</p>
@@ -66,24 +66,24 @@
   </div>
   <p class="note">Select a column to sort within each group. Arrows show which scores are better. <b>Bold</b> marks the best score and <u>underline</u> the next distinct score. The static baseline is unranked.</p>
   <details id="design">
-    <summary>How the benchmark works</summary>
+    <summary>How the Benchmark Works</summary>
     <p>Each of 120 scenes appears at seven durations. In six types of first-person sessions, each movement pairs with its inverse for the same amount of time. Following the commands should bring the camera back to a familiar view.</p>
     <dl class="definitions">
       <div><dt>Excess</dt><dd>The percentage of matched returns that pass verification minus the percentage of off-view pairs that also pass, in percentage points. We average over sessions with matched pairs.</dd></div>
       <div><dt>Revisit and Closed</dt><dd>Revisit measures how often a model leaves and reproduces a view. Closed also requires the measured camera rotation and displacement to return close to the starting pose.</dd></div>
       <div><dt>Control</dt><dd>RRE and RTE measure relative rotation and translation direction errors in degrees. Speed measures the log₂ error in the ratio between adjacent walking speeds. Idle measures rotation in degrees per second while stationary.</dd></div>
-      <div><dt>Visual metrics</dt><dd>Geometry measures inconsistency between moving views. Drift tracks changes from the initial image. Quality scores generated clips, Degradation measures the drop in quality, and Collapse measures the share of failed clips.</dd></div>
+      <div><dt>Visual Metrics</dt><dd>Geometry measures inconsistency between moving views. Drift tracks changes from the initial image. Quality scores generated clips, Degradation measures the drop in quality, and Collapse measures the share of failed clips.</dd></div>
       <div><dt>Efficiency</dt><dd>The overall table reports runtime per generated second, latency in seconds and peak memory in GB. These come from separate timing runs.</dd></div>
-      <div><dt>Reading the scores</dt><dd>Dashes indicate unavailable or inapplicable measurements. For five incomplete L1 archives, we recovered Excess from the unrounded overall session sum and the other six tiers.</dd></div>
+      <div><dt>Reading the Scores</dt><dd>Dashes indicate unavailable or inapplicable measurements. For five incomplete L1 archives, we recovered Excess from the unrounded overall session sum and the other six tiers.</dd></div>
     </dl>
   </details>
 </section>
 <section id="hour">
-  <h2>One harbor, six models</h2>
+  <h2>One Harbor, Six Models</h2>
   <p class="intro">All six models start with the same view and follow the same commands. Choose a minute to compare six-second clips from the hour.</p>
   <div class="toolbar">
     <div class="segmented" id="stops" role="group" aria-label="Minute of the session"><button data-minute="0" aria-pressed="true">0 min</button><button data-minute="15" aria-pressed="false">15 min</button><button data-minute="30" aria-pressed="false">30 min</button><button data-minute="45" aria-pressed="false">45 min</button><button data-minute="59" aria-pressed="false">59 min</button></div>
-    <button class="outline" id="play-all">Play all</button>
+    <button class="outline" id="play-all">Play All</button>
   </div>
   <div class="tiles"><figure><video muted loop playsinline preload="metadata" src="static/hour/0_0.mp4" aria-label="WorldCrafter"></video><figcaption>WorldCrafter</figcaption></figure>
 <figure><video muted loop playsinline preload="metadata" src="static/hour/0_1.mp4" aria-label="Alaya-EVOKE"></video><figcaption>Alaya-EVOKE</figcaption></figure>
@@ -93,12 +93,12 @@
 <figure><video muted loop playsinline preload="metadata" src="static/hour/0_5.mp4" aria-label="LingBot-World 2.0 14B"></video><figcaption>LingBot-World 2.0 14B</figcaption></figure></div>
 </section>
 <section id="findings" class="split">
-  <div><h2>What changes over an hour?</h2>
+  <div><h2>What Changes Over an Hour?</h2>
     <p>Eight of 17 models reach their native generation limit within ten minutes. After restarting, they rarely recover earlier views.</p>
     <p>Of the nine models that run continuously for an hour, six make significantly larger rotation errors when they repeat the same commands later. Three lose the direction of a turn.</p>
   </div>
   <figure class="chart">
-    <h3>Revisit success by time away</h3>
+    <h3>Revisit Success by Time Away</h3>
     <p class="muted">WorldCrafter · All session lengths</p>
     <div class="bar"><span>5–30 sec</span><div><i style="width:78.94%"></i></div><b>78.94%</b></div>
 <div class="bar"><span>30 sec–2 min</span><div><i style="width:82.52%"></i></div><b>82.52%</b></div>
@@ -118,7 +118,7 @@
   <div class="contact">
     <div><h3>Contact</h3><p>† <a href="mailto:henghui.ding@gmail.com">Henghui Ding</a> is the corresponding author.</p>
       <p>For questions, contact <a href="mailto:kaining.ying.cv@gmail.com">Kaining Ying</a> or <a href="mailto:rensiyu07@meituan.com">Siyu Ren</a>, or <a href="https://github.com/meituan-longcat/WBench/issues">open an issue</a>.</p></div>
-    <figure><img loading="lazy" src="../imgs/wx_qr.png" alt="WeChat group QR code"><figcaption>WeChat group</figcaption></figure>
+    <figure><img loading="lazy" src="../imgs/wx_qr.png" alt="WeChat group QR code"><figcaption>WeChat Group</figcaption></figure>
   </div>
 </section>
 </main>

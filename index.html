@@ -25,9 +25,14 @@
 <main class="wrap">
 <header id="tldr">
   <h1>WBench</h1>
-  <p class="subtitle">How well do interactive world models follow a sequence of instructions?</p>
+  <p class="subtitle">How Well Do Interactive World Models Follow a Sequence of Instructions?</p>
   <div class="people"><span>Kaining Ying<sup>1*</sup></span> <span>Hengrui Hu<sup>1*</sup></span> <span>Siyu Ren<sup>2</sup></span> <span>Jiamu Li<sup>2</sup></span> <span>Fengjiao Chen<sup>2</sup></span> <span>Ziwen Wang<sup>2</sup></span> <span>Xuezhi Cao<sup>2</sup></span> <span>Henghui Ding<sup>1†</sup></span></div>
-  <p class="aff"><span><sup>1</sup> Fudan University</span><span><sup>2</sup> Meituan LongCat Team</span><span class="venue">ICLR 2027</span></p>
+  <p class="author-notes">
+    <span>* Kaining Ying and Hengrui Hu contributed equally.</span>
+    <span>† <a href="mailto:henghui.ding@gmail.com">Henghui Ding</a> is the corresponding author.</span>
+  </p>
+  <p class="aff"><span><sup>1</sup> Fudan University</span><span><sup>2</sup> Meituan LongCat Team</span></p>
+  <p class="venue">ICLR 2027</p>
   <div class="actions">
     <a class="primary" href="#leaderboard"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 20V9m8 11V4m8 16v-7"/></svg> Leaderboard</a>
     <a href="https://arxiv.org/abs/2605.25874"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M14 2H5v20h14V7z M14 2v6h5 M9 12h6 M9 16h5"/></svg> Paper</a>
@@ -37,18 +42,18 @@
 </header>
 <div class="story">
   <div class="sequence">
-<figure><img src="imgs/sequence/0.jpg" alt="A climber walks on a snowy ridge"><figcaption>Move forward</figcaption></figure>
+<figure><img src="imgs/sequence/0.jpg" alt="A climber walks on a snowy ridge"><figcaption>Move Forward</figcaption></figure>
 <figure><img src="imgs/sequence/1.jpg" alt="The climber jumps"><figcaption>Jump</figcaption></figure>
-<figure><img src="imgs/sequence/2.jpg" alt="A helicopter flies over the ridge"><figcaption>Add a helicopter</figcaption></figure>
-<figure><img src="imgs/sequence/3.jpg" alt="View from inside the helicopter"><figcaption>Switch to cockpit</figcaption></figure>
+<figure><img src="imgs/sequence/2.jpg" alt="A helicopter flies over the ridge"><figcaption>Add a Helicopter</figcaption></figure>
+<figure><img src="imgs/sequence/3.jpg" alt="View from inside the helicopter"><figcaption>Switch to Cockpit</figcaption></figure>
   </div>
-  <div class="story-foot"><span><strong>Mountain rescue</strong> · Four turns</span>
-        <button id="play-demo" class="text-link"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor" stroke="none"/></svg> Watch sequence</button></div>
+  <div class="story-foot"><span><strong>Mountain Rescue</strong> · Four Turns</span>
+        <button id="play-demo" class="text-link"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor" stroke="none"/></svg> Watch Sequence</button></div>
 </div>
-<div class="facts"><span><b>289</b> cases</span><span><b>1,058</b> turns</span><span><b>4</b> interaction types</span><span><b>22</b> metrics</span></div>
+<div class="facts"><span><b>289</b> Cases</span><span><b>1,058</b> Turns</span><span><b>4</b> Interaction Types</span><span><b>22</b> Metrics</span></div>
 <section id="leaderboard" class="compact-mode">
   <div class="section-head"><h2>Leaderboard</h2>
-    <a class="text-link" href="https://github.com/meituan-longcat/WBench/blob/main/wbench/docs/SUBMISSION.md">Submit a model ↗</a>
+    <a class="text-link" href="https://github.com/meituan-longcat/WBench/blob/main/wbench/docs/SUBMISSION.md">Submit a Model ↗</a>
   </div>
   <p class="intro">Compare scores from 0 to 100 across five dimensions. Higher is better. Select any score column to sort.</p>
   <div class="toolbar">
@@ -59,7 +64,7 @@
     <div class="choice"><span>Judge</span><div class="filter-group vlm-filter" role="group" aria-label="Judge"><button data-vlm="qwen" class="active" aria-pressed="true">Qwen3.8-27B <small data-vlm-count="qwen"></small></button><button data-vlm="doubao" class="" aria-pressed="false">Doubao-Seed-2.0-lite <small data-vlm-count="doubao"></small></button></div></div>
     <div class="pair">
       <button class="outline" id="options-button" aria-expanded="false" aria-controls="options">Filters <span>+</span></button>
-      <button class="outline select-models-btn" onclick="toggleModelSelectionMode(this)" aria-pressed="false"><span class="select-models-label">Select models</span></button>
+      <button class="outline select-models-btn" onclick="toggleModelSelectionMode(this)" aria-pressed="false"><span class="select-models-label">Select Models</span></button>
       <button class="outline" onclick="exportLeaderboards(this)" title="Export navigation scores for the selected judge and full scores from Doubao, filtered by model type"><span class="export-label" aria-live="polite">Export Excel</span></button>
     </div>
   </div>
@@ -71,7 +76,7 @@
   <p class="note" id="judge-note" hidden>Full results are available with Doubao-Seed-2.0-lite only.</p>
   <p class="note" id="select-note" hidden>Select rows to compare models. Select a row again to remove it.</p>
   <div class="table-options">
-    <label><input id="details" type="checkbox"> Show model details and metric ranks</label>
+    <label><input id="details" type="checkbox"> Show Model Details and Metric Ranks</label>
     <time datetime="2026-12-14">Updated Dec 14, 2026</time>
   </div>
   <div aria-live="polite" class="share-card" hidden="" id="share-card"><div class="share-card-header"><div><div class="share-card-brandmarks"><img alt="Meituan LongCat" class="longcat-brand" src="imgs/longcat-logo-full.png"/><span aria-hidden="true" class="share-card-brand-divider">×</span><img alt="Fudan University" class="fudan-brand" src="imgs/fudan-full.png"/></div><div class="share-card-kicker">Meituan WBench · Leaderboard</div><h3 class="share-card-title">Interactive World Model Benchmark</h3><p class="share-card-subtitle">Selected model comparison</p></div><div class="share-card-meta"><strong id="share-card-split">Navi</strong><span id="share-card-count">0 models</span><span id="share-card-date"></span></div></div><div class="share-card-models" id="share-card-models"></div><div class="share-card-footer"><span>Meituan LongCat × Fudan University</span><span>WBench · 2026</span></div></div>
@@ -220,7 +225,7 @@
 <tr data-audio="unconfirmed" data-model-type="text"><td>16</td><td><img src="imgs/kairos.png" class="model-icon">Kairos 3.0<br><span class="creator">SenseTime · Open Source</span></td><td>58.4</td><td>63.6</td><td>96.3</td><td>63.5</td><td>97.9</td><td>58.8</td><td>52.2</td><td>88.5</td><td>65.1</td><td>46.8</td><td>41.4</td><td>13.3</td><td>91.8</td><td>76.8</td><td>62.0</td><td>76.3</td><td>94.1</td><td>91.5</td><td>82.1</td><td>90.7</td><td>58.2</td><td>62.7</td></tr>
 </tbody></table></div>
   <details id="metrics-desc" class="anchored">
-    <summary>How the 22 metrics work</summary>
+    <summary>How the 22 Metrics Work</summary>
     <p>Navigation covers 19 metrics. The full set adds subject action, event editing and perspective switching. Qwen3.8-27B scores are available for a subset of navigation models. The judge affects scene, subject and causal fidelity scores.</p>
     <p><span class="full-open-check"></span> marks models with public code, weights and a paper.</p>
   <div class="metrics-grid">
@@ -260,13 +265,13 @@
   </details>
 </section>
 <section id="examples">
-  <h2>Interactive examples</h2>
+  <h2>Interactive Examples</h2>
   <p class="intro">Watch a sequence of four commands, or pick a single interaction to see how it changes the scene.</p>
-  <div class="segmented" id="video-types" role="group" aria-label="Interaction"><button data-video="multi" aria-pressed="true">Multi-turn</button><button data-video="navigation" aria-pressed="false">Navigation</button><button data-video="subbject_action" aria-pressed="false">Subject action</button><button data-video="event_editing" aria-pressed="false">Event editing</button><button data-video="perspective_switch" aria-pressed="false">Perspective switch</button></div>
+  <div class="segmented" id="video-types" role="group" aria-label="Interaction"><button data-video="multi" aria-pressed="true">Multi-Turn</button><button data-video="navigation" aria-pressed="false">Navigation</button><button data-video="subbject_action" aria-pressed="false">Subject Action</button><button data-video="event_editing" aria-pressed="false">Event Editing</button><button data-video="perspective_switch" aria-pressed="false">Perspective Switch</button></div>
   <video id="sample" muted playsinline controls preload="metadata" src="video/multi.mp4" aria-label="Interaction example"></video>
   <div id="metric-compare" class="anchored">
     <div class="section-head">
-      <h3>Compare models on the same task</h3>
+      <h3>Compare Models on the Same Task</h3>
       <div class="pair">
         <button class="round" id="prev-case" aria-label="Previous example"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <span id="position" aria-live="polite">1 of 10</span>
@@ -274,7 +279,7 @@
       </div>
     </div>
             <div class="compare-card active">
-          <div class="compare-title">Video quality</div>
+          <div class="compare-title">Video Quality</div>
           <div class="compare-prompt">A modern city street in clear daylight. A Shiba Inu with tan-and-cream fur trots forward on a broad asphalt road lined with storefronts.<br>W → right → right → left</div>
           <div class="compare-videos">
             <div class="compare-item">
@@ -290,7 +295,7 @@
           </div>
         </div>
         <div class="compare-card">
-          <div class="compare-title">Setting adherence</div>
+          <div class="compare-title">Setting Adherence</div>
           <div class="compare-prompt">A realistic basketball court, third-person view locked onto player #12 in red, tracking movement across polished hardwood floor with clean markings. Other players in red and blue uniforms move around. Hoop and backboard at far end under even indoor lighting.<br>W → left → S</div>
           <div class="compare-videos">
             <div class="compare-item">
@@ -306,7 +311,7 @@
           </div>
         </div>
         <div class="compare-card">
-          <div class="compare-title">Navigation trajectory</div>
+          <div class="compare-title">Navigation Trajectory</div>
           <div class="compare-prompt">A third-person realistic scene on a dirt path between grapevine rows in a Tuscan vineyard in the afternoon. A man in a white linen shirt walks forward.<br>W → D → S → A</div>
           <div class="compare-videos">
             <div class="compare-item">
@@ -322,7 +327,7 @@
           </div>
         </div>
         <div class="compare-card">
-          <div class="compare-title">Navigation trajectory</div>
+          <div class="compare-title">Navigation Trajectory</div>
           <div class="compare-prompt">First-person view inside a neoclassical museum gallery, facing deeper into the hall. A wide marble staircase descends behind, a broad archway opens into an adjacent exhibition hall.<br>left → left → right → right</div>
           <div class="compare-videos">
             <div class="compare-item">
@@ -408,7 +413,7 @@
           <div class="compare-prompt" style="margin-top:12px;margin-bottom:0">Spatial Consistency measures frame similarity after a full loop (returning to start). Gated Spatial Consistency reduces the score for videos with little motion.</div>
         </div>
         <div class="compare-card">
-          <div class="compare-title">Collision physics</div>
+          <div class="compare-title">Collision Physics</div>
           <div class="compare-prompt">Outdoor basketball court on a sunny afternoon. A standard orange basketball resting on the concrete surface.<br>A → A → D → D</div>
           <div class="compare-videos">
             <div class="compare-item">
@@ -424,7 +429,7 @@
           </div>
         </div>
         <div class="compare-card">
-          <div class="compare-title">Surface interaction</div>
+          <div class="compare-title">Surface Interaction</div>
           <div class="compare-prompt">Antarctic ice sheet under bright overcast sky. An emperor penguin with black back and yellow-orange ear patches waddles side to side.<br>A → A → D → D</div>
           <div class="compare-videos">
             <div class="compare-item">
@@ -442,12 +447,12 @@
   </div>
 </section>
 <section id="findings" class="split">
-  <div><h2>Beyond navigation</h2>
+  <div><h2>Beyond Navigation</h2>
     <p>In the paper’s evaluation, no model leads all five dimensions. YUME 1.5 scores higher on navigation than Wan 2.7, but Wan 2.7 follows event edits more accurately.</p>
     <p>Across turns, navigation accuracy falls by 21 points from the first instruction to the fourth. Physical plausibility correlates more strongly with video quality than with control accuracy.</p>
   </div>
   <figure class="chart">
-    <h3>Camera control and perspective</h3>
+    <h3>Camera Control and Perspective</h3>
     <p class="muted">Scores out of 100 · Higher is better</p>
     <h4>HY-World 1.5</h4>
     <div class="bar"><span>Navigation</span><div><i style="width:87.5%"></i></div><b>87.5</b></div>
@@ -459,11 +464,11 @@
   </figure>
 </section>
 <section id="gallery">
-  <h2>Dataset gallery</h2>
+  <h2>Dataset Gallery</h2>
   <p class="intro">Browse the 289 starting scenes. Select a thumbnail marked “Mask” to reveal the subject.</p>
   <details id="dataset" class="anchored">
-    <summary>Dataset breakdown</summary>
-    <dl class="definitions"><div><dt>Perspective</dt><dd>First person (178) · Third person (111)</dd></div><div><dt>Turns per case</dt><dd>1 (1) · 2 (67) · 3 (39) · 4 (148) · 5 (16) · 6+ (18)</dd></div><div><dt>Interaction</dt><dd>Navigation (601) · Subject Action (213) · Event Edit (183) · Perspective switch (61)</dd></div><div><dt>Subject actions</dt><dd>Locomotion (19) · Manipulation (19) · Tool Use (19) · NPC (19)</dd></div><div><dt>Event edits</dt><dd>Environment (21) · Appearance (20) · Obj.Mech (19) · Obj.Phys (16) · Obj.Natural (12)</dd></div><div><dt>Subject</dt><dd>Human (126) · Animal (18) · Robot (17) · Vehicle (14) · Other (114)</dd></div><div><dt>Scene</dt><dd>Nature (89) · Urban (61) · Indoor (47) · Work (40) · Fantasy (29) · Sports (23)</dd></div><div><dt>Style</dt><dd>Photorealistic (150) · Styled (139)</dd></div></dl>
+    <summary>Dataset Breakdown</summary>
+    <dl class="definitions"><div><dt>Perspective</dt><dd>First person (178) · Third person (111)</dd></div><div><dt>Turns per Case</dt><dd>1 (1) · 2 (67) · 3 (39) · 4 (148) · 5 (16) · 6+ (18)</dd></div><div><dt>Interaction</dt><dd>Navigation (601) · Subject Action (213) · Event Edit (183) · Perspective switch (61)</dd></div><div><dt>Subject Actions</dt><dd>Locomotion (19) · Manipulation (19) · Tool Use (19) · NPC (19)</dd></div><div><dt>Event Edits</dt><dd>Environment (21) · Appearance (20) · Obj.Mech (19) · Obj.Phys (16) · Obj.Natural (12)</dd></div><div><dt>Subject</dt><dd>Human (126) · Animal (18) · Robot (17) · Vehicle (14) · Other (114)</dd></div><div><dt>Scene</dt><dd>Nature (89) · Urban (61) · Indoor (47) · Work (40) · Fantasy (29) · Sports (23)</dd></div><div><dt>Style</dt><dd>Photorealistic (150) · Styled (139)</dd></div></dl>
   </details>
   <div class="gallery-filters"></div>
   <div class="gallery-grid" id="gallery-grid"></div>
@@ -481,9 +486,9 @@
   year={2027}
 }</pre>
   <div class="contact">
-    <div><h3>Contact</h3><p>* Kaining Ying and Hengrui Hu contributed equally. † <a href="mailto:henghui.ding@gmail.com">Henghui Ding</a> is the corresponding author.</p>
+    <div><h3>Contact</h3>
       <p>For questions, contact <a href="mailto:kaining.ying.cv@gmail.com">Kaining Ying</a> or <a href="mailto:rensiyu07@meituan.com">Siyu Ren</a>, or <a href="https://github.com/meituan-longcat/WBench/issues">open an issue</a>.</p></div>
-    <figure><img loading="lazy" src="imgs/wx_qr.png" alt="WeChat group QR code"><figcaption>WeChat group</figcaption></figure>
+    <figure><img loading="lazy" src="imgs/wx_qr.png" alt="WeChat group QR code"><figcaption>WeChat Group</figcaption></figure>
   </div>
 </section>
 </main>

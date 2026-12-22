@@ -467,7 +467,7 @@ function updateSelectModelsButton() {
     label = button && button.querySelector('.select-models-label');
   if (!button || !label) return;
   var count = selectedCardRows().length;
-  label.textContent = count ? 'Select models (' + count + ')' : 'Select models';
+  label.textContent = count ? 'Select Models (' + count + ')' : 'Select Models';
   button.setAttribute('aria-label', count ? 'Select models, ' + count + ' selected' : 'Select models for a share card');
   button.title = 'Select models for a share card'
 }
@@ -970,7 +970,7 @@ async function loadGallery() {
     const select = document.createElement('select')
     select.name = field
     select.setAttribute('aria-label', label)
-    select.add(new Option('All ' + label.toLowerCase(), ''))
+    select.add(new Option('All ' + label, ''))
     for (const value of new Set(data.map(item => item[field]))) {
       const text = value.replace('_', ' ')
       select.add(new Option(text.charAt(0).toUpperCase() + text.slice(1), value))
