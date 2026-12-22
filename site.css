@@ -19,7 +19,6 @@ a:hover,button:not(:disabled):hover,summary:hover {color:var(--accent)}
 :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 [hidden] {display:none!important}
 img, video {max-width:100%;vertical-align:middle}
-sup {font-size:.66em;color:var(--accent);line-height:0}
 b, strong, h3 {font-weight:600}
 h1,h2 {font-family:var(--serif);font-weight:500;letter-spacing:-.045em;line-height:1.12;text-wrap:balance}
 h1 {font-size:clamp(54px,6.2vw,86px);letter-spacing:-.06em}
@@ -36,14 +35,18 @@ nav img {width:110px}
 .anchors {margin-left:auto}
 header {text-align:center;padding:53px 0 39px}
 .subtitle {font-size:clamp(18px,1.6vw,23px);line-height:1.45;letter-spacing:-.036em;color:#314643;margin:10px auto 22px;text-wrap:balance}
-.people,.aff,.actions {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:3px 16px}
-.people {font-size:14px}
-.people span,.aff span {white-space:nowrap}
-.people sup {margin-left:1px}
-.aff {margin-top:6px;font-size:13px;color:var(--mute);gap:12px}
-.author-notes {display:flex;justify-content:center;flex-wrap:wrap;gap:0 14px;margin-top:5px;color:var(--mute);font-size:12px;text-wrap:balance}
-.author-notes a:hover {text-decoration:underline;text-underline-offset:3px}
-.author-notes svg {margin-left:4px;vertical-align:-.22em;color:var(--accent)}
+.people {font-size:15px;text-wrap:balance;line-height:1.85}
+.people span {display:inline-block;white-space:nowrap;margin-inline:2px}
+.people img,.people svg {width:.76em;height:.76em;vertical-align:.43em;margin-left:2px}
+.people sup {font-size:.8em;font-weight:600;line-height:0;margin-left:1px}
+.people a {color:var(--accent)}
+.people svg {height:.9em;width:.9em;vertical-align:.35em}
+.aff,.actions {display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
+.aff {margin-top:9px;font-size:14px;font-weight:600;gap:5px 20px}
+.aff span {display:inline-flex;align-items:center;gap:6px}
+.aff img {width:1.12em;height:1.12em}
+.aff .fudan {color:#003da5}
+.aff .longcat {color:#009651}
 .venue {margin-top:10px;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.04em}
 .venue + .actions {margin-top:18px}
 .actions {gap:10px;margin-top:26px}
@@ -110,7 +113,6 @@ footer div {gap:20px}
   .anchors {display:none}
   .split {grid-template-columns:1fr;gap:28px}
   .facts b {display:block;margin:0 0 5px}
-  .people {max-width:630px;margin:auto;justify-content:center;text-wrap:balance}
   nav .wrap {gap:21px}
   .brand::after {margin-left:21px}
   .contact>div {flex:1 1 280px}
@@ -126,10 +128,9 @@ footer div {gap:20px}
   header {padding:34px 0 25px}
   h1 {font-size:clamp(44px,12.8vw,62px)}
   .subtitle {margin:10px auto 18px;line-height:1.35}
-  .people {display:block;font-size:12px;line-height:1.85}
-  .people span {display:inline-block;margin-inline:4px}
+  .people {font-size:12px}
   .aff {font-size:11px;gap:5px 9px;margin-top:7px}
-  .author-notes {font-size:11px}
+  .aff span {gap:4px}
   .venue {font-size:13px;margin-top:8px}
   .actions {gap:6px;margin-top:20px}
   .actions a {font-size:12px;padding:0 10px;gap:4px;height:38px}
