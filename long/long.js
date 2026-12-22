@@ -1,19 +1,59 @@
+function loopInView(container, button, label) {
+  const videos = container.querySelectorAll('video')
+  let enabled = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  let visible = false
+  function update() {
+    const action = enabled ? 'Pause' : 'Play'
+    button.setAttribute('aria-label', action + ' ' + label)
+    button.classList.toggle('paused', !enabled)
+    if (videos.length > 1) button.textContent = action + ' All'
+    for (const video of videos) {
+      if (visible && enabled) video.play()
+      else video.pause()
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    update()
+  }).observe(container)
+  button.onclick = () => {
+    enabled = !enabled
+    update()
+  }
+  return update
+}
+
 const scenes = [
-  ['glowing_tree_forest', 'Forest Arch'],
-  ['canal_walkway', 'Canal Walk'],
-  ['alpine_trail', 'Alpine Trail'],
-  ['pine_trail', 'Pine Forest']
+  ['glowing_tree_forest', 'Forest Arch', 'Alaya-EVOKE', 'Walk Forward', 'the arch over the trail', false],
+  ['museum_gallery', 'Museum Gallery', 'WorldCrafter', 'Look Around', 'the two marble statues', true],
+  ['canal_walkway', 'Canal Walk', 'WorldPlay2', 'Turn Right', 'the gondolas along the canal', false],
+  ['alpine_trail', 'Alpine Trail', 'Lyra 2.0', 'Turn Right', 'the stack of stones on the left', false],
+  ['pine_trail', 'Pine Forest', 'WorldPlay2', 'Follow the Trail', 'the wooden post on the right', false]
 ]
+const trip = document.getElementById('play-trip')
+const updateTrip = loopInView(trip, trip, 'departure video')
 let scene = 0
 function switchScene(step) {
   scene = (scene + scenes.length + step) % scenes.length
-  const [file, label] = scenes[scene]
+  const [file, label, model, movement, landmark, matched] = scenes[scene]
+  const src = 'static/returns/' + file
   document.getElementById('scene-name').textContent = label
-  document.querySelectorAll('.sequence img').forEach((img, i) => {
-    img.src = 'static/returns/' + file + '-' + [0, 4, 19, 60][i] + '.jpg'
-    img.alt = label + ' at ' + img.nextElementSibling.textContent.toLowerCase()
-  })
+  document.getElementById('scene-model').textContent = model
+  document.getElementById('scene-count').textContent = (scene + 1) + ' of ' + scenes.length
+  document.getElementById('landmark').textContent = 'Look for ' + landmark + ' at 1 and 60 minutes.'
+  document.getElementById('movement').textContent = movement
+  const result = document.getElementById('result')
+  result.textContent = matched ? 'Match' : 'No Match'
+  result.className = matched ? 'match' : 'miss'
+  for (const [id, minute] of [['start-view', 0], ['first-return', 1], ['last-return', 60]]) {
+    const img = document.getElementById(id)
+    img.src = src + '-' + minute + '.jpg'
+    img.alt = label + (minute ? ' at minute ' + minute : ' at the start')
+  }
+  trip.querySelector('video').src = src + '.mp4'
+  updateTrip()
 }
+switchScene(0)
 document.getElementById('prev-scene').onclick = () => switchScene(-1)
 document.getElementById('next-scene').onclick = () => switchScene(1)
 
@@ -129,25 +169,15 @@ document.getElementById('export').onclick = () => {
   XLSX.writeFile(workbook, 'WBench-Long.xlsx', { compression: true })
 }
 
-const clips = [...document.querySelectorAll('.tiles video')]
-const play = document.getElementById('play-all')
+const harbor = document.querySelector('.tiles')
+const updateHarbor = loopInView(harbor, document.getElementById('play-all'), 'all videos')
 const stops = document.getElementById('stops')
-let playing = false
-function playAll(enabled) {
-  playing = enabled
-  play.textContent = enabled ? 'Pause All' : 'Play All'
-  clips.forEach(video => enabled ? video.play() : video.pause())
-}
-play.onclick = () => playAll(!playing)
 stops.onclick = event => {
   const button = event.target.closest('button')
   if (!button) return
   setActive(stops, button)
-  clips.forEach((video, i) => {
+  harbor.querySelectorAll('video').forEach((video, i) => {
     video.src = 'static/hour/' + button.dataset.minute + '_' + i + '.mp4'
   })
-  playAll(true)
+  updateHarbor()
 }
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting && playing) playAll(false)
-}).observe(document.querySelector('.tiles'))

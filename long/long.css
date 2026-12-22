@@ -1,3 +1,21 @@
+#returns h2 {font:600 17px/1.5 var(--sans);letter-spacing:-.025em}
+.scene-title {display:flex;align-items:baseline;gap:12px}
+#scene-model {border-left:1px solid var(--line);padding-left:12px;line-height:1}
+#scene-count {margin-right:5px;font-variant-numeric:tabular-nums}
+#returns p {color:#50625f;font-size:14px;margin:3px 0 14px;text-wrap:pretty}
+.sequence {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sequence img,.sequence video {width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:var(--soft)}
+.sequence figcaption {display:flex;justify-content:center;gap:9px;align-items:center;font-size:14px;font-weight:500;margin-top:9px;line-height:23px}
+.sequence figcaption span {font-size:12px;line-height:21px;border-radius:5px;padding:0 7px}
+.match {color:var(--accent);background:#e8f5ef}
+.miss {color:#954527;background:#fbefe8}
+#play-trip {display:block;position:relative;width:100%;border-radius:9px}
+#play-trip span {display:flex;align-items:center;gap:6px;position:absolute;bottom:8px;left:8px;color:white;background:#0b191ad4;font-size:11px;font-weight:500;line-height:23px;padding:0 8px;border-radius:6px}
+#play-trip span::before {content:'';width:3px;height:9px;border-inline:2px solid}
+#play-trip.paused span::before {width:0;height:0;border:5px solid transparent;border-left:8px solid;border-right:0}
+#design {border:0;margin-top:7px}
+#design summary {display:inline-flex;padding:0;color:var(--accent);font-size:13px}
+#design summary::after {margin-left:7px;font-size:17px}
 #tiers {margin:26px 0 0;display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
 #tiers button {border:1px solid var(--line);border-radius:9px;font-size:15px;font-weight:500;padding:11px 0;line-height:1.35;font-variant-numeric:tabular-nums}
 #tiers span {display:block;font-size:11px;letter-spacing:.04em;color:var(--mute);margin-bottom:3px}
@@ -24,6 +42,9 @@ th small {font-size:11px;color:var(--mute);margin-left:3px;font-weight:400}
 .tiles video {width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:10px;background:var(--soft)}
 .tiles figcaption {margin-top:7px;font-size:13px;font-weight:500}
 @media(max-width:800px) {
+  .sequence {grid-template-columns:1fr 1fr;gap:14px 9px}
+  .sequence figcaption {font-size:13px;margin-top:5px;gap:6px}
+  .sequence figcaption span {font-size:11px;padding:0 5px}
   #tiers {grid-template-columns:repeat(4,1fr)}
   #tiers button {font-size:13px;padding:8px 0}
   #tiers span {margin-bottom:2px}
@@ -40,6 +61,10 @@ th small {font-size:11px;color:var(--mute);margin-left:3px;font-weight:400}
   #groups button {padding-inline:7px}
 }
 @media(max-width:490px) {
+  .scene-title {display:block}
+  #scene-model {border:0;padding:0;font-size:12px}
+  #returns p {font-size:13px;margin:7px 0 12px}
+  #scene-count {font-size:12px}
   #groups {width:100%}
   #groups button {flex:1}
   .select-label {margin-left:0}

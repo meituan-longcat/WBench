@@ -48,24 +48,11 @@ header {text-align:center;padding:53px 0 39px}
 .actions {gap:10px;margin-top:26px}
 .actions a,.outline,.round,.text-link {display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.3;font-weight:500}
 .actions a,.outline,.round,select {padding:0 17px;height:41px;border:1px solid #d7e0dd;border-radius:9px;background:white}
-.actions .primary {background:var(--ink);color:#fff;border-color:var(--ink)}
-.actions .primary:hover {background:var(--accent);border-color:var(--accent)}
 .actions a:hover,.outline:hover,.round:hover,select:hover {border-color:var(--accent)}
 .round {padding:0;width:32px;height:32px;border-radius:50%}
 .text-link,.contact a {color:var(--accent)}
 .text-link:hover,.contact a:hover {text-decoration:underline;text-underline-offset:3px}
-.sequence {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.sequence figure {display:flex;flex-direction:column;align-items:center}
-.sequence img {width:100%;aspect-ratio:1.78;object-fit:cover;border-radius:4px}
-.sequence figure:first-child img {border-radius:13px 4px 4px 13px}
-.sequence figure:last-child img {border-radius:4px 13px 13px 4px}
-.sequence figcaption {font-size:13px;font-weight:500;text-align:center;position:relative;padding-top:22px;width:100%}
-.sequence figcaption::before {content:'';position:absolute;top:12px;width:calc(100% + 6px);left:50%;border-top:1px solid #cedbd7}
-.sequence figure:last-child figcaption::before {display:none}
-.sequence figcaption::after {content:'';position:absolute;top:10px;background:var(--accent);width:6px;height:6px;border-radius:50%;left:calc(50% - 3px);box-shadow:0 0 0 4px white}
-.story-foot,.toolbar,.section-head,.pair,.contact,footer,footer div {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.story-foot {margin-top:17px;min-height:32px;font-size:13px;color:var(--mute)}
-.story-foot strong {color:var(--ink)}
+.toolbar,.section-head,.pair,.contact,footer,footer div {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pair {gap:7px}
 .facts {margin:29px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:21px 0;color:var(--mute);text-align:center;font-size:14px}
 .facts span+span {border-left:1px solid var(--line)}
@@ -123,7 +110,6 @@ footer div {gap:20px}
   .split {grid-template-columns:1fr;gap:28px}
   .facts b {display:block;margin:0 0 5px}
   .people {max-width:630px;margin:auto;justify-content:center;text-wrap:balance}
-  .sequence figcaption {font-size:12px}
   nav .wrap {gap:21px}
   .brand::after {margin-left:21px}
   .contact>div {flex:1 1 280px}
@@ -147,11 +133,6 @@ footer div {gap:20px}
   .actions {gap:6px;margin-top:20px}
   .actions a {font-size:12px;padding:0 10px;gap:4px;height:38px}
   .actions svg {display:none}
-  .sequence {grid-template-columns:1fr 1fr;gap:10px 6px}
-  .sequence figure img,.sequence figure:first-child img,.sequence figure:last-child img {border-radius:7px}
-  .sequence figcaption {padding-top:4px}
-  .sequence figcaption::before,.sequence figcaption::after {display:none}
-  .story-foot {margin-top:10px;font-size:12px;gap:6px}
   .text-link {font-size:12px;gap:4px}
   .facts {font-size:11px;line-height:1.3;padding:16px 0;margin-top:20px}
   .facts b {font-size:22px}
@@ -172,5 +153,4 @@ footer div {gap:20px}
 @media(max-width:365px) {
   .actions a {padding-inline:7px;font-size:11px}
   nav .wrap {gap:12px}
-  .story-foot {font-size:11px}
 }

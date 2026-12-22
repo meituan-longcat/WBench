@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WBench-Long · Interactive World Model Benchmark</title>
-<meta name="description" content="How well do interactive world models follow commands and remember places over an hour?">
+<meta name="description" content="Can a world model follow directions and remember places for an hour?">
 <link rel="icon" href="../imgs/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,30 +26,52 @@
 <main class="wrap">
 <header id="tldr">
   <h1>WBench<i>-Long</i></h1>
-  <p class="subtitle">How Well Do Interactive World Models Follow Commands and Remember Places Over an Hour?</p>
+  <p class="subtitle">Can a World Model Follow Directions and Remember Places for an Hour?</p>
   <div class="people"><span>Kaining Ying<sup>1</sup></span> <span>Hengrui Hu<sup>1</sup></span> <span>Siyu Ren<sup>2</sup></span> <span>Fengjiao Chen<sup>2</sup></span> <span>Xuezhi Cao<sup>2</sup></span> <span>Henghui Ding<sup>1†</sup></span></div>
   <p class="aff"><span><sup>1</sup> Fudan University</span><span><sup>2</sup> Meituan LongCat Team</span></p>
   <div class="actions">
-    <a class="primary" href="#leaderboard"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 20V9m8 11V4m8 16v-7"/></svg> Leaderboard</a>
+    <a href="#leaderboard"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M8.5 20.5v-16a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v16m-7-10H3a1 1 0 0 0-1 1v9h20v-6a1 1 0 0 0-1-1h-5.5"/></svg> Leaderboard</a>
     <a href="https://arxiv.org/abs/2612.05396"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M14 2H5v20h14V7z M14 2v6h5 M9 12h6 M9 16h5"/></svg> Paper</a>
     <a href="https://github.com/meituan-longcat/WBench/tree/main/wbench-long"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</a>
     <a href="https://huggingface.co/datasets/meituan-longcat/WBench-Long"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></svg> Dataset</a>
   </div>
 </header>
-<div class="story">
-  <div class="sequence">
-<figure><img src="static/returns/glowing_tree_forest-0.jpg" alt="Forest arch at start"><figcaption>Start</figcaption></figure>
-<figure><img src="static/returns/glowing_tree_forest-4.jpg" alt="Forest arch at 4 min"><figcaption>4 min</figcaption></figure>
-<figure><img src="static/returns/glowing_tree_forest-19.jpg" alt="Forest arch at 19 min"><figcaption>19 min</figcaption></figure>
-<figure><img src="static/returns/glowing_tree_forest-60.jpg" alt="Forest arch at 60 min"><figcaption>60 min</figcaption></figure>
+<div id="returns" role="region" aria-label="Examples of returning to the starting view">
+  <div class="section-head">
+    <div class="scene-title" aria-live="polite"><h2 id="scene-name"></h2><span id="scene-model" class="muted"></span></div>
+    <div class="pair">
+      <span class="muted" id="scene-count"></span>
+      <button class="round" id="prev-scene" aria-label="Previous scene"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="round" id="next-scene" aria-label="Next scene"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
   </div>
-  <div class="story-foot"><span><strong id="scene-name" aria-live="polite">Forest Arch</strong> · WorldCrafter</span>
-        <div class="pair"><button class="round" id="prev-scene" aria-label="Previous scene"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="round" id="next-scene" aria-label="Next scene"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+  <p>Over one hour, we repeatedly guide the camera away and back. <span id="landmark"></span></p>
+  <div class="sequence">
+    <figure><img id="start-view" alt=""><figcaption>Starting View</figcaption></figure>
+    <figure>
+      <button id="play-trip"><video muted loop playsinline preload="metadata"></video><span>2×</span></button>
+      <figcaption id="movement"></figcaption>
+    </figure>
+    <figure><img id="first-return" alt=""><figcaption>1 min <span class="match">Match</span></figcaption></figure>
+    <figure><img id="last-return" alt=""><figcaption>60 min <span id="result"></span></figcaption></figure>
+  </div>
 </div>
 <div class="facts"><span><b>840</b> Sessions</span><span><b>120</b> Scenes</span><span><b>1–60</b> Minutes</span><span><b>17</b> Models</span></div>
 <section id="leaderboard">
   <div class="section-head"><h2>Leaderboard</h2><span class="muted" id="cohort" aria-live="polite"></span></div>
-  <p class="intro">Choose a session length to compare models. Higher Excess means the model recognizes more places on return after accounting for false matches.</p>
+  <p class="intro"><b>Revisit</b> measures how often a model recreates a view after leaving it. We rank models by <b>Excess</b>, which accounts for false matches.</p>
+  <details id="design">
+    <summary>How to Read the Scores</summary>
+    <p>We test each scene at seven durations across six types of first-person sessions. Action models receive movement commands such as “turn left.” Pose models receive target camera positions and orientations.</p>
+    <dl class="definitions">
+      <div><dt>Excess</dt><dd>We pair each eligible return with a nearby moment when the camera should face at least 45° away. We subtract the false match rate at those moments from the match rate on the paired returns. Excess is the average difference across sessions, in percentage points.</dd></div>
+      <div><dt>Revisit and Closed</dt><dd>Revisit counts the percentage of planned returns where the camera left and the view matches again. Closed also requires the camera to return close to its original position and orientation.</dd></div>
+      <div><dt>Camera Control</dt><dd>RRE measures turning error and RTE measures travel direction error, both in degrees. Speed measures how accurately the model changes walking speed. Idle measures how many degrees per second the camera turns when it should stay still.</dd></div>
+      <div><dt>Visual Metrics</dt><dd>Geometry measures inconsistency between moving views. Drift tracks changes from the initial image. Quality scores generated clips, Degradation measures the drop in quality, and Collapse measures the share of failed clips.</dd></div>
+      <div><dt>Efficiency</dt><dd>The overall table reports runtime per generated second, latency in seconds and peak memory in GB. These come from separate timing runs.</dd></div>
+      <div><dt>Missing Scores</dt><dd>Dashes indicate unavailable or inapplicable measurements. For five incomplete L1 archives, we recovered Excess from the unrounded overall session sum and the other six tiers.</dd></div>
+    </dl>
+  </details>
   <div id="tiers" aria-label="Session length" role="group"></div>
   <div class="toolbar">
     <div class="segmented" role="group" aria-label="Control interface" id="groups">
@@ -65,22 +87,10 @@
     <table id="scores"></table>
   </div>
   <p class="note">Select a column to sort within each group. Arrows show which scores are better. <b>Bold</b> marks the best score and <u>underline</u> the next distinct score. The static baseline is unranked.</p>
-  <details id="design">
-    <summary>How the Benchmark Works</summary>
-    <p>Each of 120 scenes appears at seven durations. In six types of first-person sessions, each movement pairs with its inverse for the same amount of time. Following the commands should bring the camera back to a familiar view.</p>
-    <dl class="definitions">
-      <div><dt>Excess</dt><dd>The percentage of matched returns that pass verification minus the percentage of off-view pairs that also pass, in percentage points. We average over sessions with matched pairs.</dd></div>
-      <div><dt>Revisit and Closed</dt><dd>Revisit measures how often a model leaves and reproduces a view. Closed also requires the measured camera rotation and displacement to return close to the starting pose.</dd></div>
-      <div><dt>Control</dt><dd>RRE and RTE measure relative rotation and translation direction errors in degrees. Speed measures the log₂ error in the ratio between adjacent walking speeds. Idle measures rotation in degrees per second while stationary.</dd></div>
-      <div><dt>Visual Metrics</dt><dd>Geometry measures inconsistency between moving views. Drift tracks changes from the initial image. Quality scores generated clips, Degradation measures the drop in quality, and Collapse measures the share of failed clips.</dd></div>
-      <div><dt>Efficiency</dt><dd>The overall table reports runtime per generated second, latency in seconds and peak memory in GB. These come from separate timing runs.</dd></div>
-      <div><dt>Reading the Scores</dt><dd>Dashes indicate unavailable or inapplicable measurements. For five incomplete L1 archives, we recovered Excess from the unrounded overall session sum and the other six tiers.</dd></div>
-    </dl>
-  </details>
 </section>
 <section id="hour">
   <h2>One Harbor, Six Models</h2>
-  <p class="intro">All six models start with the same view and follow the same commands. Choose a minute to compare six-second clips from the hour.</p>
+  <p class="intro">All six models start on the same pier and receive the same commands. Pick a minute and compare what happens to the boats and the pier.</p>
   <div class="toolbar">
     <div class="segmented" id="stops" role="group" aria-label="Minute of the session"><button data-minute="0" aria-pressed="true">0 min</button><button data-minute="15" aria-pressed="false">15 min</button><button data-minute="30" aria-pressed="false">30 min</button><button data-minute="45" aria-pressed="false">45 min</button><button data-minute="59" aria-pressed="false">59 min</button></div>
     <button class="outline" id="play-all">Play All</button>
