@@ -2,7 +2,9 @@
 numpy
 pillow
 opencv-python-headless
-dreamsim
+dreamsim==0.2.1
+peft==0.10.0
+transformers==4.37.2
 av
 # Depth Anything 3, installed with --no-deps so that it keeps the installed torch
 huggingface_hub

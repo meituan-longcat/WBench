@@ -71,11 +71,14 @@ def selfsim(patches, frames, batch=16):
     return np.concatenate(out)
 
 
-def load_metric():
-    from met3r import MEt3R
+def load_metric(weights):
+    from met3r.met3r import MEt3R, backbone_to_weights
 
-    return MEt3R(img_size=None, backbone="mast3r", feature_backbone="dino16", feature_backbone_weights="mhamilton723/FeatUp",
-                 upsampler="featup", distance="cosine").cuda().eval()
+    backbone_to_weights["mast3r"] = os.path.join(weights, "MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric")
+    torch.hub.set_dir(os.path.join(weights, "torch_hub"))
+    # An explicit branch lets Torch Hub use the bundled FeatUp checkout without querying GitHub.
+    return MEt3R(img_size=None, backbone="mast3r", feature_backbone="dino16",
+                 feature_backbone_weights="mhamilton723/FeatUp:main", upsampler="featup", distance="cosine").eval()
 
 
 def square(frames):
@@ -93,6 +96,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--runs", default="work_dirs", help="output root of generate.py")
     parser.add_argument("--shard", default="0/1", help="i/n: score every n-th session starting at the i-th")
+    parser.add_argument("--weights", default="weights", help="local WBench-Long-weights directory")
     args = parser.parse_args()
     index, count = map(int, args.shard.split("/"))
     metric = None  # loaded with the first session to score
@@ -104,7 +108,7 @@ def main():
         if os.path.exists(out) or not os.path.exists(os.path.join(run, "measure.npz")):
             continue
         if metric is None:
-            metric, patches = load_metric(), PatchTokens()
+            metric, patches = load_metric(args.weights).cuda(), PatchTokens(args.weights)
         with open(os.path.join(run, "log.json")) as f:
             log = json.load(f)
         interactions = case["interactions"]

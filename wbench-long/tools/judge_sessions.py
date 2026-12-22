@@ -1,4 +1,4 @@
-"""Visual quality, collapse and drift of every 10 s segment, judged by d3-mini (vllm-sr/d3-mini, revision 851bf6e).
+"""Visual quality, collapse and drift of every 10 s segment, judged by the bundled d3-mini (vllm-sr/d3-mini, bd0090d).
 
     python tools/judge_sessions.py --model <name> [--split full] [--data data] [--seed 0] [--shard 0/8]
 
@@ -89,7 +89,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--runs", default="work_dirs", help="output root of generate.py")
     parser.add_argument("--shard", default="0/1", help="i/n: judge every n-th session starting at the i-th")
-    parser.add_argument("--judge", default="vllm-sr/d3-mini", help="Hugging Face id or local directory of d3-mini")
+    parser.add_argument("--weights", default="weights", help="local WBench-Long-weights directory")
     args = parser.parse_args()
     index, count = map(int, args.shard.split("/"))
     judge = None  # loaded with the first session to score
@@ -99,7 +99,8 @@ def main():
         if os.path.exists(out) or not os.path.exists(os.path.join(run, "measure.npz")):
             continue
         if judge is None:
-            judge = AutoModel.from_pretrained(args.judge, trust_remote_code=True, dtype="bfloat16").cuda().eval()
+            judge = AutoModel.from_pretrained(os.path.join(args.weights, "d3-mini"), local_files_only=True,
+                                              trust_remote_code=True, dtype="bfloat16").cuda().eval()
         with open(os.path.join(run, "log.json")) as f:
             log = json.load(f)
         initial = Image.open(os.path.join(args.data, case["settings"]["initial_image"])).convert("RGB")

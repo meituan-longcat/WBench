@@ -54,7 +54,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--runs", default="work_dirs", help="output root of generate.py")
     parser.add_argument("--shard", default="0/1", help="i/n: measure every n-th session starting at the i-th")
-    parser.add_argument("--weights", default="weights", help="download directory of the DreamSim weights")
+    parser.add_argument("--weights", default="weights", help="local WBench-Long-weights directory")
     args = parser.parse_args()
     index, count = map(int, args.shard.split("/"))
     meter = None  # loaded with the first session that has controls
@@ -72,7 +72,7 @@ def main():
             np.savez(out, pairs=np.zeros((0, 2)), control=np.zeros(0), dist=np.zeros(0), selfsim=np.zeros((0, 2)))
             continue
         if meter is None:
-            meter, patches = RevisitMeter(os.path.join(args.weights, "dreamsim")), PatchTokens()
+            meter, patches = RevisitMeter(os.path.join(args.weights, "dreamsim")), PatchTokens(args.weights)
         pairs = planned[keep]
         seconds = np.unique(np.concatenate([pairs[:, 0], second]))
         frames = seek_frames(os.path.join(run, "video.mp4"), frame_index(seconds, log["fps"], log["lead_frames"]), log["fps"])

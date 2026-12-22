@@ -23,7 +23,7 @@ folder with its own code, environments, dataset and model adapters, and shares n
 | Benchmark | Paper | Homepage | Leaderboard | Code | Hugging Face | ModelScope |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **WBench** (ICLR 2027) | [arXiv](https://arxiv.org/abs/2605.25874) | [Homepage](https://meituan-longcat.github.io/WBench/) | [Leaderboard](https://meituan-longcat.github.io/WBench/#leaderboard) | [`wbench/`](wbench/) | [Data](https://huggingface.co/datasets/meituan-longcat/WBench) · [Examples](https://huggingface.co/datasets/meituan-longcat/WBench-examples) · [Weights](https://huggingface.co/meituan-longcat/WBench-weights) | [Data](https://modelscope.cn/datasets/meituan-longcat/WBench) · [Examples](https://modelscope.cn/datasets/meituan-longcat/WBench-examples) · [Weights](https://modelscope.cn/models/meituan-longcat/WBench-weights) |
-| **WBench-Long** | [arXiv](https://arxiv.org/abs/2612.05396) | [Homepage](https://meituan-longcat.github.io/WBench/long/) | [Leaderboard](https://meituan-longcat.github.io/WBench/long/#leaderboard) | [`wbench-long/`](wbench-long/) | [Data](https://huggingface.co/datasets/meituan-longcat/WBench-Long) | [Data](https://modelscope.cn/datasets/meituan-longcat/WBench-Long) |
+| **WBench-Long** | [arXiv](https://arxiv.org/abs/2612.05396) | [Homepage](https://meituan-longcat.github.io/WBench/long/) | [Leaderboard](https://meituan-longcat.github.io/WBench/long/#leaderboard) | [`wbench-long/`](wbench-long/) | [Data](https://huggingface.co/datasets/meituan-longcat/WBench-Long) · [Weights](https://huggingface.co/meituan-longcat/WBench-Long-weights) | [Data](https://modelscope.cn/datasets/meituan-longcat/WBench-Long) |
 
 <div align="center">
   <img src="wbench/assets/qr_code.png" width="300">

@@ -101,7 +101,6 @@ class RevisitMeter:
     def __init__(self, cache_dir: str, device: str = "cuda"):
         from dreamsim import dreamsim
 
-        os.makedirs(os.path.dirname(cache_dir), exist_ok=True)  # dreamsim creates only the last directory
         self.dreamsim, self.preprocess = dreamsim(pretrained=True, cache_dir=cache_dir, device=device)
         self.device = device
 
@@ -116,8 +115,12 @@ class RevisitMeter:
 
 
 class PatchTokens:
-    def __init__(self, device: str = "cuda"):
-        self.dino = torch.hub.load("facebookresearch/dinov2", "dinov2_vitb14").to(device).eval()
+    def __init__(self, weights: str, device: str = "cuda"):
+        # DreamSim sets its own Torch Hub directory during initialization.
+        hub = os.path.join(weights, "torch_hub")
+        torch.hub.set_dir(hub)
+        repo = os.path.join(hub, "facebookresearch_dinov2_main")
+        self.dino = torch.hub.load(repo, "dinov2_vitb14", source="local").to(device).eval()
         self.mean = torch.tensor([0.485, 0.456, 0.406], device=device)[:, None, None]
         self.std = torch.tensor([0.229, 0.224, 0.225], device=device)[:, None, None]
         self.device = device

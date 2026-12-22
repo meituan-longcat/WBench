@@ -15,6 +15,7 @@
 [![Paper](https://img.shields.io/badge/Paper-red?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.05396)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-32CD32?style=for-the-badge&logo=google-chrome&logoColor=white)](https://meituan-longcat.github.io/WBench/long/#leaderboard)
 [![Datasets](https://img.shields.io/badge/Datasets-4285F4?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/datasets/meituan-longcat/WBench-Long)
+[![Weights](https://img.shields.io/badge/Weights-4285F4?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/meituan-longcat/WBench-Long-weights)
 [![ModelScope](https://img.shields.io/badge/ModelScope-6B4EFF?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgZmlsbC1ydWxlPSJldmVub2RkIiBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPk1vZGVsU2NvcGU8L3RpdGxlPjxwYXRoIGQ9Ik0yLjY2NyA1LjNIOHYyLjY2N0g1LjMzM3YyLjY2NkgyLjY2N1Y4LjQ2N0guNXYyLjE2NmgyLjE2N1YxMy4zSDBWNy45NjdoMi42NjdWNS4zek0yLjY2NyAxMy4zaDIuNjY2djIuNjY3SDh2Mi42NjZIMi42NjdWMTMuM3pNOCAxMC42MzNoMi42NjdWMTMuM0g4di0yLjY2N3pNMTMuMzMzIDEzLjN2Mi42NjdoLTIuNjY2VjEzLjNoMi42NjZ6TTEzLjMzMyAxMy4zdi0yLjY2N0gxNlYxMy4zaC0yLjY2N3oiPjwvcGF0aD48cGF0aCBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMS4zMzMgMTMuM3YtMi42NjdoLTIuNjY2VjcuOTY3SDE2VjUuM2g1LjMzM3YyLjY2N0gyNFYxMy4zaC0yLjY2N3ptMC0yLjY2N0gyMy41VjguNDY3aC0yLjE2N3YyLjE2NnoiPjwvcGF0aD48cGF0aCBkPSJNMjEuMzMzIDEzLjN2NS4zMzNIMTZ2LTIuNjY2aDIuNjY3VjEzLjNoMi42NjZ6Ij48L3BhdGg+PC9zdmc+&logoColor=white)](https://modelscope.cn/datasets/meituan-longcat/WBench-Long)
 [![WeChat Group](https://img.shields.io/badge/WeChat_Group-07C160?style=for-the-badge&logo=wechat&logoColor=white)](../wbench/assets/wx_qr.png)
 
@@ -69,28 +70,42 @@ cd WBench/wbench-long   # every command below runs from this folder
 pip install huggingface_hub
 hf download meituan-longcat/WBench-Long --repo-type dataset --local-dir data/ --exclude "splits/*"
 
+# Download all six evaluators once (19.63 GB)
+hf download meituan-longcat/WBench-Long-weights --local-dir weights/
+
 # Evaluation environment: camera motion, revisits and scoring
 conda create -n wbl-eval python=3.12 -y && conda activate wbl-eval
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 git clone https://github.com/ByteDance-Seed/Depth-Anything-3.git third_party/depth-anything-3
+git -C third_party/depth-anything-3 checkout 3d835ec1a5802d64a8b8b15f817a1ab54809bfe4
 pip install --no-deps -e third_party/depth-anything-3
 
 # Judge environment: d3-mini (Quality, Degradation, Collapse, Drift)
 conda create -n wbl-judge python=3.12 -y && conda activate wbl-judge
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-pip install numpy pillow "transformers==5.17.0"
+pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+pip install numpy pillow "transformers==5.17.0" "accelerate>=1.10" einops "flash-linear-attention==0.5.2"
 
 # MEt3R environment: Geometry (MEt3R pulls in PyTorch3D and FeatUp)
 conda create -n wbl-met3r python=3.12 -y && conda activate wbl-met3r
-pip install torch==2.8.0 torchvision --index-url https://download.pytorch.org/whl/cu128
+pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
 pip install numpy pillow
 pip install git+https://github.com/mohammadasim98/met3r@ee0e1752898559e1a3e85e2e151d3edeb9b55f73
 ```
 
-`ffmpeg` must be on the `PATH`, built with CUDA for `tools/judge_sessions.py`, which decodes on the GPU. Depth
-Anything 3 (`depth-anything/DA3-GIANT-1.1`), DreamSim, DINOv2, d3-mini (`vllm-sr/d3-mini`, evaluated at revision
-`851bf6e`), MASt3R and FeatUp download their weights on first use.
+`ffmpeg` must be on the `PATH`, built with CUDA for `tools/judge_sessions.py`, which decodes on the GPU.
+
+### Evaluation Weights
+
+The [evaluation bundle](https://huggingface.co/meituan-longcat/WBench-Long-weights) contains Depth Anything 3
+Giant 1.1, DreamSim, DINOv2 ViT-B/14, d3-mini, MASt3R and FeatUp with DINO ViT-S/16. Keep the downloaded
+directory structure intact. If you store it elsewhere, pass `--weights /path/to/bundle` to `measure.py`,
+`excess.py`, `judge_sessions.py` and `stability_sessions.py`. See [model setup](docs/models.md) for the
+world models that generate videos.
+
+The archived judge weights and runtime match [vllm-sr/d3-mini at bd0090d](https://huggingface.co/vllm-sr/d3-mini/tree/bd0090dd758d32ba59ef5c749910a8e87fc4391f).
+The [judge manifest](https://huggingface.co/meituan-longcat/WBench-Long-weights/blob/main/d3-mini/MODEL_MANIFEST.json)
+identifies `851bf6e` as the revision of its Qwen3.5-4B base model.
 
 ## 🎮 Evaluate a Model
 

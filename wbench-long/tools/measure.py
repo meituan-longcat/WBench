@@ -39,7 +39,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--runs", default="work_dirs", help="output root of generate.py")
     parser.add_argument("--shard", default="0/1", help="i/n: measure every n-th session starting at the i-th")
-    parser.add_argument("--weights", default="weights", help="download directory of the DreamSim weights")
+    parser.add_argument("--weights", default="weights", help="local WBench-Long-weights directory")
     args = parser.parse_args()
 
     da3 = None  # loaded with the first video to measure
@@ -52,9 +52,9 @@ def main():
         if da3 is None:
             from depth_anything_3.api import DepthAnything3
 
-            da3 = DepthAnything3.from_pretrained("depth-anything/DA3-GIANT-1.1").to("cuda").eval()
+            da3 = DepthAnything3.from_pretrained(os.path.join(args.weights, "DA3-GIANT-1.1")).to("cuda").eval()
             revisit = RevisitMeter(os.path.join(args.weights, "dreamsim"))
-            patches = PatchTokens()
+            patches = PatchTokens(args.weights)
         with open(os.path.join(out_dir, "log.json")) as f:
             log = json.load(f)
         end = (log["frames"] - 1 + log["lead_frames"]) / log["fps"]
