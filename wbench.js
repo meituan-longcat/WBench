@@ -920,7 +920,8 @@ const examples = document.querySelector('.example-grid')
 const toggleExamples = document.getElementById('toggle-examples')
 const viewer = document.getElementById('example-viewer')
 const preview = viewer.querySelector('video')
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+let paused = reducedMotion.matches
 let inView = false
 
 function updateExamples() {
@@ -957,8 +958,23 @@ viewer.onclose = () => {
 
 const cases = [...document.querySelectorAll('.compare-card')]
 let current = 0
+let caseVisible = false
+
+function updateCasePlayback() {
+  for (const video of cases[current].querySelectorAll('video')) {
+    video.loop = !reducedMotion.matches
+    if (caseVisible && !reducedMotion.matches) video.play()
+    else video.pause()
+  }
+}
+const casePlayback = new IntersectionObserver(([entry]) => {
+  caseVisible = entry.isIntersecting
+  updateCasePlayback()
+})
+reducedMotion.onchange = updateCasePlayback
 
 function showCase(step) {
+  casePlayback.disconnect()
   const prev = cases[current]
   prev.querySelectorAll('video').forEach(v => v.pause())
   prev.classList.remove('active')
@@ -969,6 +985,7 @@ function showCase(step) {
     v.preload = 'auto'
     v.currentTime = 0
   })
+  casePlayback.observe(active.querySelector('.compare-videos'))
   document.getElementById('position').textContent = (current + 1) + ' of ' + cases.length
 }
 document.getElementById('prev-case').onclick = () => showCase(-1)

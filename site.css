@@ -43,6 +43,7 @@ header {text-align:center;padding:53px 0 39px}
 .aff {margin-top:6px;font-size:13px;color:var(--mute);gap:12px}
 .author-notes {display:flex;justify-content:center;flex-wrap:wrap;gap:0 14px;margin-top:5px;color:var(--mute);font-size:12px;text-wrap:balance}
 .author-notes a:hover {text-decoration:underline;text-underline-offset:3px}
+.author-notes svg {margin-left:4px;vertical-align:-.22em;color:var(--accent)}
 .venue {margin-top:10px;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.04em}
 .venue + .actions {margin-top:18px}
 .actions {gap:10px;margin-top:26px}
