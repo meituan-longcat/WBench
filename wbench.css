@@ -30,11 +30,11 @@
 .full-open-check{display:inline-block;width:14px;height:14px;margin-left:5px;background:url('imgs/full-open-source.png') center/contain no-repeat;vertical-align:middle;cursor:help}
 
 #leaderboard .toolbar+.toolbar {margin-top:0}
-.choice,.table-foot {display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute)}
+.choice,.table-options {display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute)}
 .choice>span {min-width:42px}
 .choice small {font-size:11px;opacity:.85}
-.table-foot {margin-top:12px;justify-content:space-between}
-.table-foot label {cursor:pointer}
+.table-options {margin-bottom:12px;justify-content:space-between}
+.table-options label {cursor:pointer;color:var(--ink)}
 input {accent-color:var(--accent);margin:0 5px 0 0;vertical-align:-1px}
 #options {display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
 #options .choice>span {min-width:55px}
@@ -96,7 +96,8 @@ input {accent-color:var(--accent);margin:0 5px 0 0;vertical-align:-1px}
   .table-wrap :is(th,td):nth-child(2) {white-space:normal;min-width:138px;max-width:39vw;overflow-wrap:anywhere}
   .model-header-inner {gap:5px}
   .table-wrap :is(td,th):first-child {padding-inline:6px}
-  .table-foot time {font-size:11px}
+  .table-options {gap:3px}
+  .table-options time {font-size:11px}
   .creator {display:block}
   .gallery-grid {gap:5px}
   #leaderboard .pair {gap:5px}

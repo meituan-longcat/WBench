@@ -75,7 +75,6 @@ function render() {
   document.getElementById('cohort').textContent = tier === 'all' ? '840 sessions · All durations' : '120 sessions · ' + durations[tier]
   document.getElementById('missing').hidden = tier !== 'L1' || metrics.value === 'summary'
   table.innerHTML = html
-  table.parentElement.scrollTop = 0
   if (order === 0) table.parentElement.scrollLeft = 0
 }
 for (const [key, name] of Object.entries(durations)) {

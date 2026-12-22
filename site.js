@@ -4,6 +4,15 @@ function setActive(group, selected) {
   }
 }
 
+// A horizontal scroll container also captures sticky headers. Only use one for wide tables.
+const tableSize = new ResizeObserver(entries => {
+  for (const { target: table } of entries) {
+    const wrap = table.parentElement
+    wrap.classList.toggle('wide', table.offsetWidth > wrap.clientWidth)
+  }
+})
+document.querySelectorAll('.table-wrap table').forEach(table => tableSize.observe(table))
+
 document.querySelector('#copy').onclick = async function () {
   const bib = document.querySelector('#bibtex')
   if (navigator.clipboard) {
