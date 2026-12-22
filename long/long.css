@@ -1,0 +1,39 @@
+#tiers {margin:26px 0 0;display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+#tiers button {border:1px solid var(--line);border-radius:9px;font-size:15px;font-weight:500;padding:11px 0;line-height:1.35;font-variant-numeric:tabular-nums}
+#tiers span {display:block;font-size:11px;letter-spacing:.04em;color:var(--mute);margin-bottom:3px}
+#tiers button:hover {border-color:var(--accent)}
+#tiers button[aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
+#tiers button[aria-pressed=true] span {color:#a7e4d5}
+.select-label {font-size:13px;color:var(--mute)}
+select {color:var(--ink);margin-left:6px}
+.notice {font-size:13px;margin:0 0 12px;color:#88481b}
+th:first-child {position:sticky;left:0;text-align:left}
+thead th:first-child {z-index:4}
+thead th span {opacity:.58;font-size:11px}
+thead th[aria-sort] span {opacity:1}
+tbody th {font-weight:500}
+th img {width:20px;height:20px;object-fit:contain;margin-right:10px}
+th small {font-size:11px;color:var(--mute);margin-left:3px;font-weight:400}
+.group th {background:#fbfcfc;font-size:12px;font-weight:600;color:var(--mute);padding-block:9px}
+.group span {position:sticky;left:16px}
+.best {color:var(--accent);font-weight:700}
+.selected {background:#f6faf8}
+.tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}
+.tiles video {width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:10px;background:var(--soft)}
+.tiles figcaption {margin-top:7px;font-size:13px;font-weight:500}
+@media(max-width:800px) {
+  #tiers {grid-template-columns:repeat(4,1fr)}
+  #tiers button {font-size:13px;padding:8px 0}
+  #tiers span {margin-bottom:2px}
+  .tiles {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+  .tiles figcaption {font-size:12px}
+  th:first-child:not([colspan]) {white-space:normal;min-width:140px;max-width:37vw;box-shadow:1px 0 var(--line)}
+  .group span {left:10px}
+  th img {display:none}
+  #stops button {padding-inline:7px}
+}
+@media(max-width:620px) {
+  .select-label {font-size:0}
+  select {margin-left:0;max-width:131px}
+  #groups button {padding-inline:7px}
+}

@@ -1,321 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WBench-Long: Benchmarking Interactive World Models from Minute to Hour</title>
-<meta name="description" content="WBench-Long evaluates interactive world models on 840 first-person navigation sessions from 1 minute to 1 hour.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WBench-Long · Interactive World Model Benchmark</title>
+<meta name="description" content="How well do interactive world models follow commands and remember places over an hour?">
 <link rel="icon" href="../imgs/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#0b0f0d;--ink2:#141a17;--paper:#f5f3ec;--card:#fffefa;--line:#dedacd;--text:#1b211e;--mute:#6b716c;--green:#0cbf66;--green-d:#087a43;--red:#d9483b;--line-d:rgba(255,255,255,.14);--serif:'Instrument Serif',Georgia,serif;--sans:'Hanken Grotesk',-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{overflow-x:clip;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-img,video{display:block;max-width:100%}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green-d);font-weight:500}
-.dark .eyebrow{color:var(--green)}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,54px);line-height:1.06;letter-spacing:-.01em;margin:10px 0 18px;text-wrap:balance}
-h2 em{font-style:italic;color:var(--green-d)}
-.dark h2 em{color:var(--green)}
-.lede{max-width:66ch;color:#3d4440;font-size:17.5px}
-.dark .lede{color:#b9c2bc}
-section{padding:104px 0}
-.dark{background:var(--ink);color:#eef1ec}
-:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-
-/* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(11,15,13,.86);backdrop-filter:blur(14px);border-color:var(--line-d)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-nav .brand{font-family:var(--serif);font-size:23px;color:#fff;text-decoration:none;letter-spacing:.01em}
-nav .brand span{color:var(--green)}
-nav .links{display:flex;gap:26px}
-nav .links a{font-size:13.5px;font-weight:500;color:#c9d1cb;text-decoration:none}
-nav .links a:hover{color:#fff}
-
-/* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--ink);color:#fff}
-.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,15,13,.72) 0%,rgba(11,15,13,.18) 34%,rgba(11,15,13,.74) 70%,var(--ink) 100%)}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:36px}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,11.5vw,168px);line-height:.92;letter-spacing:-.025em;margin:18px 0 8px}
-.hero h1 i{color:var(--green)}
-.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.7vw,36px);line-height:1.2;color:#e8ece7;max-width:24ch;text-wrap:balance}
-.hero .meta{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end;margin-top:40px}
-.authors{font-size:15.5px;color:#e3e8e3;line-height:1.75;display:flex;flex-wrap:wrap;gap:0 18px}.authors span{white-space:nowrap}
-.authors sup{font-family:var(--mono);font-size:10px;color:var(--green);margin-left:1px}
-.aff{font-size:13.5px;color:#aab3ad;margin-top:4px}
-.aff a{color:#cfd6d1}
-.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.32);font-size:14px;font-weight:600;text-decoration:none;color:#fff;transition:background .2s,border-color .2s,color .2s}
-.btn:hover{background:#fff;color:var(--ink);border-color:#fff}
-.btn.main{background:var(--green);border-color:var(--green);color:#04130b}
-.btn.main:hover{background:#fff;border-color:#fff}
-
-/* ruler */
-.ruler{position:relative;z-index:2;border-top:1px solid var(--line-d);padding:0 0 22px}
-.ruler .wrap{padding-top:0;padding-bottom:0}
-.ruler .track{position:relative;height:54px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1px,transparent 1px calc(100%/60));background-size:100% 9px;background-repeat:no-repeat}
-.ruler .track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 1px,transparent 1px calc(100%/6));background-size:100% 18px;background-repeat:no-repeat}
-.ruler .nums{position:absolute;inset:26px 0 auto 0;font-family:var(--mono);font-size:11px;color:#8d978f}
-.ruler .nums span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
-.ruler .nums span:first-child{transform:none}
-.ruler .nums span:last-child{transform:translateX(-100%)}
-.ruler .head{position:absolute;top:0;left:0;height:30px;width:2px;background:var(--green);box-shadow:0 0 14px var(--green);animation:sweep 30s linear infinite}
-.ruler .tc{position:absolute;top:-34px;left:0;transform:translateX(-50%);font-family:var(--mono);font-size:12px;font-weight:500;color:var(--green);background:rgba(11,15,13,.7);padding:2px 7px;border-radius:4px;white-space:nowrap;animation:sweep 30s linear infinite}
-@keyframes sweep{from{left:0}to{left:calc(100% - 2px)}}
-
-/* stats */
-.stats{background:var(--ink);color:#fff;padding:0 0 84px}
-.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-d)}
-.stats .cell{padding:30px 24px 0 0;border-right:1px solid var(--line-d);padding-left:24px}
-.stats .cell:first-child{padding-left:0}
-.stats .cell:last-child{border-right:0}
-.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,6vw,84px);line-height:1;letter-spacing:-.02em}
-.stats b small{font-size:.42em;color:var(--green);margin-left:6px;font-style:italic}
-.stats span{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#96a098}
-
-/* abstract */
-.two{display:grid;grid-template-columns:300px 1fr;gap:56px}.two>*{min-width:0}
-.abstract .two>p{font-size:18.5px;line-height:1.72;color:#2b322e}
-.abstract .two>p::first-letter{font-family:var(--serif);font-size:4.1em;float:left;line-height:.82;padding:6px 10px 0 0;color:var(--green-d)}
-.figure{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:44px}
-.figure img{width:100%;border-radius:6px}
-.figure figcaption,.cap{font-size:13.5px;color:var(--mute);margin-top:14px;max-width:80ch}
-
-/* hour */
-.stops{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:40px 0 22px;border-top:1px solid var(--line-d)}
-.stops button{all:unset;cursor:pointer;padding:16px 0 0;position:relative;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#8d978f;text-transform:uppercase}
-.stops button b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;letter-spacing:-.01em;line-height:1;color:#6f7a72;transition:color .25s}
-.stops button::before{content:"";position:absolute;top:-1px;left:0;width:0;height:2px;background:var(--green)}
-.stops button.on b,.stops button:hover b{color:#fff}
-.stops button.on{color:var(--green)}
-.stops button.on::before{width:100%;transition:width 6s linear}
-.stops button:focus-visible{outline:2px solid var(--green);outline-offset:4px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile{position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:5/3}
-.tile video{width:100%;height:100%;object-fit:cover}
-.tile span{position:absolute;left:10px;bottom:10px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(11,15,13,.66);backdrop-filter:blur(6px);padding:3px 10px;border-radius:999px}
-.tile em{position:absolute;right:10px;top:10px;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--green);background:rgba(11,15,13,.66);padding:2px 7px;border-radius:4px}
-
-/* findings */
-.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--text);margin-top:40px}
-.finding{padding:26px 28px 6px 0;border-right:1px solid var(--line)}
-.finding+.finding{padding-left:28px}
-.finding:last-child{border-right:0;padding-right:0}
-.finding .no{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.12em}
-.finding b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,66px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 12px;white-space:nowrap}
-.finding b i{color:var(--red)}
-.finding p{font-size:15.5px;color:#3d4440}
-.bars{margin-top:18px;display:grid;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--mute)}
-.bars div{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px}
-.bars u{display:block;height:10px;border-radius:2px;background:var(--green-d);text-decoration:none;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.bars div+div u{background:var(--red)}
-.in .bars u{transform:scaleX(1)}
-
-/* design */
-.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--text)}
-.dim{padding:22px 22px 0 0;border-right:1px solid var(--line)}
-.dim+.dim{padding-left:22px}
-.dim:last-child{border-right:0}
-.dim h3{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);background:var(--card);padding:3px 9px;border-radius:999px;color:#3d4440}
-.scroll{max-height:640px;overflow:auto;border-radius:6px}.pan{overflow-x:auto}
-
-/* leaderboard */
-#leaderboard .wrap{max-width:1360px}
-.lb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.tabs{display:flex;gap:6px;border:1px solid var(--line-d);border-radius:999px;padding:4px}
-.tabs button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;color:#b9c2bc}
-.tabs button.on{background:#fff;color:var(--ink)}
-.tabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.table-wrap{overflow-x:auto;margin-top:30px;border:1px solid var(--line-d);border-radius:14px;background:var(--ink2)}
-table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-th,td{padding:10px 9px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07)}
-thead th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;color:#96a098;text-transform:uppercase}
-thead tr:first-child th{text-align:center;color:var(--green);border-bottom:0;padding-bottom:0}
-thead tr:last-child th{cursor:pointer;user-select:none}
-thead tr:last-child th:hover{color:#fff}
-thead th[aria-sort]{color:#fff}
-thead th[aria-sort]::after{content:" ↓";color:var(--green)}
-td{font-family:var(--mono);font-size:12.5px;color:#cfd6d1}
-td.model,th.model{text-align:left;position:sticky;left:0;background:var(--ink2);z-index:1}
-td.model{font-family:var(--sans);font-size:14px;font-weight:600;color:#fff;padding-left:16px}
-td.model img{display:inline-block;height:18px;width:18px;object-fit:contain;vertical-align:-4px;margin-right:9px;background:#fff;border-radius:4px;padding:2px}
-td.best{color:var(--green);font-weight:600}
-td.second{text-decoration:underline;text-decoration-color:#7d8880;text-underline-offset:4px}
-td.excess{position:relative;min-width:120px;color:#fff;font-weight:600}
-td.excess::before{content:"";position:absolute;left:8px;bottom:6px;height:2px;width:calc((100% - 16px)*var(--w));background:var(--green);border-radius:2px}
-tr.group td{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:left;color:#96a098;background:rgba(255,255,255,.035);padding:8px 16px;position:sticky;left:0}
-tr.baseline td,tr.baseline td.model{color:#7d8880}
-.sep{border-right:1px solid rgba(255,255,255,.09)}
-tbody tr:not(.group):hover td{background:#1b2420}
-.lb-note{font-size:13.5px;color:#96a098;margin-top:16px;max-width:110ch}
-
-/* cite */
-.cite{position:relative;background:var(--ink);color:#d9dfda;border-radius:14px;padding:26px 28px;font-family:var(--mono);font-size:13px;line-height:1.7;overflow-x:auto}
-.cite pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:76px}.cite button{all:unset;position:absolute;top:14px;right:14px;cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);border:1px solid var(--line-d);padding:5px 12px;border-radius:999px}
-.cite button:hover{background:var(--green);color:var(--ink)}
-.contact{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center;margin-top:40px}
-.contact img{border-radius:10px;border:1px solid var(--line)}
-.contact p{font-size:15.5px;color:#3d4440;max-width:60ch}
-.contact a{color:var(--green-d)}
-footer{background:var(--ink);color:#8d978f;padding:44px 0;font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer a{color:#cfd6d1;text-decoration:none;margin-left:22px}
-footer a:first-of-type{margin-left:0}
-
-.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ruler .head,.ruler .tc{animation:none}html{scroll-behavior:auto}.bars u{transition:none}}
-@media(max-width:900px){
-.wrap{padding:0 20px}section{padding:72px 0}
-nav .links a:not(.keep){display:none}
-.hero .meta{grid-template-columns:1fr}.btns{justify-content:flex-start}
-.stats .grid{grid-template-columns:repeat(2,1fr)}.stats .cell{padding:24px 16px 8px 0}.stats .cell:nth-child(odd){padding-left:0}.stats .cell:nth-child(even){border-right:0;padding-left:16px}
-.two{grid-template-columns:1fr;gap:8px}
-.tiles{grid-template-columns:repeat(2,1fr);gap:8px}
-.stops button b{font-size:30px}.stops button{font-size:10px}
-.findings,.dims{grid-template-columns:1fr}
-.finding,.finding+.finding,.dim,.dim+.dim{padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}
-.contact{grid-template-columns:1fr}.pan img,.scroll img{min-width:760px}.figure{padding:14px}.contact img{width:140px}
-.ruler .tc,.ruler .nums span:nth-child(even){display:none}
-}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,60,500;1,60,500&amp;display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="long.css">
+<script defer src="../site.js"></script>
+<script defer src="scores.js"></script>
+<script defer src="long.js"></script>
 </head>
-<body>
-<nav id="nav"><div class="wrap"><a class="brand" href="#top">WBench<span>-Long</span></a><div class="links"><a href="#hour">One Hour</a><a href="#findings">Findings</a><a href="#design">Benchmark</a><a href="#leaderboard" class="keep">Leaderboard</a><a href="../">WBench</a><a href="https://github.com/meituan-longcat/WBench" class="keep">GitHub</a></div></div></nav>
-
-<header class="hero" id="top">
-<video class="bg" autoplay loop muted playsinline poster="" src="static/hero.mp4"></video>
-<div class="wrap">
-<p class="eyebrow" style="color:var(--green)">Meituan LongCat Team &nbsp;×&nbsp; Fudan University</p>
-<h1>WBench<i>-Long</i></h1>
-<p class="sub">Benchmarking Interactive World Models from Minute to Hour</p>
-<div class="meta">
-<div>
-<p class="authors"><span>Kaining Ying<sup>1</sup></span><span>Hengrui Hu<sup>1</sup></span><span>Siyu Ren<sup>2</sup></span><span>Fengjiao Chen<sup>2</sup></span><span>Xuezhi Cao<sup>2</sup></span><span>Henghui Ding<sup>1,✉</sup></span></p>
-<p class="aff"><sup>1</sup> Fudan University &nbsp;·&nbsp; <sup>2</sup> Meituan LongCat Team &nbsp;·&nbsp; ✉ <a href="mailto:henghui.ding@gmail.com">henghui.ding@gmail.com</a></p>
-</div>
-<div class="btns">
-<a class="btn main" href="https://arxiv.org/abs/2612.05396">Read the paper</a>
-<a class="btn" href="https://github.com/meituan-longcat/WBench">Code</a>
-<a class="btn" href="https://huggingface.co/datasets/meituan-longcat/WBench-Long">Dataset</a>
-<a class="btn" href="#leaderboard">Leaderboard</a>
-</div>
-</div>
-</div>
-<div class="ruler" aria-hidden="true"><div class="wrap"><div class="track"><div class="head"></div><div class="tc" id="tc">00:00</div><div class="nums"><span style="left:0">0 min</span><span style="left:16.667%">10</span><span style="left:33.333%">20</span><span style="left:50%">30</span><span style="left:66.667%">40</span><span style="left:83.333%">50</span><span style="left:100%">60 min</span></div></div></div></div>
+<body class="long">
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="../"><img src="static/longcat-combine.svg" alt="LongCat"></a>
+  <a href="../">WBench</a>
+  <a href="../long/" aria-current="page">WBench-Long</a>
+  <div class="anchors"><a href="#leaderboard">Leaderboard</a><a href="#hour">Examples</a><a href="#findings">Findings</a><a href="#citation">Cite</a></div>
+</div></nav>
+<main class="wrap">
+<header id="tldr">
+  <h1>WBench<i>-Long</i></h1>
+  <p class="subtitle">How well do interactive world models follow commands and remember places over an hour?</p>
+  <div class="people"><span>Kaining Ying<sup>1</sup></span> <span>Hengrui Hu<sup>1</sup></span> <span>Siyu Ren<sup>2</sup></span> <span>Fengjiao Chen<sup>2</sup></span> <span>Xuezhi Cao<sup>2</sup></span> <span>Henghui Ding<sup>1†</sup></span></div>
+  <p class="aff"><span><sup>1</sup> Fudan University</span><span><sup>2</sup> Meituan LongCat Team</span></p>
+  <div class="actions">
+    <a class="primary" href="#leaderboard"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 20V9m8 11V4m8 16v-7"/></svg> Leaderboard</a>
+    <a href="https://arxiv.org/abs/2612.05396"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M14 2H5v20h14V7z M14 2v6h5 M9 12h6 M9 16h5"/></svg> Paper</a>
+    <a href="https://github.com/meituan-longcat/WBench/tree/main/wbench-long"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</a>
+    <a href="https://huggingface.co/datasets/meituan-longcat/WBench-Long"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></svg> Dataset</a>
+  </div>
 </header>
-
-<div class="stats"><div class="wrap"><div class="grid">
-<div class="cell"><b>840</b><span>Navigation sessions</span></div>
-<div class="cell"><b>120</b><span>Scenes</span></div>
-<div class="cell"><b>1<small>to</small>60</b><span>Minutes per session</span></div>
-<div class="cell"><b>17</b><span>Open-weight models</span></div>
-</div></div></div>
-
-<section class="abstract"><div class="wrap">
-<div class="two rv">
-<div><p class="eyebrow">Abstract</p><h2>Can a world model hold a world together for <em>an hour</em>?</h2></div>
-<p>Interactive world models must follow navigation commands and preserve spatial memory over long interactions. Existing benchmarks rarely evaluate interactions beyond several minutes. We introduce WBench-Long, a benchmark of 840 first-person navigation sessions across 120 environments, with durations from one minute to one hour. Our evaluation uses shared equal-duration inverse-action scripts, local motion estimation to limit accumulated pose estimation drift, and gated revisit verification to exclude stationary or collapsed rollouts. We validate the metrics through controlled failure tests and human studies. Evaluation of 17 open-weight models reveals three failure modes missed by short-session benchmarks. Sustained control and spatial memory remain open challenges for hour-long interactive world modeling.</p>
+<div class="story">
+  <div class="sequence">
+<figure><img src="static/returns/glowing_tree_forest-0.jpg" alt="Forest arch at start"><figcaption>Start</figcaption></figure>
+<figure><img src="static/returns/glowing_tree_forest-4.jpg" alt="Forest arch at 4 min"><figcaption>4 min</figcaption></figure>
+<figure><img src="static/returns/glowing_tree_forest-19.jpg" alt="Forest arch at 19 min"><figcaption>19 min</figcaption></figure>
+<figure><img src="static/returns/glowing_tree_forest-60.jpg" alt="Forest arch at 60 min"><figcaption>60 min</figcaption></figure>
+  </div>
+  <div class="story-foot"><span><strong id="scene-name" aria-live="polite">Forest arch</strong> · WorldCrafter</span>
+        <div class="pair"><button class="round" id="prev-scene" aria-label="Previous scene"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="round" id="next-scene" aria-label="Next scene"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
 </div>
-<figure class="figure rv"><div class="pan"><img src="static/teaser.png" alt="Returns to the start over one hour for four models, and revisit excess from one minute to one hour"></div><figcaption>Left, four models return to the starting view at eight moments of a one-hour session. Green frames pass revisit verification and red frames fail. Right, revisit excess falls for every model between the 1-minute and the 1-hour sessions.</figcaption></figure>
-</div></section>
-
-<section class="dark" id="hour"><div class="wrap">
-<p class="eyebrow rv">One hour in one scene</p>
-<h2 class="rv">Same first frame, same commands, <em>sixty minutes</em>.</h2>
-<p class="lede rv">Six models start from one harbor pier and receive identical actions for an hour. Step along the timeline to see what each world looks like as the session goes on.</p>
-<div class="stops rv" id="stops" role="tablist" aria-label="Minute of the session"><button role="tab" data-m="0"><b>00</b>min</button><button role="tab" data-m="15"><b>15</b>min</button><button role="tab" data-m="30"><b>30</b>min</button><button role="tab" data-m="45"><b>45</b>min</button><button role="tab" data-m="59"><b>59</b>min</button></div>
-<div class="tiles rv" id="tiles"><div class="tile"><video muted playsinline preload="none"></video><em>00:00</em><span>WorldCrafter</span></div><div class="tile"><video muted playsinline preload="none"></video><em>00:00</em><span>Alaya-EVOKE</span></div><div class="tile"><video muted playsinline preload="none"></video><em>00:00</em><span>WorldPlay2</span></div><div class="tile"><video muted playsinline preload="none"></video><em>00:00</em><span>Lyra 2.0</span></div><div class="tile"><video muted playsinline preload="none"></video><em>00:00</em><span>Matrix-Game 3.5</span></div><div class="tile"><video muted playsinline preload="none"></video><em>00:00</em><span>LingBot-World 2.0 14B</span></div></div>
-</div></section>
-
-<section id="findings"><div class="wrap">
-<p class="eyebrow rv">Key findings</p>
-<h2 class="rv">Three failure modes that short sessions <em>do not show</em>.</h2>
-<div class="findings rv">
-<div class="finding"><span class="no">01 / GENERATION LIMITS</span><b>Nearly half</b><p>of the 17 models reach their native generation limits within minutes and rarely recover earlier places after restarts.</p></div>
-<div class="finding"><span class="no">02 / CONTROL DRIFT</span><b>6 of 9</b><p>models that generate continuously for an hour show a statistically significant rise in rotation error on identical commands. Optical flow confirms a loss of turn direction in 3 of them.</p></div>
-<div class="finding"><span class="no">03 / FADING MEMORY</span><b>82.52<i> → 19.39</i></b><p>Even the strongest model passes 82.52% of revisits within 2 minutes but only 19.39% beyond 10 minutes.</p>
-<div class="bars"><div>within 2 min<u style="width:82.52%"></u></div><div>beyond 10 min<u style="width:19.39%"></u></div></div></div>
-</div>
-<figure class="figure rv"><div class="pan"><img src="static/decay.png" alt="Six metrics across duration tiers for all models"></div><figcaption>All models degrade as sessions get longer. From the 1-minute tier L1 to the hour tier H, rotation error, drift and collapse rise while revisit and quality fall.</figcaption></figure>
-</div></section>
-
-<section id="design" style="padding-top:0"><div class="wrap">
-<p class="eyebrow rv">The benchmark</p>
-<h2 class="rv">120 scenes, six session types, <em>15 metrics</em>.</h2>
-<p class="lede rv">Every session pairs each action with its inverse over equal durations, so a model that follows the commands returns to places it has seen. Excess, the headline score, is the gated revisit pass rate minus that of off-view pairs under the same gates.</p>
-<figure class="figure rv"><img src="static/scenes.jpg" alt="Example scenes from the ten scene categories" loading="lazy"><figcaption>Scenes cover ten categories, each in photorealistic and stylized renderings.</figcaption></figure>
-<figure class="figure rv"><div class="pan"><img src="static/sessions.png" alt="The six session types with example trajectories" loading="lazy"></div><figcaption>Six session types plan different trajectories and revisit pairs.</figcaption></figure>
-<div class="dims rv">
-<div class="dim"><h3>Control Fidelity</h3><div class="chips"><span>RRE</span><span>RTE</span><span>Speed</span><span>Idle</span></div></div>
-<div class="dim"><h3>World Consistency</h3><div class="chips"><span>Revisit</span><span>Closed</span><span>Geometry</span><span>Drift</span></div></div>
-<div class="dim"><h3>Visual Quality</h3><div class="chips"><span>Quality</span><span>Degradation</span><span>Collapse</span></div></div>
-<div class="dim"><h3>Efficiency</h3><div class="chips"><span>Runtime</span><span>Latency</span><span>Memory</span></div></div>
-</div>
-<figure class="figure rv"><div class="scroll"><img src="static/revisits.jpg" alt="Visit and return frames of all 17 models at four revisit gaps" loading="lazy"></div><figcaption>Visit and return frames of all 17 models at gaps from 30 seconds to 39 minutes. Green frames pass revisit verification, red frames fail and gray frames are excluded by the gates.</figcaption></figure>
-</div></section>
-
-<section class="dark" id="leaderboard"><div class="wrap">
-<div class="lb-head rv"><div><p class="eyebrow">Leaderboard</p><h2 style="margin-bottom:0">Results on all <em>840 sessions</em>.</h2></div>
-<div class="tabs" id="tabs"><button class="on" data-g="all">All</button><button data-g="0">Action-conditioned</button><button data-g="1">Pose-conditioned</button></div></div>
-<div class="table-wrap rv"><table id="lb">
-<thead>
-<tr><th class="model"></th><th class="sep"></th><th class="sep"></th><th colspan="4" class="sep">Control Fidelity</th><th colspan="4" class="sep">World Consistency</th><th colspan="3" class="sep">Visual Quality</th><th colspan="3">Efficiency</th></tr>
-<tr><th class="model">Model</th><th class="sep">Params</th><th class="sep">Excess</th><th class="">RRE</th><th class="">RTE</th><th class="">Speed</th><th class="sep">Idle</th><th class="">Revisit</th><th class="">Closed</th><th class="">Geometry</th><th class="sep">Drift</th><th class="">Quality</th><th class="">Degradation</th><th class="sep">Collapse</th><th class="">Runtime</th><th class="">Latency</th><th class="">Memory</th></tr>
-</thead>
-<tbody><tr class="baseline"><td class="model"><img src="static/icons/static.png" alt="">Static Baseline</td><td class="sep">–</td><td class="sep excess">–</td><td class="">18.25</td><td class="">90.05</td><td class="">2.34</td><td class="sep">0.02</td><td class="">0.00</td><td class="">0.00</td><td class="">–</td><td class="sep">4.89</td><td class="">76.38</td><td class="">0.01</td><td class="sep">0.00</td><td class="">–</td><td class="">–</td><td class="">–</td></tr></tbody>
-<tbody data-g="0"><tr class="group"><td colspan="17">Action-conditioned</td></tr><tr class=""><td class="model"><img src="static/icons/hunyuan.png" alt="">WorldPlay2</td><td class="sep">27B</td><td class="best sep excess" style="--w:0.1321">8.11</td><td class="">18.37</td><td class="">53.97</td><td class="">1.05</td><td class="sep">2.52</td><td class="best">7.73</td><td class="best">4.75</td><td class="">12.37</td><td class="best sep">54.01</td><td class="best">69.83</td><td class="best">8.41</td><td class="best sep">4.34</td><td class="">3.43</td><td class="">4.18</td><td class="">49.23</td></tr><tr class=""><td class="model"><img src="static/icons/zing.png" alt="">Zing-0.5</td><td class="sep">5B</td><td class="second sep excess" style="--w:0.0212">1.30</td><td class="">14.87</td><td class="">39.75</td><td class="">0.95</td><td class="best sep">0.22</td><td class="second">1.34</td><td class="second">1.01</td><td class="">13.65</td><td class="sep">68.65</td><td class="">57.54</td><td class="">15.08</td><td class="sep">26.04</td><td class="">5.87</td><td class="">4.53</td><td class="">49.14</td></tr><tr class=""><td class="model"><img src="static/icons/helix.png" alt="">HelixWorld</td><td class="sep">22B</td><td class="sep excess" style="--w:0.0177">1.09</td><td class="second">10.43</td><td class="second">33.71</td><td class="second">0.78</td><td class="sep">0.64</td><td class="">1.30</td><td class="">0.64</td><td class="best">8.86</td><td class="second sep">57.34</td><td class="second">61.45</td><td class="">13.79</td><td class="sep">19.19</td><td class="">4.61</td><td class="">6.51</td><td class="">68.75</td></tr><tr class=""><td class="model"><img src="static/icons/alibaba.png" alt="">ABot-World-0</td><td class="sep">5B</td><td class="sep excess" style="--w:0.0003">0.02</td><td class="">12.60</td><td class="">35.67</td><td class="">0.88</td><td class="sep">1.34</td><td class="">0.04</td><td class="">0.03</td><td class="">20.54</td><td class="sep">71.06</td><td class="">61.14</td><td class="second">9.42</td><td class="second sep">14.40</td><td class="second">1.17</td><td class="">1.54</td><td class="">36.64</td></tr><tr class=""><td class="model"><img src="static/icons/skywork.png" alt="">Matrix-Game 2.0</td><td class="sep">1.8B</td><td class="sep excess" style="--w:0.0002">0.01</td><td class="best">6.03</td><td class="best">28.23</td><td class="">0.83</td><td class="second sep">0.50</td><td class="">0.00</td><td class="">0.00</td><td class="second">10.84</td><td class="sep">81.54</td><td class="">51.95</td><td class="">10.57</td><td class="sep">24.42</td><td class="best">0.61</td><td class="second">0.73</td><td class="second">11.21</td></tr><tr class=""><td class="model"><img src="static/icons/overworld.png" alt="">Waypoint-1.5</td><td class="sep">1B</td><td class="sep excess" style="--w:0.0000">0.00</td><td class="">27.30</td><td class="">44.43</td><td class="best">0.47</td><td class="sep">1.24</td><td class="">0.00</td><td class="">0.00</td><td class="">29.78</td><td class="sep">84.28</td><td class="">53.07</td><td class="">9.43</td><td class="sep">21.36</td><td class="">2.51</td><td class="best">0.14</td><td class="best">4.65</td></tr></tbody>
-<tbody data-g="1"><tr class="group"><td colspan="17">Pose-conditioned</td></tr><tr class=""><td class="model"><img src="static/icons/tencent.png" alt="">WorldCrafter</td><td class="sep">14B</td><td class="best sep excess" style="--w:1.0000">61.41</td><td class="best">4.20</td><td class="best">15.88</td><td class="best">0.44</td><td class="second sep">0.42</td><td class="best">60.56</td><td class="best">36.13</td><td class="best">11.38</td><td class="sep">42.63</td><td class="">66.49</td><td class="">9.59</td><td class="sep">14.83</td><td class="">4.15</td><td class="">8.62</td><td class="">68.04</td></tr><tr class=""><td class="model"><img src="static/icons/alaya.png" alt="">AlayaWorld</td><td class="sep">22B</td><td class="second sep excess" style="--w:0.3633">22.31</td><td class="">18.95</td><td class="">78.51</td><td class="">0.81</td><td class="sep">2.25</td><td class="second">22.26</td><td class="">3.20</td><td class="second">12.31</td><td class="sep">71.65</td><td class="">46.40</td><td class="">19.23</td><td class="sep">53.78</td><td class="">4.69</td><td class="">4.45</td><td class="">67.66</td></tr><tr class=""><td class="model"><img src="static/icons/alaya.png" alt="">Alaya-EVOKE</td><td class="sep">14B</td><td class="sep excess" style="--w:0.3257">20.00</td><td class="">11.73</td><td class="">36.93</td><td class="">0.66</td><td class="sep">1.37</td><td class="">18.92</td><td class="">8.71</td><td class="">16.10</td><td class="second sep">35.80</td><td class="best">77.05</td><td class="best">1.89</td><td class="best sep">0.17</td><td class="">3.74</td><td class="">6.15</td><td class="">45.40</td></tr><tr class=""><td class="model"><img src="static/icons/nvidia.png" alt="">Lyra 2.0</td><td class="sep">14B</td><td class="sep excess" style="--w:0.2247">13.80</td><td class="">6.59</td><td class="">17.76</td><td class="">0.50</td><td class="best sep">0.39</td><td class="">12.93</td><td class="second">9.15</td><td class="">14.00</td><td class="sep">57.66</td><td class="">62.18</td><td class="">13.92</td><td class="sep">22.14</td><td class="">9.40</td><td class="">52.83</td><td class="">63.74</td></tr><tr class=""><td class="model"><img src="static/icons/riemann.png" alt="">Matrix-Game 3.5</td><td class="sep">5B</td><td class="sep excess" style="--w:0.0231">1.42</td><td class="">9.25</td><td class="">59.74</td><td class="">0.87</td><td class="sep">2.32</td><td class="">1.17</td><td class="">1.04</td><td class="">26.39</td><td class="sep">76.84</td><td class="">49.30</td><td class="">16.34</td><td class="sep">40.11</td><td class="">18.35</td><td class="">16.30</td><td class="">33.02</td></tr><tr class=""><td class="model"><img src="static/icons/jd.png" alt="">Echo-WM</td><td class="sep">22B</td><td class="sep excess" style="--w:0.0101">0.62</td><td class="second">6.01</td><td class="">41.27</td><td class="">0.71</td><td class="sep">1.05</td><td class="">1.20</td><td class="">0.28</td><td class="">15.48</td><td class="best sep">29.96</td><td class="second">72.39</td><td class="second">4.77</td><td class="second sep">3.16</td><td class="">5.38</td><td class="">5.51</td><td class="">65.29</td></tr><tr class=""><td class="model"><img src="static/icons/robbyant.png" alt="">LingBot-World 2.0</td><td class="sep">14B</td><td class="sep excess" style="--w:0.0046">0.28</td><td class="">9.60</td><td class="second">16.89</td><td class="second">0.49</td><td class="sep">0.60</td><td class="">0.75</td><td class="">0.67</td><td class="">14.95</td><td class="sep">62.67</td><td class="">67.64</td><td class="">10.39</td><td class="sep">4.55</td><td class="">5.76</td><td class="">5.92</td><td class="">64.88</td></tr><tr class=""><td class="model"><img src="static/icons/nvidia.png" alt="">SANA-WM</td><td class="sep">2.6B</td><td class="sep excess" style="--w:0.0007">0.04</td><td class="">7.92</td><td class="">31.09</td><td class="">0.70</td><td class="sep">0.62</td><td class="">0.03</td><td class="">0.03</td><td class="">21.50</td><td class="sep">68.66</td><td class="">62.57</td><td class="">8.79</td><td class="sep">4.81</td><td class="">2.31</td><td class="">3.40</td><td class="">49.97</td></tr><tr class=""><td class="model"><img src="static/icons/alibaba.png" alt="">DreamX-World</td><td class="sep">5B</td><td class="sep excess" style="--w:0.0000">0.00</td><td class="">14.74</td><td class="">34.00</td><td class="">0.70</td><td class="sep">0.75</td><td class="">0.05</td><td class="">0.05</td><td class="">13.83</td><td class="sep">46.83</td><td class="">52.54</td><td class="">32.70</td><td class="sep">29.66</td><td class="">3.06</td><td class="">2.32</td><td class="">42.41</td></tr><tr class=""><td class="model"><img src="static/icons/cuhk.png" alt="">SolarWM</td><td class="sep">5B</td><td class="sep excess" style="--w:0.0000">0.00</td><td class="">16.12</td><td class="">72.44</td><td class="">0.86</td><td class="sep">2.50</td><td class="">0.00</td><td class="">0.00</td><td class="">20.13</td><td class="sep">81.27</td><td class="">29.49</td><td class="">28.82</td><td class="sep">70.47</td><td class="best">1.38</td><td class="best">1.11</td><td class="second">31.68</td></tr><tr class=""><td class="model"><img src="static/icons/robbyant.png" alt="">LingBot-World 2.0</td><td class="sep">1.3B</td><td class="sep excess" style="--w:0.0000">−0.57</td><td class="">17.40</td><td class="">22.85</td><td class="">0.50</td><td class="sep">0.68</td><td class="">0.86</td><td class="">0.11</td><td class="">12.75</td><td class="sep">63.99</td><td class="">62.76</td><td class="">11.84</td><td class="sep">8.48</td><td class="second">1.86</td><td class="second">2.10</td><td class="best">16.55</td></tr></tbody>
-</table></div>
-<p class="lb-note rv">Click a column to sort within each group. Excess, Revisit, Closed and Quality are higher-better and the others lower-better. Angles are in degrees, Idle in degrees per second, Speed is the log<sub>2</sub> error of the speed ratio between adjacent walks, Runtime is seconds of compute per generated second, Latency is in seconds and Memory in GB. Green and underline mark the best and second best within each group. Closed also requires the measured rotation and displacement between the two visits to close.</p>
-</div></section>
-
-<section id="citation"><div class="wrap">
-<div class="two rv"><div><p class="eyebrow">Citation</p><h2>Cite the paper.</h2></div>
-<div><div class="cite"><button id="copy">Copy</button><pre id="bib">@article{ying2026wbenchlong,
+<div class="facts"><span><b>840</b> sessions</span><span><b>120</b> scenes</span><span><b>1–60</b> minutes</span><span><b>17</b> models</span></div>
+<section id="leaderboard">
+  <div class="section-head"><h2>Leaderboard</h2><span class="muted" id="cohort" aria-live="polite"></span></div>
+  <p class="intro">Choose a session length to compare models. Higher Excess means the model recognizes more places on return after accounting for false matches.</p>
+  <div id="tiers" aria-label="Session length" role="group"></div>
+  <div class="toolbar">
+    <div class="segmented" role="group" aria-label="Control interface" id="groups">
+      <button data-group="all" aria-pressed="true">All models</button>
+      <button data-group="keys" aria-pressed="false">Action</button>
+      <button data-group="pose" aria-pressed="false">Pose</button>
+    </div>
+    <label class="select-label">View <select id="metrics" aria-label="Metrics"><option value="summary">Key metrics</option><option value="visual">Visual metrics</option><option value="all">All metrics</option></select></label>
+  </div>
+  <p class="notice" id="missing" hidden>Five models lack complete visual measurements for L1. Their missing values appear as dashes and do not count toward ranks.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Scores by control interface">
+    <table id="scores"></table>
+  </div>
+  <p class="note">Select a column to sort within each group. Arrows show which scores are better. <b>Bold</b> marks the best score and <u>underline</u> the next distinct score. The static baseline is unranked.</p>
+  <details id="design">
+    <summary>How the benchmark works</summary>
+    <p>Each of 120 scenes appears at seven durations. In six types of first-person sessions, each movement pairs with its inverse for the same amount of time. Following the commands should bring the camera back to a familiar view.</p>
+    <dl class="definitions">
+      <div><dt>Excess</dt><dd>The percentage of matched returns that pass verification minus the percentage of off-view pairs that also pass, in percentage points. We average over sessions with matched pairs.</dd></div>
+      <div><dt>Revisit and Closed</dt><dd>Revisit measures how often a model leaves and reproduces a view. Closed also requires the measured camera rotation and displacement to return close to the starting pose.</dd></div>
+      <div><dt>Control</dt><dd>RRE and RTE measure relative rotation and translation direction errors in degrees. Speed measures the log₂ error in the ratio between adjacent walking speeds. Idle measures rotation in degrees per second while stationary.</dd></div>
+      <div><dt>Visual metrics</dt><dd>Geometry measures inconsistency between moving views. Drift tracks changes from the initial image. Quality scores generated clips, Degradation measures the drop in quality, and Collapse measures the share of failed clips.</dd></div>
+      <div><dt>Efficiency</dt><dd>The overall table reports runtime per generated second, latency in seconds and peak memory in GB. These come from separate timing runs.</dd></div>
+      <div><dt>Reading the scores</dt><dd>Dashes indicate unavailable or inapplicable measurements. For five incomplete L1 archives, we recovered Excess from the unrounded overall session sum and the other six tiers.</dd></div>
+    </dl>
+  </details>
+</section>
+<section id="hour">
+  <h2>One harbor, six models</h2>
+  <p class="intro">All six models start with the same view and follow the same commands. Choose a minute to compare six-second clips from the hour.</p>
+  <div class="toolbar">
+    <div class="segmented" id="stops" role="group" aria-label="Minute of the session"><button data-minute="0" aria-pressed="true">0 min</button><button data-minute="15" aria-pressed="false">15 min</button><button data-minute="30" aria-pressed="false">30 min</button><button data-minute="45" aria-pressed="false">45 min</button><button data-minute="59" aria-pressed="false">59 min</button></div>
+    <button class="outline" id="play-all">Play all</button>
+  </div>
+  <div class="tiles"><figure><video muted loop playsinline preload="metadata" src="static/hour/0_0.mp4" aria-label="WorldCrafter"></video><figcaption>WorldCrafter</figcaption></figure>
+<figure><video muted loop playsinline preload="metadata" src="static/hour/0_1.mp4" aria-label="Alaya-EVOKE"></video><figcaption>Alaya-EVOKE</figcaption></figure>
+<figure><video muted loop playsinline preload="metadata" src="static/hour/0_2.mp4" aria-label="WorldPlay2"></video><figcaption>WorldPlay2</figcaption></figure>
+<figure><video muted loop playsinline preload="metadata" src="static/hour/0_3.mp4" aria-label="Lyra 2.0"></video><figcaption>Lyra 2.0</figcaption></figure>
+<figure><video muted loop playsinline preload="metadata" src="static/hour/0_4.mp4" aria-label="Matrix-Game 3.5"></video><figcaption>Matrix-Game 3.5</figcaption></figure>
+<figure><video muted loop playsinline preload="metadata" src="static/hour/0_5.mp4" aria-label="LingBot-World 2.0 14B"></video><figcaption>LingBot-World 2.0 14B</figcaption></figure></div>
+</section>
+<section id="findings" class="split">
+  <div><h2>What changes over an hour?</h2>
+    <p>Eight of 17 models reach their native generation limit within ten minutes. After restarting, they rarely recover earlier views.</p>
+    <p>Of the nine models that run continuously for an hour, six make significantly larger rotation errors when they repeat the same commands later. Three lose the direction of a turn.</p>
+  </div>
+  <figure class="chart">
+    <h3>Revisit success by time away</h3>
+    <p class="muted">WorldCrafter · All session lengths</p>
+    <div class="bar"><span>5–30 sec</span><div><i style="width:78.94%"></i></div><b>78.94%</b></div>
+<div class="bar"><span>30 sec–2 min</span><div><i style="width:82.52%"></i></div><b>82.52%</b></div>
+<div class="bar"><span>2–10 min</span><div><i style="width:40.08%"></i></div><b>40.08%</b></div>
+<div class="bar"><span>Over 10 min</span><div><i style="width:19.39%"></i></div><b>19.39%</b></div>
+    <figcaption>The gap measures time between visits to the same place.</figcaption>
+  </figure>
+</section>
+<section id="citation">
+  <div class="section-head"><h2>Citation</h2><button class="outline" id="copy">Copy BibTeX</button></div>
+  <pre id="bibtex">@article{ying2026wbenchlong,
   title={WBench-Long: Benchmarking Interactive World Models from Minute to Hour},
   author={Ying, Kaining and Hu, Hengrui and Ren, Siyu and Chen, Fengjiao and Cao, Xuezhi and Ding, Henghui},
   journal={arXiv preprint arXiv:2612.05396},
   year={2026}
-}</pre></div>
-<div class="contact"><img src="../imgs/wx_qr.png" alt="WeChat group QR code"><p>Open an <a href="https://github.com/meituan-longcat/WBench/issues">issue</a> on GitHub, scan the QR code to join the WeChat group, or write to Kaining Ying (kaining.ying.cv@gmail.com), Siyu Ren (rensiyu07@meituan.com) and Henghui Ding (henghui.ding@gmail.com).</p></div></div></div>
-</div></section>
-
-<footer><div class="wrap"><span>© 2026 Fudan University and Meituan LongCat Team</span><span><a href="../">WBench</a><a href="https://github.com/meituan-longcat/WBench">GitHub</a><a href="https://huggingface.co/datasets/meituan-longcat/WBench-Long">Hugging Face</a><a href="https://modelscope.cn/datasets/meituan-longcat/WBench-Long">ModelScope</a></span></div></footer>
-
-<script>
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-
-// Hero timecode follows the 30 s sweep of the playhead across 60 minutes.
-const tc=document.getElementById('tc'),t0=performance.now();
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const m=((performance.now()-t0)/30000%1)*60;tc.textContent=String(Math.floor(m)).padStart(2,'0')+':'+String(Math.floor(m%1*60)).padStart(2,'0')},100);
-
-// One-hour timeline.
-const stops=[...document.querySelectorAll('#stops button')],vids=[...document.querySelectorAll('#tiles video')],tags=[...document.querySelectorAll('#tiles em')];
-let cur=-1;
-function show(i){cur=i;stops.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});const m=stops[i].dataset.m;vids.forEach((v,j)=>{v.src=`static/hour/${m}_${j}.mp4`;v.play().catch(()=>{})});tags.forEach(t=>t.textContent=String(m).padStart(2,'0')+':00')}
-stops.forEach((b,i)=>b.onclick=()=>show(i));
-vids[0].addEventListener('ended',()=>show((cur+1)%stops.length));
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){show(0);o.disconnect()}},{rootMargin:'300px'}).observe(document.getElementById('tiles'));
-
-// Leaderboard: sort inside each group, best first.
-const HIGHER=new Set(['Excess','Revisit','Closed','Quality','Params']),lb=document.getElementById('lb'),ths=[...lb.querySelectorAll('thead tr:last-child th')];
-const num=s=>{const v=parseFloat(s.replace('−','-'));return isNaN(v)?null:v};
-ths.forEach((th,c)=>th.onclick=()=>{ths.forEach(t=>t.removeAttribute('aria-sort'));th.setAttribute('aria-sort','descending');const hi=HIGHER.has(th.textContent)||c===0;
-lb.querySelectorAll('tbody[data-g]').forEach(tb=>{const rows=[...tb.querySelectorAll('tr:not(.group)')];rows.sort((a,b)=>{if(c===0)return a.cells[0].textContent.localeCompare(b.cells[0].textContent);const x=num(a.cells[c].textContent),y=num(b.cells[c].textContent);if(x===null)return 1;if(y===null)return -1;return hi?y-x:x-y});rows.forEach(r=>tb.appendChild(r))})});
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));lb.querySelectorAll('tbody[data-g]').forEach(tb=>tb.hidden=b.dataset.g!=='all'&&tb.dataset.g!==b.dataset.g)});
-document.getElementById('copy').onclick=e=>navigator.clipboard.writeText(document.getElementById('bib').textContent).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1600)});
-</script>
+}</pre>
+  <div class="contact">
+    <div><h3>Contact</h3><p>† <a href="mailto:henghui.ding@gmail.com">Henghui Ding</a> is the corresponding author.</p>
+      <p>For questions, contact <a href="mailto:kaining.ying.cv@gmail.com">Kaining Ying</a> or <a href="mailto:rensiyu07@meituan.com">Siyu Ren</a>, or <a href="https://github.com/meituan-longcat/WBench/issues">open an issue</a>.</p></div>
+    <figure><img loading="lazy" src="../imgs/wx_qr.png" alt="WeChat group QR code"><figcaption>WeChat group</figcaption></figure>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Fudan University and Meituan LongCat Team</span><div><a href="../">WBench</a><a href="https://github.com/meituan-longcat/WBench">GitHub</a><a href="https://huggingface.co/datasets/meituan-longcat/WBench-Long">Hugging Face</a><a href="https://modelscope.cn/datasets/meituan-longcat/WBench-Long">ModelScope</a></div></footer>
 </body>
 </html>
