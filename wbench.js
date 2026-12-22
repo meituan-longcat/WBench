@@ -916,20 +916,43 @@ addColumnRanks('table-detail-full')
 ensureModelSelectionHandlers()
 updateModelSelectionState()
 
-const player = document.querySelector('#sample')
-const videos = document.getElementById('video-types')
+const examples = document.querySelector('.example-grid')
+const toggleExamples = document.getElementById('toggle-examples')
+const viewer = document.getElementById('example-viewer')
+const preview = viewer.querySelector('video')
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
+let inView = false
 
-function showSample(button) {
-  setActive(videos, button)
-  player.src = 'video/' + button.dataset.video + '.mp4'
-  player.play()
+function updateExamples() {
+  toggleExamples.textContent = paused ? 'Play All' : 'Pause All'
+  toggleExamples.classList.toggle('paused', paused)
+  for (const video of examples.querySelectorAll('video')) {
+    if (paused || !inView || viewer.open) video.pause()
+    else video.play()
+  }
 }
-videos.onclick = event => {
-  if (event.target.matches('button')) showSample(event.target)
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting
+  updateExamples()
+}).observe(examples)
+toggleExamples.onclick = () => {
+  paused = !paused
+  updateExamples()
 }
-document.getElementById('play-demo').onclick = () => {
-  document.getElementById('examples').scrollIntoView()
-  showSample(videos.firstElementChild)
+for (const button of examples.querySelectorAll('button')) {
+  button.onclick = () => {
+    document.getElementById('example-title').textContent = button.querySelector('strong').textContent
+    viewer.querySelector('p').textContent = button.querySelector('span').textContent
+    preview.src = button.querySelector('video').src
+    viewer.showModal()
+    updateExamples()
+    preview.play()
+  }
+}
+viewer.querySelector('button').onclick = () => viewer.close()
+viewer.onclose = () => {
+  preview.pause()
+  updateExamples()
 }
 
 const cases = [...document.querySelectorAll('.compare-card')]

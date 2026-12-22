@@ -15,7 +15,7 @@
 <script defer src="xlsx.mini.min.js"></script>
 <script defer src="wbench.js"></script>
 </head>
-<body class="standard">
+<body>
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="./"><img src="long/static/longcat-combine.svg" alt="LongCat"></a>
   <a href="./" aria-current="page">WBench</a>
@@ -40,15 +40,46 @@
     <a href="https://huggingface.co/datasets/meituan-longcat/WBench"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></svg> Dataset</a>
   </div>
 </header>
-<div class="story">
-  <div class="sequence">
-<figure><img src="imgs/sequence/0.jpg" alt="A climber walks on a snowy ridge"><figcaption>Move Forward</figcaption></figure>
-<figure><img src="imgs/sequence/1.jpg" alt="The climber jumps"><figcaption>Jump</figcaption></figure>
-<figure><img src="imgs/sequence/2.jpg" alt="A helicopter flies over the ridge"><figcaption>Add a Helicopter</figcaption></figure>
-<figure><img src="imgs/sequence/3.jpg" alt="View from inside the helicopter"><figcaption>Switch to Cockpit</figcaption></figure>
+<div id="examples" class="anchored">
+  <div class="section-head">
+    <h2>Interactive Examples</h2>
+    <button id="toggle-examples" class="text-link">Pause All</button>
   </div>
-  <div class="story-foot"><span><strong>Mountain Rescue</strong> · Four Turns</span>
-        <button id="play-demo" class="text-link"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor" stroke="none"/></svg> Watch Sequence</button></div>
+  <div class="example-grid">
+    <button aria-haspopup="dialog">
+      <video autoplay loop muted playsinline src="video/multi.mp4"></video>
+      <strong>Multi-Turn</strong>
+      <span>Walk, jump, add a helicopter, then switch to its cockpit.</span>
+    </button>
+    <button aria-haspopup="dialog">
+      <video autoplay loop muted playsinline src="video/navigation.mp4"></video>
+      <strong>Navigation</strong>
+      <span>Fly a paper plane along the river.</span>
+    </button>
+    <button aria-haspopup="dialog">
+      <video autoplay loop muted playsinline src="video/subbject_action.mp4"></video>
+      <strong>Subject Action</strong>
+      <span>Pick up the flashlight and turn it on.</span>
+    </button>
+    <button aria-haspopup="dialog">
+      <video autoplay loop muted playsinline src="video/event_editing.mp4"></video>
+      <strong>Event Editing</strong>
+      <span>Send a sandstorm across the road.</span>
+    </button>
+    <button aria-haspopup="dialog">
+      <video autoplay loop muted playsinline src="video/perspective_switch.mp4"></video>
+      <strong>Perspective Switch</strong>
+      <span>Move the camera behind the soldier.</span>
+    </button>
+  </div>
+  <dialog id="example-viewer" aria-labelledby="example-title">
+    <div class="section-head">
+      <h3 id="example-title"></h3>
+      <button class="round" aria-label="Close video">×</button>
+    </div>
+    <video controls loop muted playsinline></video>
+    <p></p>
+  </dialog>
 </div>
 <div class="facts"><span><b>289</b> Cases</span><span><b>1,058</b> Turns</span><span><b>4</b> Interaction Types</span><span><b>22</b> Metrics</span></div>
 <section id="leaderboard" class="compact-mode">
@@ -264,14 +295,9 @@
   </div>
   </details>
 </section>
-<section id="examples">
-  <h2>Interactive Examples</h2>
-  <p class="intro">Watch a sequence of four commands, or pick a single interaction to see how it changes the scene.</p>
-  <div class="segmented" id="video-types" role="group" aria-label="Interaction"><button data-video="multi" aria-pressed="true">Multi-Turn</button><button data-video="navigation" aria-pressed="false">Navigation</button><button data-video="subbject_action" aria-pressed="false">Subject Action</button><button data-video="event_editing" aria-pressed="false">Event Editing</button><button data-video="perspective_switch" aria-pressed="false">Perspective Switch</button></div>
-  <video id="sample" muted playsinline controls preload="metadata" src="video/multi.mp4" aria-label="Interaction example"></video>
-  <div id="metric-compare" class="anchored">
+<section id="metric-compare">
     <div class="section-head">
-      <h3>Compare Models on the Same Task</h3>
+      <h2>Compare Models on the Same Task</h2>
       <div class="pair">
         <button class="round" id="prev-case" aria-label="Previous example"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <span id="position" aria-live="polite">1 of 10</span>
@@ -444,7 +470,6 @@
             </div>
           </div>
         </div>
-  </div>
 </section>
 <section id="findings" class="split">
   <div><h2>Beyond Navigation</h2>

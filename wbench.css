@@ -60,9 +60,21 @@ input {accent-color:var(--accent);margin:0 5px 0 0;vertical-align:-1px}
 .metrics-grid ul {list-style:none;padding:0;font-size:13px}
 .metrics-grid li {margin-top:5px}
 .metrics-grid span {color:var(--mute);margin-left:4px}
-#video-types {margin:25px auto 18px}
-#sample {display:block;margin:auto;width:min(100%,830px);background:var(--soft);aspect-ratio:16/9;border-radius:12px}
-#metric-compare {margin-top:44px}
+#examples {scroll-margin-top:calc(var(--nav-height) + 18px)}
+#examples h2 {font:600 17px/1.5 var(--sans);letter-spacing:-.025em}
+#toggle-examples {font-size:13px;min-height:32px}
+#toggle-examples::before {content:'';width:4px;height:10px;border-inline:2px solid currentColor}
+#toggle-examples.paused::before {width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.example-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.example-grid button {display:flex;flex-direction:column;align-items:center;cursor:zoom-in}
+.example-grid video {width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft);border-radius:9px}
+.example-grid strong {margin:10px 0 3px;font-size:14px}
+.example-grid span {font-size:12px;line-height:1.5;color:var(--mute);text-wrap:balance}
+#example-viewer {width:min(880px,94%);padding:16px;border:0;border-radius:15px;color:var(--ink)}
+#example-viewer::backdrop {background:#091a19b8}
+#example-viewer button {font-size:21px}
+#example-viewer video {display:block;width:100%;max-height:68vh;background:#000;border-radius:8px;margin:12px 0}
+#example-viewer p {font-size:14px;color:var(--mute)}
 #position {font-size:13px;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
 .compare-card {display:none}
 .compare-card.active {display:block}
@@ -105,7 +117,10 @@ input {accent-color:var(--accent);margin:0 5px 0 0;vertical-align:-1px}
   .filter-group small {font-size:10px}
   #options .choice {display:block}
   #options .choice>span {display:block;margin-bottom:5px}
-  #video-types {margin-top:16px}
+  .example-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+  .example-grid button:first-child {grid-column:1/-1}
+  .example-grid strong {font-size:13px;margin-top:6px}
+  .example-grid span {max-width:31em}
 }
 @media(max-width:365px) {
   .vlm-filter button {padding-inline:5px;font-size:10px}
