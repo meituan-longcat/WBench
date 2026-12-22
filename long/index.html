@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="long.css">
 <script defer src="../site.js"></script>
+<script defer src="../xlsx.mini.min.js"></script>
 <script defer src="scores.js"></script>
 <script defer src="long.js"></script>
 </head>
@@ -57,6 +58,7 @@
       <button data-group="pose" aria-pressed="false">Pose</button>
     </div>
     <label class="select-label">View <select id="metrics" aria-label="Metrics"><option value="summary">Key metrics</option><option value="visual">Visual metrics</option><option value="all">All metrics</option></select></label>
+    <button class="outline" id="export" title="Download all models and metrics for the overall leaderboard and all seven durations">Export Excel</button>
   </div>
   <p class="notice" id="missing" hidden>Five models lack complete visual measurements for L1. Their missing values appear as dashes and do not count toward ranks.</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Scores by control interface">

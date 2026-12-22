@@ -18,6 +18,7 @@ document.getElementById('prev-scene').onclick = () => switchScene(-1)
 document.getElementById('next-scene').onclick = () => switchScene(1)
 
 const durations = { all: 'Overall', L1: '1 min', L2: '3 min', L3: '5 min', L4: '10 min', L5: '20 min', L6: '40 min', H: '60 min' }
+const modelGroups = [['keys', 'Action-conditioned'], ['pose', 'Pose-conditioned'], ['--', 'Reference']]
 const columns = ['Excess', 'RRE', 'RTE', 'Speed', 'Idle', 'Revisit', 'Closed', 'Geometry', 'Drift', 'Quality', 'Degradation', 'Collapse', 'Runtime', 'Latency', 'Memory']
 const better = col => [0, 5, 6, 9].includes(col) ? -1 : 1
 const table = document.getElementById('scores')
@@ -51,7 +52,7 @@ function render() {
     return `<th scope="col" ${sorted}><button data-col="${col}">${columns[col]} <span>${arrow}</span></button></th>`
   }).join('')
   let html = '<thead><tr><th scope="col">Model</th>' + header + '</tr></thead>'
-  for (const [key, label] of [['keys', 'Action-conditioned'], ['pose', 'Pose-conditioned'], ['--', 'Reference']]) {
+  for (const [key, label] of modelGroups) {
     if (key !== '--' && group !== 'all' && key !== group) continue
     const rows = models.filter(m => m.group === key).sort(compare)
     const ranks = visible.map(col => {
@@ -107,6 +108,26 @@ table.onclick = event => {
   table.querySelector('[data-col="' + col + '"]').focus({preventScroll:true})
 }
 render()
+
+document.getElementById('export').onclick = () => {
+  const workbook = XLSX.utils.book_new()
+  for (const [key, duration] of Object.entries(durations)) {
+    const headers = columns.slice(0, models[0].scores[key].length)
+    const rows = [['Model', 'Parameters', 'Group', ...headers]]
+    for (const [id, label] of modelGroups) {
+      const ranked = models.filter(m => m.group === id).sort((a, b) => b.scores[key][0] - a.scores[key][0])
+      for (const model of ranked) {
+        const scores = model.scores[key].map(value => value === null ? null : { t: 'n', v: value, z: '0.00' })
+        rows.push([model.name, model.size === '--' ? null : model.size, label, ...scores])
+      }
+    }
+    const sheet = XLSX.utils.aoa_to_sheet(rows)
+    sheet['!autofilter'] = { ref: sheet['!ref'] }
+    sheet['!cols'] = [24, 16, 24, ...headers.map(h => Math.max(12, h.length + 5))].map(wch => ({ wch }))
+    XLSX.utils.book_append_sheet(workbook, sheet, key === 'all' ? duration : key + ' - ' + duration)
+  }
+  XLSX.writeFile(workbook, 'WBench-Long.xlsx', { compression: true })
+}
 
 const clips = [...document.querySelectorAll('.tiles video')]
 const play = document.getElementById('play-all')

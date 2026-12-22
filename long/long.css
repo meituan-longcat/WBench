@@ -4,7 +4,9 @@
 #tiers button:hover {border-color:var(--accent)}
 #tiers button[aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
 #tiers button[aria-pressed=true] span {color:#a7e4d5}
-.select-label {font-size:13px;color:var(--mute)}
+.select-label {margin-left:auto;font-size:13px;color:var(--mute)}
+#export {color:var(--accent);border-color:var(--accent)}
+#export:hover {background:var(--soft)}
 select {color:var(--ink);margin-left:6px}
 .notice {font-size:13px;margin:0 0 12px;color:#88481b}
 th:first-child {position:sticky;left:0;text-align:left}
@@ -36,4 +38,9 @@ th small {font-size:11px;color:var(--mute);margin-left:3px;font-weight:400}
   .select-label {font-size:0}
   select {margin-left:0;max-width:131px}
   #groups button {padding-inline:7px}
+}
+@media(max-width:490px) {
+  #groups {width:100%}
+  #groups button {flex:1}
+  .select-label {margin-left:0}
 }
