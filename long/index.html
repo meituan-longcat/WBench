@@ -74,25 +74,27 @@
     <summary>How to Read the Scores</summary>
     <p>We test each scene at seven durations across six types of first-person sessions. Action models receive movement commands such as “turn left.” Pose models receive target camera positions and orientations.</p>
     <dl class="definitions">
+      <div><dt>Full and Dev</dt><dd>Full covers 840 sessions, 120 per duration. <a class="text-link" href="https://huggingface.co/datasets/meituan-longcat/WBench-Long/blob/main/dev.txt">Dev</a> is a fixed subset of 168 sessions, 24 per duration. Both include all six session types.</dd></div>
       <div><dt>Excess</dt><dd>We pair each eligible return with a nearby moment when the camera should face at least 45° away. We subtract the false match rate at those moments from the match rate on the paired returns. Excess is the average difference across sessions, in percentage points.</dd></div>
       <div><dt>Revisit and Closed</dt><dd>Revisit counts the percentage of planned returns where the camera left and the view matches again. Closed also requires the camera to return close to its original position and orientation.</dd></div>
       <div><dt>Camera Control</dt><dd>RRE measures turning error and RTE measures travel direction error, both in degrees. Speed measures how accurately the model changes walking speed. Idle measures how many degrees per second the camera turns when it should stay still.</dd></div>
       <div><dt>Visual Metrics</dt><dd>Geometry measures inconsistency between moving views. Drift tracks changes from the initial image. Quality scores generated clips, Degradation measures the drop in quality, and Collapse measures the share of failed clips.</dd></div>
-      <div><dt>Efficiency</dt><dd>The overall table reports runtime per generated second, latency in seconds and peak memory in GB. These come from separate timing runs.</dd></div>
-      <div><dt>Missing Scores</dt><dd>Dashes indicate unavailable or inapplicable measurements. For five incomplete L1 archives, we recovered Excess from the unrounded overall session sum and the other six tiers.</dd></div>
+      <div><dt>Efficiency</dt><dd>Both overall tables use the same separate timing runs for runtime per generated second, latency in seconds and peak memory in GB.</dd></div>
+      <div><dt>Missing Scores</dt><dd>Dashes indicate unavailable or inapplicable measurements. For five models with incomplete one-minute archives, we reconstructed Excess from saved return results, the off-view schedule and the original unrounded totals.</dd></div>
     </dl>
   </details>
-  <div id="tiers" aria-label="Session length" role="group"></div>
   <div class="toolbar">
     <div class="segmented" role="group" aria-label="Control interface" id="groups">
       <button data-group="all" aria-pressed="true">All Models</button>
       <button data-group="keys" aria-pressed="false">Action</button>
       <button data-group="pose" aria-pressed="false">Pose</button>
     </div>
-    <label class="select-label">View <select id="metrics" aria-label="Metrics"><option value="summary">Key Metrics</option><option value="visual">Visual Metrics</option><option value="all">All Metrics</option></select></label>
-    <button class="outline" id="export" title="Download all models and metrics for the overall leaderboard and all seven durations">Export Excel</button>
+    <label>Split <select id="split"><option value="full">Full</option><option value="dev">Dev</option></select></label>
+    <label>Duration <select id="duration"></select></label>
+    <label>View <select id="metrics"><option value="summary">Key Metrics</option><option value="visual">Visual Metrics</option><option value="all">All Metrics</option></select></label>
+    <button class="outline" id="export" title="Download all models and metrics for the selected split, overall and at all seven durations">Export Excel</button>
   </div>
-  <p class="notice" id="missing" hidden>Five models lack complete visual measurements for L1. Their missing values appear as dashes and do not count toward ranks.</p>
+  <p class="notice" id="missing" hidden>Some models lack one-minute visual measurements. Dashes are excluded from the rankings.</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Scores by control interface">
     <table id="scores"></table>
   </div>

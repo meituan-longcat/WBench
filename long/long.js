@@ -62,16 +62,22 @@ const modelGroups = [['keys', 'Action-conditioned'], ['pose', 'Pose-conditioned'
 const columns = ['Excess', 'RRE', 'RTE', 'Speed', 'Idle', 'Revisit', 'Closed', 'Geometry', 'Drift', 'Quality', 'Degradation', 'Collapse', 'Runtime', 'Latency', 'Memory']
 const better = col => [0, 5, 6, 9].includes(col) ? -1 : 1
 const table = document.getElementById('scores')
-const tiers = document.getElementById('tiers')
+const split = document.getElementById('split')
+const duration = document.getElementById('duration')
 const filters = document.getElementById('groups')
 const metrics = document.getElementById('metrics')
-const requested = new URLSearchParams(location.search).get('tier')
-let tier = Object.hasOwn(durations, requested) ? requested : 'all'
+for (const [key, name] of Object.entries(durations)) {
+  duration.add(new Option(key === 'all' ? name : key + ' · ' + name, key))
+}
+const params = new URLSearchParams(location.search)
+if (params.get('split') === 'dev') split.value = 'dev'
+if (Object.hasOwn(durations, params.get('tier'))) duration.value = params.get('tier')
 let group = 'all'
 let order = 0
 let direction = better(order)
 
 function render() {
+  const tier = duration.value
   let visible = [0, 5, 6, 1, 2, 3, 4]
   if (metrics.value === 'visual') visible = [0, 7, 8, 9, 10, 11]
   if (metrics.value === 'all') visible = columns.map((_, i) => i).slice(0, tier === 'all' ? 15 : 12)
@@ -79,7 +85,7 @@ function render() {
     order = 0
     direction = better(order)
   }
-  const score = (model, col) => model.scores[tier][col]
+  const score = (model, col) => model.scores[split.value][tier][col]
   const compare = (a, b) => {
     const left = score(a, order)
     const right = score(b, order)
@@ -113,22 +119,22 @@ function render() {
     }
     html += '</tbody>'
   }
-  document.getElementById('cohort').textContent = tier === 'all' ? '840 sessions · All durations' : '120 sessions · ' + durations[tier]
-  document.getElementById('missing').hidden = tier !== 'L1' || metrics.value === 'summary'
+  const perTier = split.value === 'dev' ? 24 : 120
+  document.getElementById('cohort').textContent = tier === 'all'
+    ? perTier * 7 + ' sessions · All durations'
+    : perTier + ' sessions · ' + durations[tier]
+  const incomplete = tier === 'L1' || (tier === 'all' && split.value === 'dev')
+  document.getElementById('missing').hidden = !incomplete || metrics.value === 'summary'
   table.innerHTML = html
   if (order === 0) table.parentElement.scrollLeft = 0
 }
-for (const [key, name] of Object.entries(durations)) {
-  const button = document.createElement('button')
-  button.innerHTML = '<span>' + (key === 'all' ? 'All' : key) + '</span>' + name
-  button.setAttribute('aria-pressed', tier === key)
-  button.onclick = () => {
-    tier = key
-    setActive(tiers, button)
-    history.replaceState(null, '', (key === 'all' ? location.pathname : '?tier=' + key) + '#leaderboard')
-    render()
-  }
-  tiers.append(button)
+split.onchange = duration.onchange = () => {
+  if (split.value === 'dev') params.set('split', 'dev')
+  else params.delete('split')
+  if (duration.value === 'all') params.delete('tier')
+  else params.set('tier', duration.value)
+  history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + '#leaderboard')
+  render()
 }
 filters.onclick = event => {
   const button = event.target.closest('button')
@@ -151,22 +157,23 @@ render()
 
 document.getElementById('export').onclick = () => {
   const workbook = XLSX.utils.book_new()
-  for (const [key, duration] of Object.entries(durations)) {
-    const headers = columns.slice(0, models[0].scores[key].length)
+  for (const [key, name] of Object.entries(durations)) {
+    const values = model => model.scores[split.value][key]
+    const headers = columns.slice(0, values(models[0]).length)
     const rows = [['Model', 'Parameters', 'Group', ...headers]]
     for (const [id, label] of modelGroups) {
-      const ranked = models.filter(m => m.group === id).sort((a, b) => b.scores[key][0] - a.scores[key][0])
+      const ranked = models.filter(m => m.group === id).sort((a, b) => values(b)[0] - values(a)[0])
       for (const model of ranked) {
-        const scores = model.scores[key].map(value => value === null ? null : { t: 'n', v: value, z: '0.00' })
+        const scores = values(model).map(value => value === null ? null : { t: 'n', v: value, z: '0.00' })
         rows.push([model.name, model.size === '--' ? null : model.size, label, ...scores])
       }
     }
     const sheet = XLSX.utils.aoa_to_sheet(rows)
     sheet['!autofilter'] = { ref: sheet['!ref'] }
     sheet['!cols'] = [24, 16, 24, ...headers.map(h => Math.max(12, h.length + 5))].map(wch => ({ wch }))
-    XLSX.utils.book_append_sheet(workbook, sheet, key === 'all' ? duration : key + ' - ' + duration)
+    XLSX.utils.book_append_sheet(workbook, sheet, key === 'all' ? name : key + ' - ' + name)
   }
-  XLSX.writeFile(workbook, 'WBench-Long.xlsx', { compression: true })
+  XLSX.writeFile(workbook, 'WBench-Long-' + split.selectedOptions[0].text + '.xlsx', { compression: true })
 }
 
 const harbor = document.querySelector('.tiles')

@@ -16,16 +16,12 @@
 #design {border:0;margin-top:7px}
 #design summary {display:inline-flex;padding:0;color:var(--accent);font-size:13px}
 #design summary::after {margin-left:7px;font-size:17px}
-#tiers {margin:26px 0 0;display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
-#tiers button {border:1px solid var(--line);border-radius:9px;font-size:15px;font-weight:500;padding:11px 0;line-height:1.35;font-variant-numeric:tabular-nums}
-#tiers span {display:block;font-size:11px;letter-spacing:.04em;color:var(--mute);margin-bottom:3px}
-#tiers button:hover {border-color:var(--accent)}
-#tiers button[aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
-#tiers button[aria-pressed=true] span {color:#a7e4d5}
-.select-label {margin-left:auto;font-size:13px;color:var(--mute)}
+#leaderboard .toolbar {display:grid;grid-template-columns:1fr repeat(4,auto);gap:18px}
+#groups {justify-self:start}
+.toolbar label {display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
 #export {color:var(--accent);border-color:var(--accent)}
 #export:hover {background:var(--soft)}
-select {color:var(--ink);margin-left:6px}
+select {color:var(--ink);font-variant-numeric:tabular-nums}
 .notice {font-size:13px;margin:0 0 12px;color:#88481b}
 th:first-child {position:sticky;left:0;text-align:left}
 thead th:first-child {z-index:4}
@@ -41,13 +37,22 @@ th small {font-size:11px;color:var(--mute);margin-left:3px;font-weight:400}
 .tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}
 .tiles video {width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:10px;background:var(--soft)}
 .tiles figcaption {margin-top:7px;font-size:13px;font-weight:500}
+@media(max-width:1060px) {
+  #leaderboard .toolbar {gap:10px}
+  .toolbar label {gap:5px}
+  select {padding-inline:9px}
+}
+@media(max-width:960px) {
+  #leaderboard .toolbar {grid-template-columns:0.68fr 1fr 1.19fr;gap:12px 16px}
+  #groups {grid-column:1/3}
+  #export {grid-area:1/3;justify-self:end}
+  .toolbar label {gap:8px}
+  select {flex:1}
+}
 @media(max-width:800px) {
   .sequence {grid-template-columns:1fr 1fr;gap:14px 9px}
   .sequence figcaption {font-size:13px;margin-top:5px;gap:6px}
   .sequence figcaption span {font-size:11px;padding:0 5px}
-  #tiers {grid-template-columns:repeat(4,1fr)}
-  #tiers button {font-size:13px;padding:8px 0}
-  #tiers span {margin-bottom:2px}
   .tiles {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
   .tiles figcaption {font-size:12px}
   th:first-child:not([colspan]) {white-space:normal;min-width:140px;max-width:37vw;box-shadow:1px 0 var(--line)}
@@ -55,9 +60,10 @@ th small {font-size:11px;color:var(--mute);margin-left:3px;font-weight:400}
   th img {display:none}
   #stops button {padding-inline:7px}
 }
-@media(max-width:620px) {
-  .select-label {font-size:0}
-  select {margin-left:0;max-width:131px}
+@media(max-width:700px) {
+  #leaderboard .toolbar {gap:10px 8px}
+  .toolbar label {display:grid;gap:3px;min-width:0;font-size:12px}
+  select {width:100%;min-width:0}
   #groups button {padding-inline:7px}
 }
 @media(max-width:490px) {
@@ -65,7 +71,10 @@ th small {font-size:11px;color:var(--mute);margin-left:3px;font-weight:400}
   #scene-model {border:0;padding:0;font-size:12px}
   #returns p {font-size:13px;margin:7px 0 12px}
   #scene-count {font-size:12px}
-  #groups {width:100%}
-  #groups button {flex:1}
-  .select-label {margin-left:0}
+}
+@media(max-width:365px) {
+  #leaderboard .toolbar {gap:9px 5px}
+  #groups button {padding-inline:5px}
+  select {padding-inline:4px}
+  #export {padding-inline:7px}
 }
