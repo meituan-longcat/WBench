@@ -37,8 +37,11 @@ def return_pairs(timeline: Sequence[Tuple[str, float]]) -> np.ndarray:
     visits = {g: np.flatnonzero(group == g) for g in np.unique(group)}
     hops = np.array(sorted((a, b, g) for g, v in visits.items() for a, b in zip(v[:-1], v[1:]) if departed(a, b)),
                     dtype=int).reshape(-1, 3)
-    inside = (hops[:, None, 0] > hops[None, :, 0]) & (hops[:, None, 1] < hops[None, :, 1])
-    targets = sorted(set(hops[~inside.any(1), 2].tolist()))
+    # Each second belongs to one pose, so the sorted starts are strictly increasing.
+    # A hop is nested exactly when an earlier hop ends later.
+    ends = hops[:, 1]
+    inside = ends < np.maximum.accumulate(ends)
+    targets = sorted(set(hops[~inside, 2].tolist()))
     pairs = np.array(sorted((visits[g][0], b) for g in targets for b in visits[g][1:] if departed(visits[g][0], b)),
                      dtype=float).reshape(-1, 2)
     if len(pairs) > MAX_PAIRS:
