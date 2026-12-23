@@ -119,9 +119,8 @@ def summarize(table: Dict[str, np.ndarray], correct: np.ndarray, step_times: np.
     rotation error during commanded holds (deg/s); per-minute accuracy per commanded class is None for minutes the
     model never produced, so that changes over the session are not driven by what the script asks for at that minute.
     """
-    hz = 1.0 / (step_times[1] - step_times[0])
     minutes = np.arange(int(np.ceil(duration / 60)))
-    produced = (np.arange(len(correct)) / hz // 60).astype(int)
+    produced = (np.asarray(step_times) // 60).astype(int)
     turning = table["exp_turn"] > 1e-6
     classes = {"turn": turning & ~table["cmd_moving"], "walk": table["cmd_moving"],
                "idle": ~turning & ~table["cmd_moving"]}
@@ -129,7 +128,7 @@ def summarize(table: Dict[str, np.ndarray], correct: np.ndarray, step_times: np.
                        for m in minutes] for name, mask in classes.items()}
     idle = classes["idle"]
     return {
-        "accuracy_motion": float(correct[~idle].mean()),
+        "accuracy_motion": float(correct[~idle].mean()) if (~idle).any() else None,
         "idle_drift_deg_per_s": float(table["rot_err"][idle].mean()) if idle.any() else None,
         "accuracy_by_minute_class": by_class,
     }
