@@ -32,20 +32,23 @@ def read_frames(path: str, indices: np.ndarray) -> np.ndarray:
                             "-of", "csv=p=0", path], capture_output=True, text=True, check=True).stdout
     w, h = map(int, probe.strip().split(","))
     height = round(h * WIDTH / w / 2) * 2
+    wanted = {int(i) for i in indices}
     proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-threads", "8", "-i", path, "-vf", f"scale={WIDTH}:{height}",
                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     size = WIDTH * height * 3
-    wanted = {int(i) for i in indices}
     frames, j = {}, 0
-    while len(frames) < len(wanted):
-        buf = proc.stdout.read(size)
-        if len(buf) < size:
-            raise ValueError(f"{path}: video ends at frame {j}, frame {max(wanted)} requested")
-        if j in wanted:
-            frames[j] = np.frombuffer(buf, np.uint8).reshape(height, WIDTH, 3)
-        j += 1
-    proc.kill()
-    proc.wait()
+    try:
+        while len(frames) < len(wanted):
+            buf = proc.stdout.read(size)
+            if len(buf) < size:
+                raise ValueError(f"{path}: video ends at frame {j}, frame {max(wanted)} requested")
+            if j in wanted:
+                frames[j] = np.frombuffer(buf, np.uint8).reshape(height, WIDTH, 3)
+            j += 1
+    finally:
+        proc.kill()
+        proc.stdout.close()
+        proc.wait()
     return np.stack([frames[int(i)] for i in indices])
 
 
