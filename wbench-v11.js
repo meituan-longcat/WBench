@@ -7,8 +7,6 @@
   const differenceLink = document.getElementById('v11-difference-link');
   const differenceNote = document.getElementById('v11-note');
   const differenceWrap = differenceLink.parentElement;
-  const oldWraps = ['tab-navi', 'tab-full', 'tab-detail', 'tab-detail-full']
-    .map((id) => document.getElementById(id));
   const dimensionColumns = [
     ['overall', 'Average'],
     ['renderer', 'Quality'],
@@ -103,11 +101,10 @@
       doubao.setAttribute('aria-disabled', 'true');
       metrics.disabled = false;
       metrics.removeAttribute('aria-disabled');
-      setButtonLabel(full, 'Full ·', '—');
-      setButtonLabel(qwen, 'Qwen3.8-27B', '(18)');
+      full.textContent = 'Full · —';
+      setButtonLabel(qwen, 'Qwen3.8-27B', `(${models.length})`);
       setButtonLabel(doubao, 'Doubao-Seed-2.0-lite', '—');
       setButtonLabel(metrics, 'All Metrics', '');
-      document.getElementById('judge-note').hidden = true;
       differenceNote.hidden = false;
       differenceWrap.classList.remove('is-visible');
       document.getElementById('leaderboard-intro').textContent =
@@ -123,7 +120,7 @@
       doubao.removeAttribute('aria-disabled');
       metrics.disabled = false;
       metrics.removeAttribute('aria-disabled');
-      setButtonLabel(full, 'Full ·', '289');
+      full.textContent = 'Full · 289';
       setButtonLabel(qwen, 'Qwen3.8-27B');
       setButtonLabel(doubao, 'Doubao-Seed-2.0-lite');
       setButtonLabel(metrics, 'Metrics');
@@ -293,7 +290,6 @@
     document.getElementById('v11-difference-link').hidden = !activeV11;
     setV11Controls(activeV11);
     revised.hidden = !activeV11;
-    for (const wrap of oldWraps) wrap.style.display = activeV11 ? 'none' : '';
     for (const switcher of switchers) {
       for (const button of switcher.querySelectorAll('button')) {
         const selected = button.dataset.version === version;
@@ -301,15 +297,13 @@
         button.setAttribute('aria-pressed', selected ? 'true' : 'false');
       }
     }
-    if (activeV11) applyV11Filters();
-    else {
-      const split = board.querySelector('[data-split].active');
-      const view = board.querySelector('[data-view].active');
-      const id = view.dataset.view === 'metrics'
-        ? (split.dataset.split === 'full' ? 'tab-detail-full' : 'tab-detail')
-        : (split.dataset.split === 'full' ? 'tab-full' : 'tab-navi');
-      const target = document.getElementById(id);
-      if (target) target.style.display = '';
+    if (activeV11) {
+      for (const wrap of v10Wraps) wrap.style.display = 'none';
+      updateV11Counts();
+      applyV11Filters();
+    } else {
+      // Reapply the 1.0 split, including its judge, visible table and counts.
+      board.querySelector('[data-split].active').click();
     }
     if (scroll) board.scrollIntoView({block: 'start'});
   }
@@ -353,7 +347,6 @@
     .then((data) => {
       models = data.models;
       renderRows(models);
-      updateV11Counts();
       for (const button of table.querySelectorAll('th button[data-sort]')) {
         button.addEventListener('click', () => sortBy(button.dataset.sort, button));
       }

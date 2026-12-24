@@ -829,7 +829,7 @@ function applyLeaderboardFilters() {
   var availability = availabilityButton ? availabilityButton.dataset.availability : 'all';
   var audioButton = document.querySelector('button[data-audio].active');
   var audio = audioButton ? audioButton.dataset.audio : 'all';
-  document.querySelectorAll('.table-wrap').forEach(function(wrap) {
+  v10Wraps.forEach(function(wrap) {
     var tbody = wrap.querySelector('tbody');
     if (!tbody) return;
     var rows = tbody.querySelectorAll('tr[data-model-type]');
@@ -876,6 +876,7 @@ function activateFilter(button) {
 }
 
 const board = document.querySelector('#leaderboard')
+const v10Wraps = board.querySelectorAll('.table-wrap:not(.v11-table-wrap)')
 const qwen = board.querySelector('[data-vlm=qwen]')
 const doubao = board.querySelector('[data-vlm=doubao]')
 let navJudge = qwen
@@ -885,14 +886,13 @@ for (const button of board.querySelectorAll('.filter-group button')) {
     const full = board.querySelector('[data-split].active').dataset.split === 'full'
     const metrics = board.querySelector('[data-view].active').dataset.view === 'metrics'
     const id = metrics ? (full ? 'tab-detail-full' : 'tab-detail') : (full ? 'tab-full' : 'tab-navi')
-    for (const wrap of board.querySelectorAll('.table-wrap')) {
+    for (const wrap of v10Wraps) {
       wrap.style.display = wrap.id === id ? '' : 'none'
     }
     if (button.dataset.vlm) navJudge = button
     if (button.dataset.split) {
       activateFilter(full ? doubao : navJudge)
       qwen.disabled = full
-      document.querySelector('#judge-note').hidden = !full
     }
     if (button.dataset.split || button.dataset.vlm) applyVlmScores()
     applyLeaderboardFilters()
