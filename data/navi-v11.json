@@ -6,7 +6,7 @@
   "models": [
     {
       "rank": 1,
-      "model": "Longcat-World Preview",
+      "model": "Longcat-World",
       "variant": "bidirection",
       "icon": "imgs/longcat-color.png",
       "n_navi": 158,

@@ -27,7 +27,7 @@
     'visual_plausibility', 'causal_fidelity'
   ];
   const metadata = {
-    'Longcat-World Preview': ['camera', 'open-source'],
+    'Longcat-World': ['action', 'open-source'],
     'ABot-World 0.5 Halo': ['action', 'open-source'],
     'MiracleVision-World': ['text', 'unspecified'],
     'Jelly-World': ['camera', 'unspecified'],
@@ -47,7 +47,7 @@
     'Lyra 2.0': ['camera', 'open-source']
   };
   const creators = {
-    'Longcat-World Preview': 'Meituan LongCat · Open Source',
+    'Longcat-World': 'Meituan LongCat · Open Source',
     'ABot-World 0.5 Halo': 'AMAP, Alibaba · Open Source',
     'MiracleVision-World': 'Meitu Inc.',
     'Jelly-World': 'YuanJing',
