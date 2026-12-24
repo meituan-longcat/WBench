@@ -654,7 +654,12 @@ function addColumnRanks(tid) {
         rank.className = 'col-rank'
         cell.append(rank)
       }
-      rank.textContent = Number.isFinite(scores[i]) ? '#' + (sorted.indexOf(scores[i]) + 1) : ''
+      const position = Number.isFinite(scores[i]) ? sorted.indexOf(scores[i]) + 1 : NaN
+      rank.classList.toggle('rank-medal', position <= 3)
+      rank.textContent = Number.isFinite(position)
+        ? ({1: '🥇', 2: '🥈', 3: '🥉'}[position] || '#' + position)
+        : ''
+      rank.title = Number.isFinite(position) ? '#' + position : ''
     })
   }
 }
@@ -911,7 +916,9 @@ addAvailabilityMetadata()
 addFullOpenChecks()
 applyVlmScores()
 applyLeaderboardFilters()
+addColumnRanks('table-navi')
 addColumnRanks('table-full')
+addColumnRanks('table-detail')
 addColumnRanks('table-detail-full')
 ensureModelSelectionHandlers()
 updateModelSelectionState()

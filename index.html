@@ -14,13 +14,14 @@
 <script defer src="site.js"></script>
 <script defer src="xlsx.mini.min.js"></script>
 <script defer src="wbench.js"></script>
+<script defer src="wbench-v11.js"></script>
 </head>
 <body>
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="./"><img src="long/static/longcat-combine.svg" alt="LongCat"></a>
   <a href="./" aria-current="page">WBench</a>
   <a href="long/">WBench-Long</a>
-  <div class="anchors"><a href="#leaderboard">Leaderboard</a><a href="#examples">Examples</a><a href="#gallery">Gallery</a><a href="#citation">Cite</a></div>
+  <div class="anchors"><a href="#leaderboard">Leaderboard</a><a href="#news">News</a><a href="#examples">Examples</a><a href="#gallery">Gallery</a><a href="#citation">Cite</a></div>
 </div></nav>
 <main class="wrap">
 <header id="tldr">
@@ -90,11 +91,38 @@
   </dialog>
 </div>
 <div class="facts"><span><b>289</b> Cases</span><span><b>1,058</b> Turns</span><span><b>4</b> Interaction Types</span><span><b>22</b> Metrics</span></div>
-<section id="leaderboard" class="compact-mode">
-  <div class="section-head"><h2>Leaderboard</h2>
+<section id="news" class="news-section">
+  <div class="section-head"><h2>News</h2></div>
+  <div class="news-list">
+    <article class="news-item">
+      <time datetime="2026-12-18">Dec 18, 2026</time>
+      <div><h3>WBench v1.1 is available</h3><p>The leaderboard now includes the latest navigation evaluation snapshot with 18 models and 22 benchmark metrics.</p></div>
+    </article>
+    <article class="news-item">
+      <time datetime="2026-12-18">Dec 18, 2026</time>
+      <div><h3>Navigation and scene adherence updates</h3><p>Navi uses a direction-aware, metric-scale NavScore. Scene Adherence is scored over every turn with the scene prompt provided to the model.</p></div>
+    </article>
+  </div>
+</section>
+<section id="leaderboard">
+  <div class="section-head">
+    <div class="leaderboard-title-group"><h2>Leaderboard</h2>
+      <div class="leaderboard-version-switch" data-version-switch role="group" aria-label="Leaderboard version">
+        <span>Version</span>
+        <div class="segmented"><button data-version="v10" class="active" aria-pressed="true">1.0</button><button data-version="v11" aria-pressed="false">1.1</button></div>
+      </div>
+      <span class="difference-wrap">
+        <span id="v11-difference-link" class="text-link difference-trigger" tabindex="0" role="button" aria-describedby="v11-note" hidden>What difference?</span>
+        <span class="difference-popover" id="v11-note" role="tooltip">
+          <strong>What changed in v1.1?</strong>
+          <span><b>Navi</b> Direction-aware, metric-scale NavScore. <a href="https://github.com/meituan-longcat/WBench/commit/60b02f1baaad16808a79fb57ec13056259c3d6c6" target="_blank" rel="noreferrer">commit 60b02f1</a></span>
+          <span><b>Scene Adherence</b> Scored over every turn with the scene prompt provided to the model. <a href="https://github.com/meituan-longcat/WBench/commit/066a3748964ba0d800889ee2c85f6a2af7e1d1f0" target="_blank" rel="noreferrer">commit 066a374</a></span>
+        </span>
+      </div>
+    </div>
     <a class="text-link" href="https://github.com/meituan-longcat/WBench/blob/main/wbench/docs/SUBMISSION.md">Submit a Model ↗</a>
   </div>
-  <p class="intro">Compare scores from 0 to 100 across five dimensions. Higher is better. Select any score column to sort.</p>
+  <p class="intro" id="leaderboard-intro">Compare scores from 0 to 100 across five dimensions. Higher is better. Select any score column to sort.</p>
   <div class="toolbar">
     <div class="choice"><span>Cases</span><div class="filter-group split-filter" role="group" aria-label="Cases"><button data-split="navi" class="active" aria-pressed="true">Navigation · 158</button><button data-split="full" class="" aria-pressed="false">Full · 289</button></div></div>
     <div class="choice"><span>View</span><div class="filter-group view-filter" role="group" aria-label="View"><button data-view="dims" class="active" aria-pressed="true">Dimensions</button><button data-view="metrics" class="" aria-pressed="false">Metrics <small></small></button></div></div>
@@ -115,8 +143,8 @@
   <p class="note" id="judge-note" hidden>Full results are available with Doubao-Seed-2.0-lite only.</p>
   <p class="note" id="select-note" hidden>Select rows to compare models. Select a row again to remove it.</p>
   <div class="table-options">
-    <label><input id="details" type="checkbox"> Show Model Details and Metric Ranks</label>
-    <time datetime="2026-12-14">Updated Dec 14, 2026</time>
+    <label><input id="details" type="checkbox" checked> Show Model Details and Metric Ranks</label>
+    <time id="leaderboard-updated" datetime="2026-12-14">Updated Dec 14, 2026</time>
   </div>
   <div aria-live="polite" class="share-card" hidden="" id="share-card"><div class="share-card-header"><div><div class="share-card-brandmarks"><img alt="Meituan LongCat" class="longcat-brand" src="imgs/longcat-logo-full.png"/><span aria-hidden="true" class="share-card-brand-divider">×</span><img alt="Fudan University" class="fudan-brand" src="imgs/fudan-full.png"/></div><div class="share-card-kicker">Meituan WBench · Leaderboard</div><h3 class="share-card-title">Interactive World Model Benchmark</h3><p class="share-card-subtitle">Selected model comparison</p></div><div class="share-card-meta"><strong id="share-card-split">Navi</strong><span id="share-card-count">0 models</span><span id="share-card-date"></span></div></div><div class="share-card-models" id="share-card-models"></div><div class="share-card-footer"><span>Meituan LongCat × Fudan University</span><span>WBench · 2026</span></div></div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Model scores" id="tab-navi"><table id="table-navi"><thead><tr><th>#</th><th class="model-header"><span class="model-header-inner"><span>Model</span><button class="release-sort-btn" type="button" onclick="sortByReleaseDate(event,'table-navi',this)" title="Sort by release date, newest first"><span class="release-sort-label">Release ↕</span></button></span></th><th><button title="Average" onclick="sortTable('table-navi',2)">Average ↕</button></th><th><button title="Quality" onclick="sortTable('table-navi',3)">Quality ↕</button></th><th><button title="Setting" onclick="sortTable('table-navi',4)">Setting ↕</button></th><th><button title="Interaction" onclick="sortTable('table-navi',5)">Interaction ↕</button></th><th><button title="Consistency" onclick="sortTable('table-navi',6)">Consistency ↕</button></th><th><button title="Physical" onclick="sortTable('table-navi',7)">Physical ↕</button></th></tr></thead><tbody>
@@ -263,6 +291,12 @@
 <tr data-audio="unconfirmed" data-model-type="text"><td>15</td><td><img src="imgs/shlab.png" class="model-icon">YUME 1.5<br><span class="creator">Shanghai AI Lab · Open Source</span></td><td>59.3</td><td>65.7</td><td>94.8</td><td>86.1</td><td>97.7</td><td>62.0</td><td>53.1</td><td>91.7</td><td>72.0</td><td>57.8</td><td>47.0</td><td>16.7</td><td>92.0</td><td>71.5</td><td>71.4</td><td>48.0</td><td>99.3</td><td>91.1</td><td>84.1</td><td>89.4</td><td>58.1</td><td>72.7</td></tr>
 <tr data-audio="unconfirmed" data-model-type="text"><td>16</td><td><img src="imgs/kairos.png" class="model-icon">Kairos 3.0<br><span class="creator">SenseTime · Open Source</span></td><td>58.4</td><td>63.6</td><td>96.3</td><td>63.5</td><td>97.9</td><td>58.8</td><td>52.2</td><td>88.5</td><td>65.1</td><td>46.8</td><td>41.4</td><td>13.3</td><td>91.8</td><td>76.8</td><td>62.0</td><td>76.3</td><td>94.1</td><td>91.5</td><td>82.1</td><td>90.7</td><td>58.2</td><td>62.7</td></tr>
 </tbody></table></div>
+<div class="table-wrap v11-table-wrap" tabindex="0" role="region" aria-label="WBench 1.1 model scores" id="tab-navi-v11" hidden>
+    <table id="table-navi-v11">
+      <thead><tr><th data-column-kind="fixed">#</th><th class="model-header" data-column-kind="fixed">Model</th><th data-column-key="overall" data-column-kind="dimension"><button data-sort="overall">Average ↕</button></th><th data-column-key="renderer" data-column-kind="dimension"><button data-sort="renderer">Quality ↕</button></th><th data-column-key="setting" data-column-kind="dimension"><button data-sort="setting">Setting ↕</button></th><th data-column-key="interaction" data-column-kind="dimension"><button data-sort="interaction">Interaction ↕</button></th><th data-column-key="consistency" data-column-kind="dimension"><button data-sort="consistency">Consistency ↕</button></th><th data-column-key="physical" data-column-kind="dimension"><button data-sort="physical">Physical ↕</button></th><th data-column-key="aesthetic_quality" data-column-kind="metric"><button data-sort="aesthetic_quality">Aesth ↕</button></th><th data-column-key="imaging_quality" data-column-kind="metric"><button data-sort="imaging_quality">Imag ↕</button></th><th data-column-key="temporal_flickering" data-column-kind="metric"><button data-sort="temporal_flickering">Flick ↕</button></th><th data-column-key="dynamic_degree" data-column-kind="metric"><button data-sort="dynamic_degree">Dyn ↕</button></th><th data-column-key="motion_smoothness" data-column-kind="metric"><button data-sort="motion_smoothness">Smooth ↕</button></th><th data-column-key="hpsv3_quality" data-column-kind="metric"><button data-sort="hpsv3_quality">HPSv3 ↕</button></th><th data-column-key="scene_adherence" data-column-kind="metric"><button data-sort="scene_adherence">Scene ↕</button></th><th data-column-key="subject_adherence" data-column-kind="metric"><button data-sort="subject_adherence">Subj ↕</button></th><th data-column-key="navigation_trajectory" data-column-kind="metric"><button data-sort="navigation_trajectory">Navi ↕</button></th><th data-column-key="event_edit_adherence" data-column-kind="metric"><button data-sort="event_edit_adherence">EE ↕</button></th><th data-column-key="subject_action_adherence" data-column-kind="metric"><button data-sort="subject_action_adherence">SA ↕</button></th><th data-column-key="perspective_switch_adherence" data-column-kind="metric"><button data-sort="perspective_switch_adherence">PS ↕</button></th><th data-column-key="background_consistency" data-column-kind="metric"><button data-sort="background_consistency">BgCon ↕</button></th><th data-column-key="spatial_consistency" data-column-kind="metric"><button data-sort="spatial_consistency">Spat ↕</button></th><th data-column-key="gated_spatial_consistency" data-column-kind="metric"><button data-sort="gated_spatial_consistency">GSp ↕</button></th><th data-column-key="perspective_consistency" data-column-kind="metric"><button data-sort="perspective_consistency">Persp ↕</button></th><th data-column-key="segment_continuity" data-column-kind="metric"><button data-sort="segment_continuity">Seg ↕</button></th><th data-column-key="geometric_consistency" data-column-kind="metric"><button data-sort="geometric_consistency">Geo ↕</button></th><th data-column-key="photometric_consistency" data-column-kind="metric"><button data-sort="photometric_consistency">Photo ↕</button></th><th data-column-key="subject_consistency" data-column-kind="metric"><button data-sort="subject_consistency">SubjC ↕</button></th><th data-column-key="visual_plausibility" data-column-kind="metric"><button data-sort="visual_plausibility">VPlaus ↕</button></th><th data-column-key="causal_fidelity" data-column-kind="metric"><button data-sort="causal_fidelity">CFid ↕</button></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
   <details id="metrics-desc" class="anchored">
     <summary>How the 22 Metrics Work</summary>
     <p>Navigation covers 19 metrics. The full set adds subject action, event editing and perspective switching. Qwen3.8-27B scores are available for a subset of navigation models. The judge affects scene, subject and causal fidelity scores.</p>
@@ -479,6 +513,7 @@
           </div>
         </div>
 </section>
+
 <section id="findings" class="split">
   <div><h2>Beyond Navigation</h2>
     <p>In the paper’s evaluation, no model leads all five dimensions. YUME 1.5 scores higher on navigation than Wan 2.7, but Wan 2.7 follows event edits more accurately.</p>

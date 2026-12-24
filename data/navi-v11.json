@@ -1,0 +1,2006 @@
+{
+  "version": "WBench Navi v1.1",
+  "updated": "2026-12-18",
+  "cases": 158,
+  "clips": 2842,
+  "models": [
+    {
+      "rank": 1,
+      "model": "Longcat-World Preview",
+      "variant": "bidirection",
+      "icon": "imgs/longcat-color.png",
+      "n_navi": 158,
+      "overall": 85.7205,
+      "display_score": "85.7",
+      "renderer": 81.91,
+      "setting": 92.69,
+      "interaction": 92.43,
+      "consistency": 90.7325,
+      "physical": 70.84,
+      "navigation_accuracy": 94.06,
+      "navigation_consistency": 90.8,
+      "scene_adherence": 87.54,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 64.47,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 93.54,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 79.82,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 94.94,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 31.43,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 86.55,
+          "n": 61
+        },
+        "geometric_consistency": {
+          "value": 92.72,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 72.83,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 69.28,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 98.2,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 94.06,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 90.8,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 90.2,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 80.13,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 87.54,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 99.37,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 89.95,
+          "n": 61
+        },
+        "subject_action_adherence": {
+          "value": 44.44,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 97.84,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 93.4,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 91.74,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 61.86,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 92.43,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "model": "ABot-World 0.5 Halo",
+      "variant": "",
+      "icon": "imgs/abot-world.png",
+      "n_navi": 158,
+      "overall": 85.6075,
+      "display_score": "85.6",
+      "renderer": 81.06,
+      "setting": 90.64,
+      "interaction": 88.85,
+      "consistency": 91.3775,
+      "physical": 76.11,
+      "navigation_accuracy": 88.89,
+      "navigation_consistency": 88.81,
+      "scene_adherence": 85.74,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 62.63,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 91.12,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 91.87,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 98.73,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 29.52,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 88.32,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 92.57,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 68.95,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 66.22,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.01,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 88.89,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 88.81,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 94.35,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 81.6,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 85.74,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 99.37,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 90.8,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 26.67,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 95.54,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 92.89,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 92.82,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 60.35,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 88.85,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "model": "MiracleVision-World",
+      "variant": "",
+      "icon": "imgs/miraclevision-world.png",
+      "n_navi": 158,
+      "overall": 84.788583,
+      "display_score": "84.8",
+      "renderer": 81.756667,
+      "setting": 92.06,
+      "interaction": 86.71,
+      "consistency": 90.31625,
+      "physical": 73.1,
+      "navigation_accuracy": 86.86,
+      "navigation_consistency": 86.56,
+      "scene_adherence": 84.12,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 64.08,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 93.81,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 85.41,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 96.84,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 59.05,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 84.64,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 93.61,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 70.38,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 67.5,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 98.31,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 86.86,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 86.56,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 90.19,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 100.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 80.73,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 84.12,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 100.0,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 86.15,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 57.78,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 100.0,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 93.4,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 93.43,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 60.79,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 86.71,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "model": "Jelly-World",
+      "variant": "",
+      "icon": "imgs/yuanjing.png",
+      "n_navi": 158,
+      "overall": 83.77675,
+      "display_score": "83.8",
+      "renderer": 81.15,
+      "setting": 80.41,
+      "interaction": 94.21,
+      "consistency": 91.81375,
+      "physical": 71.3,
+      "navigation_accuracy": 92.4,
+      "navigation_consistency": 96.02,
+      "scene_adherence": 62.58,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 64.96,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 94.62,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 81.02,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 87.97,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 36.67,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 84.02,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 95.36,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 75.01,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 68.25,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.2,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 92.4,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 96.02,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 94.26,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 81.73,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 62.58,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 100.0,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 91.83,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 64.44,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 98.24,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 92.69,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 93.51,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 61.58,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 94.21,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "model": "XGEN-Jing",
+      "variant": "bidirection",
+      "icon": "imgs/xgen.png",
+      "n_navi": 158,
+      "overall": 83.527333,
+      "display_score": "83.5",
+      "renderer": 82.421667,
+      "setting": 93.91,
+      "interaction": 79.92,
+      "consistency": 88.08,
+      "physical": 73.305,
+      "navigation_accuracy": 81.9,
+      "navigation_consistency": 77.94,
+      "scene_adherence": 93.23,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 64.06,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 92.5,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 85.58,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 98.73,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 82.86,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 87.24,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 91.36,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 73.09,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 69.82,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.98,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 81.9,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 77.94,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 78.64,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 78.57,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 93.23,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 96.84,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 87.38,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 86.67,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 94.59,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 92.11,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 90.85,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 61.03,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 79.92,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "model": "JoyAI-Echo-1.5 (WM)",
+      "variant": "bidirection",
+      "icon": "imgs/jd.png",
+      "n_navi": 158,
+      "overall": 83.147417,
+      "display_score": "83.1",
+      "renderer": 81.488333,
+      "setting": 79.105,
+      "interaction": 94.77,
+      "consistency": 89.76875,
+      "physical": 70.605,
+      "navigation_accuracy": 94.11,
+      "navigation_consistency": 95.42,
+      "scene_adherence": 65.51,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 63.56,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 93.89,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 80.4,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 98.73,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 20.95,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 83.81,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 93.6,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 70.12,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 66.31,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.34,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 94.11,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 95.42,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 84.1,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 82.52,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 65.51,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 99.37,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 90.65,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 51.11,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 92.7,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 90.21,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 92.87,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 60.81,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 94.77,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "model": "Enuma",
+      "variant": "bidirection",
+      "icon": "imgs/bytedance.png",
+      "n_navi": 158,
+      "overall": 83.088583,
+      "display_score": "83.1",
+      "renderer": 83.561667,
+      "setting": 80.765,
+      "interaction": 89.26,
+      "consistency": 88.57625,
+      "physical": 73.28,
+      "navigation_accuracy": 88.75,
+      "navigation_consistency": 89.77,
+      "scene_adherence": 66.53,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 66.17,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 94.12,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 84.02,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 98.1,
+          "n": 158
+        },
+        "gated_spatial_consistency": {
+          "value": 80.03,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 93.44,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 80.42,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 67.79,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.22,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 88.75,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 89.77,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 82.48,
+          "n": 103
+        },
+        "photometric_consistency": {
+          "value": 81.77,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 66.53,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 98.73,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 85.84,
+          "n": 60
+        },
+        "subject_adherence": {
+          "value": 95.0,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 92.2,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 91.67,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 62.54,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 89.26,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "model": "HiDream-O1-World",
+      "variant": "",
+      "icon": "imgs/hidream.png",
+      "n_navi": 158,
+      "overall": 82.91,
+      "display_score": "82.9",
+      "renderer": 80.955,
+      "setting": 88.98,
+      "interaction": 83.31,
+      "consistency": 87.98,
+      "physical": 73.325,
+      "navigation_accuracy": 83.49,
+      "navigation_consistency": 83.13,
+      "scene_adherence": 85.8,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 65.34,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 93.37,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 84.88,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 88.61,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 43.81,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 83.05,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 88.78,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 75.22,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 67.46,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 96.88,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 83.49,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 83.13,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 83.56,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 79.8,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 85.8,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 98.73,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 84.43,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 22.22,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 92.16,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 92.12,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 92.22,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 61.77,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 83.31,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 9,
+      "model": "gd_world",
+      "variant": "",
+      "icon": "imgs/gd-placeholder.svg",
+      "n_navi": 158,
+      "overall": 82.81175,
+      "display_score": "82.8",
+      "renderer": 82.205,
+      "setting": 82.285,
+      "interaction": 90.52,
+      "consistency": 89.46875,
+      "physical": 69.58,
+      "navigation_accuracy": 91.26,
+      "navigation_consistency": 89.79,
+      "scene_adherence": 71.73,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 64.17,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 93.43,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 77.04,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 95.57,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 35.24,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 84.63,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 93.92,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 74.18,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 67.6,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 98.01,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 91.26,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 89.79,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 84.05,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 82.63,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 71.73,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 98.73,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 87.99,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 42.22,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 92.84,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 90.37,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 93.7,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 62.12,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 90.52,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 10,
+      "model": "Alaya-EVOKE-Turbo",
+      "variant": "3-step",
+      "icon": "imgs/alayaworld.png",
+      "n_navi": 158,
+      "overall": 82.582917,
+      "display_score": "82.6",
+      "renderer": 81.893333,
+      "setting": 82.46,
+      "interaction": 86.4,
+      "consistency": 88.14625,
+      "physical": 74.015,
+      "navigation_accuracy": 81.82,
+      "navigation_consistency": 90.98,
+      "scene_adherence": 72.08,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 65.15,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 92.91,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 86.12,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 90.51,
+          "n": 158
+        },
+        "gated_spatial_consistency": {
+          "value": 82.73,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 94.31,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 76.3,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 67.49,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.59,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 81.82,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 90.98,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 71.93,
+          "n": 103
+        },
+        "photometric_consistency": {
+          "value": 82.54,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 72.08,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 100.0,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 88.8,
+          "n": 60
+        },
+        "subject_adherence": {
+          "value": 92.84,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 91.95,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 94.32,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 61.91,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 86.4,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 11,
+      "model": "VWA-World",
+      "variant": "",
+      "icon": "imgs/x-era.png",
+      "n_navi": 158,
+      "overall": 82.400167,
+      "display_score": "82.4",
+      "renderer": 82.118333,
+      "setting": 83.84,
+      "interaction": 89.48,
+      "consistency": 87.6525,
+      "physical": 68.91,
+      "navigation_accuracy": 89.68,
+      "navigation_consistency": 89.28,
+      "scene_adherence": 74.84,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 63.69,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 91.65,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 76.59,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 98.73,
+          "n": 158
+        },
+        "gated_spatial_consistency": {
+          "value": 85.07,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 93.52,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 72.52,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 66.64,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.31,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 89.68,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 89.28,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 70.41,
+          "n": 103
+        },
+        "photometric_consistency": {
+          "value": 81.85,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 74.84,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 100,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 87.72,
+          "n": 60
+        },
+        "subject_adherence": {
+          "value": 92.84,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 91.0,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 93.82,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 61.23,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 89.48,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 12,
+      "model": "Zing-0.5",
+      "variant": "action 4-step 5B",
+      "icon": "imgs/zing.svg",
+      "n_navi": 158,
+      "overall": 82.141167,
+      "display_score": "82.1",
+      "renderer": 80.568333,
+      "setting": 76.78,
+      "interaction": 91.08,
+      "consistency": 88.4575,
+      "physical": 73.82,
+      "navigation_accuracy": 91.42,
+      "navigation_consistency": 90.75,
+      "scene_adherence": 60.72,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 62.6,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 93.51,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 86.74,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 93.04,
+          "n": 158
+        },
+        "gated_spatial_consistency": {
+          "value": 82.91,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 92.86,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 69.59,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 66.05,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.88,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 91.42,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 90.75,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 76.41,
+          "n": 103
+        },
+        "photometric_consistency": {
+          "value": 83.31,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 60.72,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 99.37,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 88.0,
+          "n": 60
+        },
+        "subject_adherence": {
+          "value": 92.84,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 91.29,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 94.25,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 60.9,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 91.08,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 13,
+      "model": "CausalPDD",
+      "variant": "4-step AR",
+      "icon": "imgs/nvidia.svg",
+      "n_navi": 158,
+      "overall": 81.843833,
+      "display_score": "81.8",
+      "renderer": 81.201667,
+      "setting": 73.015,
+      "interaction": 94.02,
+      "consistency": 88.9275,
+      "physical": 72.055,
+      "navigation_accuracy": 93.62,
+      "navigation_consistency": 94.41,
+      "scene_adherence": 52.38,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 64.0,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 94.26,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 79.97,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 89.24,
+          "n": 158
+        },
+        "gated_spatial_consistency": {
+          "value": 80.03,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 92.36,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 75.19,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 67.75,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.74,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 93.62,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 94.41,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 81.21,
+          "n": 103
+        },
+        "photometric_consistency": {
+          "value": 82.89,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 52.38,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 100.0,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 87.43,
+          "n": 60
+        },
+        "subject_adherence": {
+          "value": 93.65,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 93.24,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 93.29,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 64.14,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 94.02,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 14,
+      "model": "HelixWorld",
+      "variant": "4-step AR",
+      "icon": "imgs/noiz-ai.png",
+      "n_navi": 158,
+      "overall": 81.109417,
+      "display_score": "81.1",
+      "renderer": 79.153333,
+      "setting": 78.0,
+      "interaction": 93.61,
+      "consistency": 86.40375,
+      "physical": 68.38,
+      "navigation_accuracy": 92.56,
+      "navigation_consistency": 94.65,
+      "scene_adherence": 59.11,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 63.52,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 92.94,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 76.45,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 85.44,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 34.76,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 77.13,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 93.76,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 66.43,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 68.34,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.53,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 92.56,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 94.65,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 74.17,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 81.71,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 59.11,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 100.0,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 80.68,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 42.22,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 96.89,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 90.84,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 93.66,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 60.31,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 93.61,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 15,
+      "model": "LingBot-World v2",
+      "variant": "fast",
+      "icon": "imgs/lingbot.png",
+      "n_navi": 158,
+      "overall": 80.79775,
+      "display_score": "80.8",
+      "renderer": 81.75,
+      "setting": 78.92,
+      "interaction": 87.74,
+      "consistency": 86.49375,
+      "physical": 69.085,
+      "navigation_accuracy": 86.39,
+      "navigation_consistency": 89.08,
+      "scene_adherence": 70.95,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 64.37,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 92.53,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 76.73,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 96.2,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 32.38,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 78.68,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 87.09,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 74.61,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 67.45,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 96.48,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 86.39,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 89.08,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 84.5,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 79.84,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 70.95,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 98.1,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 82.28,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 37.78,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 86.89,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 88.93,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 91.39,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 61.44,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 87.74,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 16,
+      "model": "HY-World 1.5",
+      "variant": "ar-distill",
+      "icon": "imgs/hunyuan.png",
+      "n_navi": 158,
+      "overall": 79.30475,
+      "display_score": "79.3",
+      "renderer": 78.13,
+      "setting": 73.18,
+      "interaction": 93.19,
+      "consistency": 86.87375,
+      "physical": 65.15,
+      "navigation_accuracy": 94.17,
+      "navigation_consistency": 92.21,
+      "scene_adherence": 51.36,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 60.06,
+          "n": 157
+        },
+        "background_consistency": {
+          "value": 92.69,
+          "n": 157
+        },
+        "causal_fidelity": {
+          "value": 71.72,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 91.08,
+          "n": 157
+        },
+        "event_edit_adherence": {
+          "value": 46.67,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 84.92,
+          "n": 59
+        },
+        "geometric_consistency": {
+          "value": 91.96,
+          "n": 157
+        },
+        "hpsv3_quality": {
+          "value": 60.54,
+          "n": 157
+        },
+        "imaging_quality": {
+          "value": 65.44,
+          "n": 157
+        },
+        "motion_smoothness": {
+          "value": 98.11,
+          "n": 157
+        },
+        "navigation_accuracy": {
+          "value": 94.17,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 92.21,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 62.53,
+          "n": 102
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 83.12,
+          "n": 157
+        },
+        "scene_adherence": {
+          "value": 51.36,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 100.0,
+          "n": 157
+        },
+        "spatial_consistency": {
+          "value": 90.63,
+          "n": 59
+        },
+        "subject_action_adherence": {
+          "value": 35.56,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 95.0,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 89.14,
+          "n": 102
+        },
+        "temporal_flickering": {
+          "value": 93.55,
+          "n": 157
+        },
+        "visual_plausibility": {
+          "value": 58.58,
+          "n": 157
+        },
+        "navigation_trajectory": {
+          "value": 93.19,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 17,
+      "model": "Happy Oyster",
+      "variant": "",
+      "icon": "imgs/alibaba.png",
+      "n_navi": 156,
+      "overall": 76.970833,
+      "display_score": "77.0",
+      "renderer": 77.331667,
+      "setting": 71.11,
+      "interaction": 88.63,
+      "consistency": 84.3125,
+      "physical": 63.47,
+      "navigation_accuracy": 91.34,
+      "navigation_consistency": 85.92,
+      "scene_adherence": 51.11,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 56.63,
+          "n": 156
+        },
+        "background_consistency": {
+          "value": 91.4,
+          "n": 156
+        },
+        "causal_fidelity": {
+          "value": 69.3,
+          "n": null
+        },
+        "dynamic_degree": {
+          "value": 94.23,
+          "n": 156
+        },
+        "gated_spatial_consistency": {
+          "value": 75.83,
+          "n": 59
+        },
+        "geometric_consistency": {
+          "value": 87.15,
+          "n": 156
+        },
+        "hpsv3_quality": {
+          "value": 58.28,
+          "n": 156
+        },
+        "imaging_quality": {
+          "value": 63.9,
+          "n": 156
+        },
+        "motion_smoothness": {
+          "value": 96.95,
+          "n": 156
+        },
+        "navigation_accuracy": {
+          "value": 91.34,
+          "n": 155
+        },
+        "navigation_consistency": {
+          "value": 85.92,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 74.96,
+          "n": 101
+        },
+        "photometric_consistency": {
+          "value": 79.78,
+          "n": 156
+        },
+        "scene_adherence": {
+          "value": 51.11,
+          "n": 156
+        },
+        "segment_continuity": {
+          "value": 96.15,
+          "n": 156
+        },
+        "spatial_consistency": {
+          "value": 77.7,
+          "n": 59
+        },
+        "subject_adherence": {
+          "value": 91.11,
+          "n": 72
+        },
+        "subject_consistency": {
+          "value": 91.53,
+          "n": 100
+        },
+        "temporal_flickering": {
+          "value": 94.0,
+          "n": 156
+        },
+        "visual_plausibility": {
+          "value": 57.64,
+          "n": 156
+        },
+        "navigation_trajectory": {
+          "value": 88.63,
+          "n": 155
+        }
+      }
+    },
+    {
+      "rank": 18,
+      "model": "Lyra 2.0",
+      "variant": "4-step AR",
+      "icon": "imgs/nvidia.svg",
+      "n_navi": 158,
+      "overall": 76.385417,
+      "display_score": "76.4",
+      "renderer": 77.088333,
+      "setting": 71.905,
+      "interaction": 89.58,
+      "consistency": 79.26375,
+      "physical": 64.09,
+      "navigation_accuracy": 92.12,
+      "navigation_consistency": 87.03,
+      "scene_adherence": 55.3,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 57.21,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 89.2,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 68.9,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 96.2,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 35.24,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 86.28,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 86.58,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 55.61,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 65.65,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 96.95,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 92.12,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 87.03,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 28.41,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 82.73,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 55.3,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 90.51,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 87.54,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 37.78,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 88.51,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 82.86,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 90.91,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 59.28,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 89.58,
+          "n": 158
+        }
+      }
+    }
+  ]
+}

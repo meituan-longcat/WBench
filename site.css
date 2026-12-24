@@ -61,6 +61,28 @@ header {text-align:center;padding:53px 0 39px}
 .facts {margin:29px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:21px 0;color:var(--mute);text-align:center;font-size:14px}
 .facts span+span {border-left:1px solid var(--line)}
 .facts b {font:500 27px/1.15 var(--serif);color:var(--ink);margin-right:4px;letter-spacing:-.04em;vertical-align:-1px}
+.news-section {padding-block:34px}
+.news-list {border-top:1px solid var(--line)}
+.news-item {display:grid;grid-template-columns:120px 1fr;gap:24px;padding:17px 0;border-bottom:1px solid var(--line)}
+.news-item time {padding-top:3px;color:var(--mute);font-size:12px}
+.news-item h3 {font-size:15px;font-weight:600}
+.news-item p {margin-top:4px;color:var(--mute);font-size:13px;line-height:1.55}
+.leaderboard-head-actions {display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.leaderboard-title-group {display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.difference-wrap {position:relative;display:inline-flex;align-items:center}
+.difference-trigger {cursor:help}
+.difference-popover {display:none;position:absolute;z-index:20;top:calc(100% + 8px);left:0;width:min(430px,calc(100vw - 40px));padding:13px 15px;border:1px solid #d7e0dd;border-radius:9px;background:white;box-shadow:0 10px 28px rgba(15,35,30,.14);color:var(--mute);font-size:12px;line-height:1.55}
+.difference-wrap:hover .difference-popover,.difference-wrap:focus-within .difference-popover,.difference-wrap.is-visible .difference-popover {display:grid;gap:7px}
+.difference-popover strong,.difference-popover b {color:var(--ink)}
+.difference-popover a {color:var(--accent);white-space:nowrap}
+.leaderboard-version-switch {display:flex;align-items:center;gap:9px;color:var(--mute);font-size:12px}
+.leaderboard-version-switch .segmented {font-size:12px}
+#leaderboard-v11 {scroll-margin-top:84px}
+.leaderboard-version-switch .segmented {font-weight:500}
+.v11-meta {margin-top:18px}
+.v11-model {text-align:left}
+.v11-model .model-icon {margin-right:8px}
+#table-navi-v11 th button {font-size:inherit;color:inherit}
 section,.anchored,header {scroll-margin-top:84px}
 section {padding:58px 0}
 section+section {border-top:1px solid var(--line)}
@@ -77,6 +99,15 @@ u,.second {text-decoration:underline;text-underline-offset:3px}
 :is(.segmented,.filter-group) button:is([aria-pressed=true],.active) {color:var(--accent);box-shadow:0 1px 3px #1f393120,0 0 0 1px #1728200a;background:white}
 .table-wrap {border:1px solid var(--line);border-radius:12px;overflow:clip;font-variant-numeric:tabular-nums}
 .table-wrap.wide {overflow-x:auto}
+.v11-table-wrap {border:1px solid var(--line);border-radius:12px;overflow-x:auto;font-variant-numeric:tabular-nums}
+.v11-table-wrap table {table-layout:fixed;min-width:1040px}
+.v11-table-wrap.metrics-view table {min-width:2100px}
+.v11-table-wrap table thead th {top:0!important}
+.v11-table-wrap :is(th,td):first-child {text-align:center;color:var(--mute);width:43px;padding-inline:10px}
+.v11-table-wrap :is(th,td) {text-align:center!important}
+.v11-table-wrap :is(th,td):nth-child(2) {position:sticky;left:0;text-align:left!important;box-shadow:1px 0 var(--line);font-weight:500}
+.v11-table-wrap :is(th,td):nth-child(2) {width:295px}
+.v11-table-wrap .model-header {z-index:4}
 .no-results {padding:30px;text-align:center;color:var(--mute);font-size:14px}
 table {width:100%;border-spacing:0;white-space:nowrap;font-size:13.5px;line-height:1.5}
 td,th {text-align:right;padding:13px 16px;border-bottom:1px solid #e9eeec;font-weight:400;background:white}
@@ -139,6 +170,10 @@ footer div {gap:20px}
   .facts {font-size:11px;line-height:1.3;padding:16px 0;margin-top:20px}
   .facts b {font-size:22px}
   .facts span {padding:0 2px}
+  .news-item {grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .leaderboard-head-actions {width:100%;justify-content:space-between;gap:6px}
+  .leaderboard-title-group {width:100%;justify-content:space-between;gap:8px}
+  .leaderboard-version-switch {justify-content:flex-start}
   section {padding:37px 0;scroll-margin-top:68px}
   .section-head {gap:6px 12px}
   .intro, .split p, details>p {font-size:14px}
@@ -153,6 +188,7 @@ footer div {gap:20px}
   pre {font-size:11px;padding:16px}
 }
 @media(max-width:365px) {
+  .leaderboard-version-switch > span {display:none}
   .actions a {padding-inline:7px;font-size:11px}
   nav .wrap {gap:12px}
 }

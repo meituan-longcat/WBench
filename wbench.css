@@ -41,11 +41,21 @@ input {accent-color:var(--accent);margin:0 5px 0 0;vertical-align:-1px}
 #leaderboard .note {margin:0 0 14px}
 .table-wrap :is(th,td):first-child {text-align:center;color:var(--mute);width:43px;padding-inline:10px}
 .table-wrap :is(th,td):nth-child(2) {position:sticky;left:0;text-align:left;box-shadow:1px 0 var(--line);font-weight:500}
+#leaderboard[data-version="v10"] .table-wrap :is(th,td):not(:nth-child(2)) {text-align:center}
 .model-header {z-index:4}
 .model-header-inner {display:flex;align-items:center;justify-content:space-between;gap:12px}
 .release-sort-btn,.model-updated,.model-note,.model-tag,.creator,.model-type-tag,.col-rank {font-size:11px;font-weight:400;color:var(--mute)}
 .release-sort-btn.is-active {color:var(--accent)}
 .col-rank {display:block}
+.rank-medal {font-size:20px;line-height:1}
+#leaderboard:not(.compact-mode) .v11-table-wrap table {font-size:15px}
+#leaderboard:not(.compact-mode) .v11-table-wrap thead th {font-size:14px}
+#leaderboard:not(.compact-mode) .v11-table-wrap .col-rank {font-size:14px}
+#leaderboard:not(.compact-mode) .v11-table-wrap .col-rank.rank-medal {font-size:20px}
+#leaderboard:not(.compact-mode) .table-wrap table {font-size:15px}
+#leaderboard:not(.compact-mode) .table-wrap thead th {font-size:14px}
+#leaderboard:not(.compact-mode) .table-wrap .col-rank {font-size:14px}
+#leaderboard:not(.compact-mode) .table-wrap .col-rank.rank-medal {font-size:20px}
 .col-avg {background:#f6faf8;color:var(--accent);font-weight:600}
 .model-icon {height:21px;width:21px;object-fit:contain;margin-right:10px;border-radius:4px}
 .model-tag-line {display:inline-flex;gap:6px;align-items:center}
