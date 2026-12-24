@@ -93,7 +93,10 @@ def run_case(model, case, data_dir, out_dir, seed):
                                   "gpu_mb": torch.cuda.memory_allocated() / 2**20})
             log["frames"] += len(out)
         writer.stdin.close()
-        writer.wait()
+        # A failed encoder can leave a partial file. Do not publish it or write the resume marker.
+        returncode = writer.wait()
+        if returncode:
+            raise subprocess.CalledProcessError(returncode, writer.args)
     log["peak_gpu_mb"] = torch.cuda.max_memory_allocated() / 2**20
     if len(parts) > 1:
         concat(parts, os.path.join(out_dir, "video.mp4"))
