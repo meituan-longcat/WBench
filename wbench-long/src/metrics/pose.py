@@ -69,13 +69,15 @@ def seek_frames(path, indices, fps):
         for a, b in zip(nodes, nodes[1:]):
             a.link_to(b)
         graph.configure()
+        # Frame indices start at zero even when the stream's PTS starts later.
+        start = stream.start_time or 0
         frames, at, last = None, -RUN_GAP, None
         for i in sorted(set(int(i) for i in indices)):
             if not at < i < at + RUN_GAP:
-                container.seek(int(i / fps / stream.time_base), stream=stream)
+                container.seek(start + int(i / fps / stream.time_base), stream=stream)
                 frames = container.decode(stream)
             for frame in frames:
-                at, last = round(float(frame.pts * stream.time_base) * fps), frame
+                at, last = round(float((frame.pts - start) * stream.time_base) * fps), frame
                 if at >= i:
                     break
             graph.push(last)
