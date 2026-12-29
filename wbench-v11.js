@@ -65,6 +65,7 @@
     'Lyra 2.0': 'NVIDIA · Open Source'
   };
   let models = [];
+  let snapshotDate = document.getElementById('leaderboard-updated').dateTime;
   let version = 'v11';
   const legacyHandlers = new Map();
   let differenceHideTimer;
@@ -110,8 +111,11 @@
       document.getElementById('leaderboard-intro').textContent =
         'WBench 1.1 evaluates navigation cases with one judge across five dimensions. Higher is better.';
       const updated = document.getElementById('leaderboard-updated');
-      updated.dateTime = '2026-12-24';
-      updated.textContent = 'Updated Dec 24, 2026';
+      updated.dateTime = snapshotDate;
+      const date = new Date(snapshotDate).toLocaleDateString('en-US', {
+        month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+      });
+      updated.textContent = 'Updated ' + date;
       applyV11View();
     } else {
       full.disabled = false;
@@ -139,7 +143,7 @@
       const row = document.createElement('tr');
       const [modelType, availability] = metadata[model.model] || ['camera', 'unspecified'];
       row.dataset.modelType = modelType;
-      row.dataset.availability = availability;
+      row.dataset.availability = model.availability || availability;
       row.dataset.audio = 'unconfirmed';
       row.dataset.vlmOnly = 'qwen';
       const rank = document.createElement('td');
@@ -167,7 +171,7 @@
       name.append(document.createElement('br'), variantLine, document.createElement('br'));
       const creator = document.createElement('span');
       creator.className = 'creator';
-      creator.textContent = creators[model.model] || 'WBench evaluation';
+      creator.textContent = model.creator || creators[model.model] || 'WBench evaluation';
       name.append(creator);
       row.append(name);
       for (const [key] of dimensionColumns) {
@@ -345,6 +349,7 @@
   fetch('data/navi-v11.json')
     .then((response) => response.json())
     .then((data) => {
+      snapshotDate = data.updated;
       models = data.models;
       renderRows(models);
       for (const button of table.querySelectorAll('th button[data-sort]')) {

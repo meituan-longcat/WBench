@@ -1,8 +1,8 @@
 {
   "version": "WBench Navi v1.1",
-  "updated": "2026-12-18",
+  "updated": "2026-12-29",
   "cases": 158,
-  "clips": 2842,
+  "clips": 3000,
   "models": [
     {
       "rank": 1,
@@ -581,6 +581,123 @@
     },
     {
       "rank": 6,
+      "model": "Longcat-World",
+      "variant": "AR",
+      "icon": "imgs/longcat-color.png",
+      "creator": "Meituan LongCat Team",
+      "availability": "unspecified",
+      "n_navi": 158,
+      "overall": 83.25975,
+      "display_score": "83.3",
+      "renderer": 81.75,
+      "setting": 88.51,
+      "interaction": 90.75,
+      "consistency": 87.65375,
+      "physical": 67.635,
+      "navigation_accuracy": 92.05,
+      "navigation_consistency": 89.46,
+      "scene_adherence": 79.45,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 62.9,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 92.41,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 74.53,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 99.37,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 43.33,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 82.31,
+          "n": 60
+        },
+        "geometric_consistency": {
+          "value": 90.37,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 70.89,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 68.25,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 97.65,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 92.05,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 89.46,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 82.84,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 0.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 80.2,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 79.45,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 97.47,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 84.88,
+          "n": 60
+        },
+        "subject_action_adherence": {
+          "value": 48.89,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 97.57,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 90.75,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 91.44,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 60.74,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 90.75,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 7,
       "model": "JoyAI-Echo-1.5 (WM)",
       "variant": "bidirection",
       "icon": "imgs/jd.png",
@@ -695,7 +812,7 @@
       }
     },
     {
-      "rank": 7,
+      "rank": 8,
       "model": "Enuma",
       "variant": "bidirection",
       "icon": "imgs/bytedance.png",
@@ -798,7 +915,7 @@
       }
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model": "HiDream-O1-World",
       "variant": "",
       "icon": "imgs/hidream.png",
@@ -913,7 +1030,7 @@
       }
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "gd_world",
       "variant": "",
       "icon": "imgs/gd-placeholder.svg",
@@ -1028,7 +1145,7 @@
       }
     },
     {
-      "rank": 10,
+      "rank": 11,
       "model": "Alaya-EVOKE-Turbo",
       "variant": "3-step",
       "icon": "imgs/alayaworld.png",
@@ -1131,7 +1248,7 @@
       }
     },
     {
-      "rank": 11,
+      "rank": 12,
       "model": "VWA-World",
       "variant": "",
       "icon": "imgs/x-era.png",
@@ -1234,7 +1351,7 @@
       }
     },
     {
-      "rank": 12,
+      "rank": 13,
       "model": "Zing-0.5",
       "variant": "action 4-step 5B",
       "icon": "imgs/zing.svg",
@@ -1337,7 +1454,7 @@
       }
     },
     {
-      "rank": 13,
+      "rank": 14,
       "model": "CausalPDD",
       "variant": "4-step AR",
       "icon": "imgs/nvidia.svg",
@@ -1440,7 +1557,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 15,
       "model": "HelixWorld",
       "variant": "4-step AR",
       "icon": "imgs/noiz-ai.png",
@@ -1555,7 +1672,7 @@
       }
     },
     {
-      "rank": 15,
+      "rank": 16,
       "model": "LingBot-World v2",
       "variant": "fast",
       "icon": "imgs/lingbot.png",
@@ -1670,7 +1787,7 @@
       }
     },
     {
-      "rank": 16,
+      "rank": 17,
       "model": "HY-World 1.5",
       "variant": "ar-distill",
       "icon": "imgs/hunyuan.png",
@@ -1785,7 +1902,7 @@
       }
     },
     {
-      "rank": 17,
+      "rank": 18,
       "model": "Happy Oyster",
       "variant": "",
       "icon": "imgs/alibaba.png",
@@ -1888,7 +2005,7 @@
       }
     },
     {
-      "rank": 18,
+      "rank": 19,
       "model": "Lyra 2.0",
       "variant": "4-step AR",
       "icon": "imgs/nvidia.svg",
