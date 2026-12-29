@@ -34,9 +34,9 @@ folder with its own code, environments, dataset and model adapters, and shares n
 WBench evaluates 39 video world models over 289 multi-turn cases with navigation, subject action, event editing and
 perspective switching, scored with 22 metrics in 5 dimensions. See [`wbench/README.md`](wbench/README.md).
 
-<div align="center">
-  <img src="assets/wbench.webp" width="100%">
-</div>
+**How WBench tests interactive video world models** · 2 min 30 sec · English narration and captions
+
+https://github.com/user-attachments/assets/6b30745a-a108-4b40-b6e8-26c6f0b35bd8
 
 ## WBench-Long
 
