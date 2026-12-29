@@ -41,13 +41,12 @@ https://github.com/user-attachments/assets/6b30745a-a108-4b40-b6e8-26c6f0b35bd8
 ## WBench-Long
 
 WBench-Long evaluates interactive world models on 840 first-person navigation sessions from 1 minute to 1 hour over
-120 scenes, scored with 15 metrics on control fidelity, world consistency, visual quality and efficiency. The clip
-below follows one 1-hour session from the same start frame and actions, cutting to minutes 0, 15, 30, 45 and 59. See
+120 scenes, scored with 15 metrics on control fidelity, world consistency, visual quality and efficiency. See
 [`wbench-long/README.md`](wbench-long/README.md).
 
-<div align="center">
-  <img src="assets/wbench_long.webp" width="100%">
-</div>
+**How WBench-Long tests control and memory over an hour** · 2 min 12 sec · English narration and captions
+
+https://github.com/user-attachments/assets/c4f44ff5-20ef-42a2-bf5a-19e99701ee5b
 
 ## 🚀 Quick Start
 
