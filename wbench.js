@@ -1,4 +1,7 @@
 const modelResources = {
+  'SeedWorld 1.0 Preview': {
+    homepage: 'https://seed.bytedance.com/en/seedworld'
+  },
   'VWA-World': {
     github: 'https://github.com/X-EraAI'
   },
@@ -289,6 +292,30 @@ function addModelTypeTags() {
   })
 }
 
+function appendModelResources(cell, name, homepage) {
+  const resources = { ...modelResources[name] };
+  if (homepage) resources.homepage = homepage;
+  const available = modelResourceTypes.filter(([type]) => resources[type]);
+  if (!available.length) return;
+  const resourceEl = document.createElement('div');
+  resourceEl.className = 'model-resources';
+  available.forEach(([type, label, src]) => {
+    const link = document.createElement('a'),
+      img = document.createElement('img');
+    link.className = 'model-resource';
+    link.href = resources[type];
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.title = label;
+    link.setAttribute('aria-label', name + ' ' + label);
+    img.src = src;
+    img.alt = '';
+    link.appendChild(img);
+    resourceEl.appendChild(link);
+  });
+  cell.appendChild(resourceEl);
+}
+
 function addModelMetadata() {
   document.querySelectorAll('#leaderboard tbody tr[data-model-type] td:nth-child(2)').forEach(cell => {
     if (cell.querySelector('.model-updated')) return;
@@ -304,26 +331,7 @@ function addModelMetadata() {
     updatedEl.className = 'model-updated';
     updatedEl.textContent = 'Updated ' + updated;
     cell.appendChild(updatedEl);
-    const resources = modelResources[name] || {},
-      available = modelResourceTypes.filter(([type]) => resources[type]);
-    if (!available.length) return;
-    const resourceEl = document.createElement('div');
-    resourceEl.className = 'model-resources';
-    available.forEach(([type, label, src]) => {
-      const link = document.createElement('a'),
-        img = document.createElement('img');
-      link.className = 'model-resource';
-      link.href = resources[type];
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.title = label;
-      link.setAttribute('aria-label', name + ' ' + label);
-      img.src = src;
-      img.alt = '';
-      link.appendChild(img);
-      resourceEl.appendChild(link)
-    });
-    cell.appendChild(resourceEl)
+    appendModelResources(cell, name);
   })
 }
 
@@ -681,7 +689,7 @@ function addAvailabilityMetadata() {
     if (!cell) return;
     var creator = cell.querySelector('.creator');
     var text = creator ? creator.textContent : '';
-    if (row.dataset.modelId === 'museflow_pro') row.dataset.availability = 'unspecified';
+    if (['museflow_pro', 'seedworld_1_preview'].includes(row.dataset.modelId)) row.dataset.availability = 'unspecified';
     else if (/\bOpen Source\b/i.test(text)) row.dataset.availability = 'open-source';
     else if (/\bAPI\b/i.test(text)) row.dataset.availability = 'api';
     else if (/\bWeb\b/i.test(text)) row.dataset.availability = 'web';

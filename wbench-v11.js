@@ -25,6 +25,7 @@
     'visual_plausibility', 'causal_fidelity'
   ];
   const metadata = {
+    'SeedWorld 1.0 Preview': ['camera', 'unspecified'],
     'Longcat-World': ['action', 'open-source'],
     'ABot-World 0.5 Halo': ['action', 'open-source'],
     'MiracleVision-World': ['text', 'unspecified'],
@@ -45,6 +46,7 @@
     'Lyra 2.0': ['camera', 'open-source']
   };
   const creators = {
+    'SeedWorld 1.0 Preview': 'ByteDance Seed',
     'Longcat-World': 'Meituan LongCat · Open Source',
     'ABot-World 0.5 Halo': 'AMAP, Alibaba · Open Source',
     'MiracleVision-World': 'Meitu Inc.',
@@ -64,8 +66,9 @@
     'Happy Oyster': 'Alibaba · Web',
     'Lyra 2.0': 'NVIDIA · Open Source'
   };
+  const legacyDate = document.getElementById('leaderboard-updated').dateTime;
   let models = [];
-  let snapshotDate = document.getElementById('leaderboard-updated').dateTime;
+  let snapshotDate = legacyDate;
   let version = 'v11';
   const legacyHandlers = new Map();
   let differenceHideTimer;
@@ -110,12 +113,6 @@
       differenceWrap.classList.remove('is-visible');
       document.getElementById('leaderboard-intro').textContent =
         'WBench 1.1 evaluates navigation cases with one judge across five dimensions. Higher is better.';
-      const updated = document.getElementById('leaderboard-updated');
-      updated.dateTime = snapshotDate;
-      const date = new Date(snapshotDate).toLocaleDateString('en-US', {
-        month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
-      });
-      updated.textContent = 'Updated ' + date;
       applyV11View();
     } else {
       full.disabled = false;
@@ -132,10 +129,13 @@
       differenceWrap.classList.remove('is-visible');
       document.getElementById('leaderboard-intro').textContent =
         'Compare scores from 0 to 100 across five dimensions. Higher is better. Select any score column to sort.';
-      const updated = document.getElementById('leaderboard-updated');
-      updated.dateTime = '2026-12-14';
-      updated.textContent = 'Updated Dec 14, 2026';
     }
+    const updated = document.getElementById('leaderboard-updated');
+    updated.dateTime = active ? snapshotDate : legacyDate;
+    const date = new Date(updated.dateTime).toLocaleDateString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+    });
+    updated.textContent = 'Updated ' + date;
   }
 
   function renderRows(rows) {
@@ -155,7 +155,17 @@
       icon.className = 'model-icon';
       icon.src = model.icon;
       icon.alt = '';
-      name.append(icon, document.createTextNode(model.model));
+      name.append(icon);
+      if (model.homepage) {
+        const link = document.createElement('a');
+        link.href = model.homepage;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = model.model;
+        name.append(link);
+      } else {
+        name.append(model.model);
+      }
       const typeTag = document.createElement('span');
       typeTag.className = 'model-type-tag model-type-' + modelType;
       typeTag.textContent = modelType;
@@ -173,6 +183,7 @@
       creator.className = 'creator';
       creator.textContent = model.creator || creators[model.model] || 'WBench evaluation';
       name.append(creator);
+      appendModelResources(name, model.model, model.homepage);
       row.append(name);
       for (const [key] of dimensionColumns) {
         const cell = document.createElement('td');

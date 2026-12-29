@@ -2,10 +2,114 @@
   "version": "WBench Navi v1.1",
   "updated": "2026-12-29",
   "cases": 158,
-  "clips": 3000,
+  "clips": 3158,
   "models": [
     {
       "rank": 1,
+      "model": "SeedWorld 1.0 Preview",
+      "variant": "",
+      "icon": "imgs/seedworld-1-preview.png",
+      "homepage": "https://seed.bytedance.com/en/seedworld",
+      "n_navi": 158,
+      "overall": 88.34416666666667,
+      "display_score": "88.3",
+      "renderer": 83.78833333333333,
+      "setting": 92.925,
+      "interaction": 95.84,
+      "consistency": 89.8925,
+      "physical": 79.275,
+      "navigation_accuracy": 96.52,
+      "navigation_consistency": 95.16,
+      "scene_adherence": 86.66,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 66.56,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 93.43,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 95.67,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 96.84,
+          "n": 158
+        },
+        "gated_spatial_consistency": {
+          "value": 87.52,
+          "n": 61
+        },
+        "geometric_consistency": {
+          "value": 92.31,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 80.21,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 68.95,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 96.86,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 96.52,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 95.16,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 82.67,
+          "n": 103
+        },
+        "photometric_consistency": {
+          "value": 82.13,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 86.66,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 99.37,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 89.66,
+          "n": 61
+        },
+        "subject_adherence": {
+          "value": 99.19,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 92.05,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 93.31,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 62.88,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 95.84,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 2,
       "model": "Longcat-World",
       "variant": "bidirection",
       "icon": "imgs/longcat-color.png",
@@ -120,7 +224,7 @@
       }
     },
     {
-      "rank": 2,
+      "rank": 3,
       "model": "ABot-World 0.5 Halo",
       "variant": "",
       "icon": "imgs/abot-world.png",
@@ -235,7 +339,7 @@
       }
     },
     {
-      "rank": 3,
+      "rank": 4,
       "model": "MiracleVision-World",
       "variant": "",
       "icon": "imgs/miraclevision-world.png",
@@ -350,7 +454,7 @@
       }
     },
     {
-      "rank": 4,
+      "rank": 5,
       "model": "Jelly-World",
       "variant": "",
       "icon": "imgs/yuanjing.png",
@@ -465,7 +569,7 @@
       }
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model": "XGEN-Jing",
       "variant": "bidirection",
       "icon": "imgs/xgen.png",
@@ -580,7 +684,7 @@
       }
     },
     {
-      "rank": 6,
+      "rank": 7,
       "model": "Longcat-World",
       "variant": "AR",
       "icon": "imgs/longcat-color.png",
@@ -697,7 +801,7 @@
       }
     },
     {
-      "rank": 7,
+      "rank": 8,
       "model": "JoyAI-Echo-1.5 (WM)",
       "variant": "bidirection",
       "icon": "imgs/jd.png",
@@ -812,7 +916,7 @@
       }
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model": "Enuma",
       "variant": "bidirection",
       "icon": "imgs/bytedance.png",
@@ -915,7 +1019,7 @@
       }
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "HiDream-O1-World",
       "variant": "",
       "icon": "imgs/hidream.png",
@@ -1030,7 +1134,7 @@
       }
     },
     {
-      "rank": 10,
+      "rank": 11,
       "model": "gd_world",
       "variant": "",
       "icon": "imgs/gd-placeholder.svg",
@@ -1145,7 +1249,7 @@
       }
     },
     {
-      "rank": 11,
+      "rank": 12,
       "model": "Alaya-EVOKE-Turbo",
       "variant": "3-step",
       "icon": "imgs/alayaworld.png",
@@ -1248,7 +1352,7 @@
       }
     },
     {
-      "rank": 12,
+      "rank": 13,
       "model": "VWA-World",
       "variant": "",
       "icon": "imgs/x-era.png",
@@ -1351,7 +1455,7 @@
       }
     },
     {
-      "rank": 13,
+      "rank": 14,
       "model": "Zing-0.5",
       "variant": "action 4-step 5B",
       "icon": "imgs/zing.svg",
@@ -1454,7 +1558,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 15,
       "model": "CausalPDD",
       "variant": "4-step AR",
       "icon": "imgs/nvidia.svg",
@@ -1557,7 +1661,7 @@
       }
     },
     {
-      "rank": 15,
+      "rank": 16,
       "model": "HelixWorld",
       "variant": "4-step AR",
       "icon": "imgs/noiz-ai.png",
@@ -1672,7 +1776,7 @@
       }
     },
     {
-      "rank": 16,
+      "rank": 17,
       "model": "LingBot-World v2",
       "variant": "fast",
       "icon": "imgs/lingbot.png",
@@ -1787,7 +1891,7 @@
       }
     },
     {
-      "rank": 17,
+      "rank": 18,
       "model": "HY-World 1.5",
       "variant": "ar-distill",
       "icon": "imgs/hunyuan.png",
@@ -1902,7 +2006,7 @@
       }
     },
     {
-      "rank": 18,
+      "rank": 19,
       "model": "Happy Oyster",
       "variant": "",
       "icon": "imgs/alibaba.png",
@@ -2005,7 +2109,7 @@
       }
     },
     {
-      "rank": 19,
+      "rank": 20,
       "model": "Lyra 2.0",
       "variant": "4-step AR",
       "icon": "imgs/nvidia.svg",
