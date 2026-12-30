@@ -50,9 +50,12 @@ header {text-align:center;padding:53px 0 39px}
 .venue {margin-top:10px;color:var(--accent);font-size:18px;font-weight:600;letter-spacing:.04em}
 .venue + .actions {margin-top:18px}
 .actions {gap:10px;margin-top:26px}
+.actions .dataset-actions {display:flex;gap:inherit}
 .actions a,.outline,.round,.text-link {display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.3;font-weight:500}
 .actions a,.outline,.round,select {padding:0 17px;height:41px;border:1px solid #d7e0dd;border-radius:9px;background:white}
 .actions a:hover,.outline:hover,.round:hover,select:hover {border-color:var(--accent)}
+.actions .submit-results {background:var(--accent);border-color:var(--accent);color:white;font-weight:600}
+.actions .submit-results:hover {background:#005b4b;border-color:#005b4b}
 .round {padding:0;width:32px;height:32px;border-radius:50%}
 .text-link,.contact a {color:var(--accent)}
 .text-link:hover,.contact a:hover {text-decoration:underline;text-underline-offset:3px}
