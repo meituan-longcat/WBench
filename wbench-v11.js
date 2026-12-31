@@ -183,6 +183,13 @@
       creator.className = 'creator';
       creator.textContent = model.creator || creators[model.model] || 'WBench evaluation';
       name.append(creator);
+      if (model.updated) {
+        const updated = document.createElement('time');
+        updated.className = 'model-updated';
+        updated.dateTime = model.updated;
+        updated.textContent = 'Updated ' + model.updated.replaceAll('-', '/');
+        name.append(updated);
+      }
       appendModelResources(name, model.model, model.homepage);
       row.append(name);
       for (const [key] of dimensionColumns) {

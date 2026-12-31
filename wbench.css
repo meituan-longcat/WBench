@@ -45,6 +45,7 @@ input {accent-color:var(--accent);margin:0 5px 0 0;vertical-align:-1px}
 .model-header {z-index:4}
 .model-header-inner {display:flex;align-items:center;justify-content:space-between;gap:12px}
 .release-sort-btn,.model-updated,.model-note,.model-tag,.creator,.model-type-tag,.col-rank {font-size:11px;font-weight:400;color:var(--mute)}
+.model-updated {display:block;white-space:nowrap}
 .release-sort-btn.is-active {color:var(--accent)}
 .col-rank {display:block}
 .rank-medal {font-size:20px;line-height:1}
