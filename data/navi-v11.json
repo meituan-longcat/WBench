@@ -1,6 +1,6 @@
 {
   "version": "WBench Navi v1.1",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "cases": 158,
   "clips": 3158,
   "models": [
@@ -110,6 +110,121 @@
     },
     {
       "rank": 2,
+      "model": "MiracleVision-World",
+      "variant": "bidirection",
+      "icon": "imgs/miraclevision-world.png",
+      "n_navi": 158,
+      "overall": 86.911833,
+      "display_score": "86.9",
+      "renderer": 82.281667,
+      "setting": 97.74,
+      "interaction": 88.46,
+      "consistency": 90.3625,
+      "physical": 75.715,
+      "navigation_accuracy": 89.05,
+      "navigation_consistency": 87.88,
+      "scene_adherence": 96.16,
+      "metrics": {
+        "aesthetic_quality": {
+          "value": 64.51,
+          "n": 158
+        },
+        "background_consistency": {
+          "value": 93.77,
+          "n": 158
+        },
+        "causal_fidelity": {
+          "value": 90.63,
+          "n": 50
+        },
+        "dynamic_degree": {
+          "value": 99.37,
+          "n": 158
+        },
+        "event_edit_adherence": {
+          "value": 57.62,
+          "n": 7
+        },
+        "gated_spatial_consistency": {
+          "value": 85.09,
+          "n": 61
+        },
+        "geometric_consistency": {
+          "value": 93.35,
+          "n": 158
+        },
+        "hpsv3_quality": {
+          "value": 70.64,
+          "n": 158
+        },
+        "imaging_quality": {
+          "value": 67.58,
+          "n": 158
+        },
+        "motion_smoothness": {
+          "value": 98.29,
+          "n": 158
+        },
+        "navigation_accuracy": {
+          "value": 89.05,
+          "n": 158
+        },
+        "navigation_consistency": {
+          "value": 87.88,
+          "n": 147
+        },
+        "perspective_consistency": {
+          "value": 90.27,
+          "n": 103
+        },
+        "perspective_switch_adherence": {
+          "value": 100.0,
+          "n": 1
+        },
+        "photometric_consistency": {
+          "value": 80.5,
+          "n": 158
+        },
+        "scene_adherence": {
+          "value": 96.16,
+          "n": 158
+        },
+        "segment_continuity": {
+          "value": 100.0,
+          "n": 158
+        },
+        "spatial_consistency": {
+          "value": 86.38,
+          "n": 61
+        },
+        "subject_action_adherence": {
+          "value": 73.33,
+          "n": 3
+        },
+        "subject_adherence": {
+          "value": 99.32,
+          "n": 74
+        },
+        "subject_consistency": {
+          "value": 93.54,
+          "n": 103
+        },
+        "temporal_flickering": {
+          "value": 93.3,
+          "n": 158
+        },
+        "visual_plausibility": {
+          "value": 60.8,
+          "n": 158
+        },
+        "navigation_trajectory": {
+          "value": 88.46,
+          "n": 158
+        }
+      }
+    },
+    {
+      "rank": 3,
       "model": "Longcat-World",
       "variant": "bidirection",
       "icon": "imgs/longcat-color.png",
@@ -224,7 +339,7 @@
       }
     },
     {
-      "rank": 3,
+      "rank": 4,
       "model": "ABot-World 0.5 Halo",
       "variant": "",
       "icon": "imgs/abot-world.png",
@@ -334,121 +449,6 @@
         },
         "navigation_trajectory": {
           "value": 88.85,
-          "n": 158
-        }
-      }
-    },
-    {
-      "rank": 4,
-      "model": "MiracleVision-World",
-      "variant": "",
-      "icon": "imgs/miraclevision-world.png",
-      "n_navi": 158,
-      "overall": 84.788583,
-      "display_score": "84.8",
-      "renderer": 81.756667,
-      "setting": 92.06,
-      "interaction": 86.71,
-      "consistency": 90.31625,
-      "physical": 73.1,
-      "navigation_accuracy": 86.86,
-      "navigation_consistency": 86.56,
-      "scene_adherence": 84.12,
-      "metrics": {
-        "aesthetic_quality": {
-          "value": 64.08,
-          "n": 158
-        },
-        "background_consistency": {
-          "value": 93.81,
-          "n": 158
-        },
-        "causal_fidelity": {
-          "value": 85.41,
-          "n": 50
-        },
-        "dynamic_degree": {
-          "value": 96.84,
-          "n": 158
-        },
-        "event_edit_adherence": {
-          "value": 59.05,
-          "n": 7
-        },
-        "gated_spatial_consistency": {
-          "value": 84.64,
-          "n": 60
-        },
-        "geometric_consistency": {
-          "value": 93.61,
-          "n": 158
-        },
-        "hpsv3_quality": {
-          "value": 70.38,
-          "n": 158
-        },
-        "imaging_quality": {
-          "value": 67.5,
-          "n": 158
-        },
-        "motion_smoothness": {
-          "value": 98.31,
-          "n": 158
-        },
-        "navigation_accuracy": {
-          "value": 86.86,
-          "n": 158
-        },
-        "navigation_consistency": {
-          "value": 86.56,
-          "n": 147
-        },
-        "perspective_consistency": {
-          "value": 90.19,
-          "n": 103
-        },
-        "perspective_switch_adherence": {
-          "value": 100.0,
-          "n": 1
-        },
-        "photometric_consistency": {
-          "value": 80.73,
-          "n": 158
-        },
-        "scene_adherence": {
-          "value": 84.12,
-          "n": 158
-        },
-        "segment_continuity": {
-          "value": 100.0,
-          "n": 158
-        },
-        "spatial_consistency": {
-          "value": 86.15,
-          "n": 60
-        },
-        "subject_action_adherence": {
-          "value": 57.78,
-          "n": 3
-        },
-        "subject_adherence": {
-          "value": 100.0,
-          "n": 74
-        },
-        "subject_consistency": {
-          "value": 93.4,
-          "n": 103
-        },
-        "temporal_flickering": {
-          "value": 93.43,
-          "n": 158
-        },
-        "visual_plausibility": {
-          "value": 60.79,
-          "n": 158
-        },
-        "navigation_trajectory": {
-          "value": 86.71,
           "n": 158
         }
       }
