@@ -230,7 +230,8 @@ const modelResources = {
     hf: 'https://huggingface.co/EvanEternal/Astra'
   }
 };
-const modelUpdateOverrides = {
+// v1.0 score dates. Later submissions carry data-updated on the row.
+const modelUpdateDates = {
   'CausalPDD|4-step AR': '2026/11/28',
   'gd_world': '2026/10/12',
   'VWA-World': '2026/10/12',
@@ -238,13 +239,13 @@ const modelUpdateOverrides = {
   'Enuma': '2026/09/24',
   'Murea-Pro': '2026/09/23',
   'Astronex-World|5B': '2026/09/17',
-  'XGEN-Jing|4-step AR': '2026/09/18',
-  'XGEN-Jing|bidirection': '2026/09/18',
-  'Alaya-EVOKE-Turbo|3-step': '2026/09/13',
+  'XGEN-Jing|4-step AR': '2026/09/17',
+  'XGEN-Jing|bidirection': '2026/09/12',
+  'Alaya-EVOKE-Turbo|3-step': '2026/09/11',
   'JoyAI-Echo-1.5 (WM)|flash': '2026/08/28',
   'Helios': '2026/08/27',
   'JoyAI-Echo-1.5 (WM)': '2026/08/24',
-  'Zing-0.5': '2026/09/17',
+  'Zing-0.5': '2026/08/26',
   'HiDream-O1-World': '2026/08/16',
   'Alaya-EVOKE': '2026/08/14',
   'AlayaWorld': '2026/08/16',
@@ -255,8 +256,34 @@ const modelUpdateOverrides = {
   'DreamX-World': '2026/06/18',
   'LingBot-World|fast': '2026/06/17',
   'Lyra 2.0': '2026/06/16',
-  'SANA-WM': '2026/06/16'
+  'SANA-WM': '2026/06/16',
+  'Kling 3.0': '2026/05/28',
+  'LingBot-World|base-camera': '2026/05/28',
+  'HY-World 1.5': '2026/05/28',
+  'Wan 2.7': '2026/05/28',
+  'HY-Video 1.5': '2026/05/28',
+  'Happy Oyster': '2026/05/28',
+  'Seedance 1.5': '2026/05/28',
+  'Cosmos 2.5': '2026/05/28',
+  'LTX 2.3': '2026/05/28',
+  'InSpatio-World': '2026/05/28',
+  'Genie 3': '2026/05/28',
+  'Fantasy-World': '2026/05/28',
+  'YUME 1.5': '2026/05/28',
+  'LongCat-Video': '2026/05/28',
+  'Infinite-World': '2026/05/28',
+  'MatrixGame3': '2026/05/28',
+  'Kairos 3.0': '2026/05/28',
+  'MatrixGame2': '2026/05/28',
+  'HY-GameCraft': '2026/05/28',
+  'Astra': '2026/05/28'
 };
+// Dual-judge rows first published with the v1.0 Qwen switch (6ab0625).
+const initialQwenRows = new Set([
+  'Alaya-EVOKE-Turbo|3-step', 'XGEN-Jing|bidirection', 'Enuma|bidirection',
+  'JoyAI-Echo-1.5 (WM)|bidirection', 'gd_world', 'JoyAI-Echo-1.5 (WM)|flash',
+  'Zing-0.5|4-step', 'XGEN-Jing|4-step AR', 'HiDream-O1-World'
+]);
 const modelResourceTypes = [
   ['github', 'GitHub', 'imgs/resource-github.svg'],
   ['arxiv', 'arXiv', 'imgs/resource-arxiv.svg'],
@@ -325,12 +352,16 @@ function addModelMetadata() {
       note = cell.querySelector('.model-note,.model-tag:not(.audio-tag)'),
       key = note ? name + '|' + note.textContent.trim() : name,
       row = cell.closest('tr'),
-      updated = row.dataset.updated || modelUpdateOverrides[key] || modelUpdateOverrides[name] || '2026/05/28',
-      updatedEl = document.createElement('div');
-    if (row) row.dataset.releaseDate = updated;
-    updatedEl.className = 'model-updated';
-    updatedEl.textContent = 'Updated ' + updated;
-    cell.appendChild(updatedEl);
+      updated = row.dataset.updated || modelUpdateDates[key] || modelUpdateDates[name];
+    if (updated) {
+      row.dataset.updated = updated;
+      if (row.dataset.qwen && !row.dataset.qwenUpdated && initialQwenRows.has(key)) {
+        row.dataset.qwenUpdated = '2026/10/21';
+      }
+      const stamp = document.createElement('time');
+      stamp.className = 'model-updated';
+      cell.appendChild(stamp);
+    }
     appendModelResources(cell, name);
   })
 }
@@ -605,8 +636,8 @@ function resetReleaseSortButton(tid) {
     label = btn && btn.querySelector('.release-sort-label');
   if (!btn || !label) return;
   btn.classList.remove('is-active');
-  btn.title = 'Sort by release date, newest first';
-  label.textContent = 'Release ↕'
+  btn.title = 'Sort by update date, newest first';
+  label.textContent = 'Updated ↕'
 }
 
 function sortByReleaseDate(event, tid, btn) {
@@ -625,8 +656,8 @@ function sortByReleaseDate(event, tid, btn) {
   delete t.dataset.sortCol;
   delete t.dataset.sortDir;
   btn.classList.add('is-active');
-  btn.title = dir === 'desc' ? 'Sort by release date, oldest first' : 'Sort by release date, newest first';
-  btn.querySelector('.release-sort-label').textContent = dir === 'desc' ? 'Release ↓' : 'Release ↑';
+  btn.title = dir === 'desc' ? 'Sort by update date, oldest first' : 'Sort by update date, newest first';
+  btn.querySelector('.release-sort-label').textContent = dir === 'desc' ? 'Updated ↓' : 'Updated ↑';
   updateRowOrder(tid, rows)
 }
 
@@ -734,8 +765,36 @@ function setCellValue(cell, value) {
   else cell.insertBefore(document.createTextNode(value), node);
 }
 
+function setLeaderboardDate(isoDate) {
+  const stamp = document.getElementById('leaderboard-updated');
+  stamp.dateTime = isoDate;
+  stamp.textContent = 'Updated ' + new Date(isoDate).toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+  });
+}
+
+function updateV10Dates(qwen) {
+  const full = board.querySelector('[data-split].active').dataset.split === 'full';
+  const activeTable = document.getElementById(full ? 'table-full' : 'table-navi');
+  let latest = '';
+  for (const wrap of v10Wraps) {
+    for (const row of wrap.querySelectorAll('tbody tr[data-updated]')) {
+      const date = (qwen && row.dataset.qwenUpdated) || row.dataset.updated;
+      const stamp = row.querySelector('.model-updated');
+      stamp.dateTime = date.replaceAll('/', '-');
+      stamp.textContent = 'Updated ' + date;
+      row.dataset.releaseDate = date;
+      if (activeTable.contains(row) && matchesJudge(row) && stamp.dateTime > latest) {
+        latest = stamp.dateTime;
+      }
+    }
+  }
+  if (latest) setLeaderboardDate(latest);
+}
+
 function applyVlmScores() {
   var qwen = currentVlm() === 'qwen';
+  updateV10Dates(qwen);
   document.querySelectorAll('#leaderboard tbody tr[data-qwen]').forEach(function(row) {
     var values = JSON.parse(row.dataset.qwen);
     if (!row.dataset.doubao) {

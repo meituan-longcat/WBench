@@ -114,6 +114,7 @@ input {accent-color:var(--accent);margin:0 5px 0 0;vertical-align:-1px}
   .metrics-grid {gap:20px}
   .choice>span {display:none}
   .model-icon {display:none}
+  .model-tag-line {flex-wrap:wrap;overflow-wrap:normal;gap:3px}
   .compact-mode .model-tag-line {display:flex;margin:1px 0 0}
   .compact-mode .model-tag-line:not(:has(.model-tag,.model-note)) {display:none}
   .table-wrap :is(th,td):nth-child(2) {white-space:normal;min-width:138px;max-width:39vw;overflow-wrap:anywhere}

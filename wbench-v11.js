@@ -66,9 +66,8 @@
     'Happy Oyster': 'Alibaba · Web',
     'Lyra 2.0': 'NVIDIA · Open Source'
   };
-  const legacyDate = document.getElementById('leaderboard-updated').dateTime;
   let models = [];
-  let snapshotDate = legacyDate;
+  let snapshotDate;
   let version = 'v11';
   const legacyHandlers = new Map();
   let differenceHideTimer;
@@ -130,12 +129,7 @@
       document.getElementById('leaderboard-intro').textContent =
         'Compare scores from 0 to 100 across five dimensions. Higher is better. Select any score column to sort.';
     }
-    const updated = document.getElementById('leaderboard-updated');
-    updated.dateTime = active ? snapshotDate : legacyDate;
-    const date = new Date(updated.dateTime).toLocaleDateString('en-US', {
-      month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
-    });
-    updated.textContent = 'Updated ' + date;
+    if (active && snapshotDate) setLeaderboardDate(snapshotDate);
   }
 
   function renderRows(rows) {
