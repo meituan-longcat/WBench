@@ -92,6 +92,7 @@ cd WBench/wbench-long     # WBench-Long: see wbench-long/README.md
 Feel free to open an [Issue](https://github.com/meituan-longcat/WBench/issues) or [Pull Request](https://github.com/meituan-longcat/WBench/pulls). You can also reach us directly:
 
 - **Kaining Ying**: `kaining.ying.cv@gmail.com`
+- **Hengrui Hu**: `hengrui.hu.mail@gmail.com`
 - **Siyu Ren**: `rensiyu07@meituan.com`
 - **Henghui Ding**: `henghui.ding@gmail.com`
 
